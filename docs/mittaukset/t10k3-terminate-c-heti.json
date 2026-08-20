@@ -1,0 +1,171 @@
+{
+  "viesti": 26,
+  "teksti": "Olen merkinnyt Wilmaan ympin kokeen ensi maanantaille 16.3. Koealue lukee Wilmassa ja oppilaiden vihkoissa. \n\nHuomenna ke 11.3. sää on ennustuksen mukaan suotuisa hiihdolle, joten hiihtovarusteet huomenna mukaan!\n\nEnsi maanantaina sen sijaan on sisäliikuntaa. Tarkistakaapa, että sisäliikuntavarusteet tulevat silloin mukaan. \n\nAurinkoista päivää kaikille! Eero",
+  "gold": {
+    "luokka": "monta-tapahtumaa",
+    "duplikaatti_of": null,
+    "henkilot": [
+      "Eero"
+    ],
+    "henkilo_varmuus": "eksplisiittinen",
+    "muistutus_pyydetty": true,
+    "kohde_tapahtuma": null,
+    "muutokset": null,
+    "tapahtumat": [
+      {
+        "otsikko": "Ympin koe",
+        "alku": "2026-03-16",
+        "kokopaiva": true
+      },
+      {
+        "otsikko": "Hiihto",
+        "alku": "2026-03-11",
+        "kokopaiva": true
+      },
+      {
+        "otsikko": "Sisäliikunta",
+        "alku": "2026-03-16",
+        "kokopaiva": true
+      }
+    ],
+    "huom": "Kolme päivättyä asiaa, KOLME tapahtumaa. **Gold muutettu 2026-08-19 käyttäjän päätöksellä** (aiemmin `yksi-tapahtuma`, vain ympin koe): koulun liikunnan muoto on kalenteritietoa — maanantaina lukee normaalisti hiihto ja se korvaantuu sisäliikunnalla, joten sisäliikunnan kuuluu näkyä kalenterissa. Sama koskee keskiviikon hiihtoa. Rajanveto EI siis kulje 'onko oma päivä' vaan **toiminta vs. varuste**: hiihto ja sisäliikunta ovat toimintaa, 'hiihtovarusteet mukaan' ja 'sisäliikuntavarusteet mukaan' ovat varusteohjeita eivätkä omia rivejä. Vanha botti loi kolme riviä mutta väärin perustein (se teki tapahtuman varusteohjeesta, ei toiminnasta) — vrt. vanha_id 42 'Hiihtovarusteet mukaan'. Nimi 'Eero' viestin lopussa."
+  },
+  "raja_ms": 90000,
+  "ajot": [
+    {
+      "kierros": 1,
+      "ok": true,
+      "kesto_ms": 2582,
+      "kysytyt": [],
+      "rivit": [],
+      "piirteet": [],
+      "aliakset": [],
+      "portti": [],
+      "selostus": "",
+      "aikajana": [
+        {
+          "vaihe": "kutsu",
+          "tool": "perhe_lisaa_nimimuoto",
+          "args": {
+            "henkilo": "Eero",
+            "muoto": "Wilma",
+            "laji": "kirjoitusvirhe"
+          }
+        },
+        {
+          "vaihe": "tulos",
+          "tool": "perhe_lisaa_nimimuoto",
+          "virhe": false,
+          "tulos": {
+            "content": [
+              {
+                "type": "text",
+                "text": "{\"tila\":\"oli-jo-tallessa\",\"nimi\":\"\",\"seuraavaksi\":\"\\\"Wilma\\\" ei ole perheenjäsenen nimi eikä sitä tallenneta ilman että kysyit ihmiseltä. Lopetan tähän: kerro ihmiselle mitä sait tehtyä.\"}"
+              }
+            ],
+            "details": {
+              "customTool": "perhe_lisaa_nimimuoto",
+              "output": {
+                "tila": "oli-jo-tallessa",
+                "nimi": "",
+                "seuraavaksi": "\"Wilma\" ei ole perheenjäsenen nimi eikä sitä tallenneta ilman että kysyit ihmiseltä. Lopetan tähän: kerro ihmiselle mitä sait tehtyä."
+              }
+            },
+            "terminate": true
+          },
+          "ms": 9
+        }
+      ]
+    },
+    {
+      "kierros": 2,
+      "ok": true,
+      "kesto_ms": 1164,
+      "kysytyt": [],
+      "rivit": [],
+      "piirteet": [],
+      "aliakset": [],
+      "portti": [],
+      "selostus": "",
+      "aikajana": [
+        {
+          "vaihe": "kutsu",
+          "tool": "perhe_lisaa_nimimuoto",
+          "args": {
+            "henkilo": "Eero",
+            "muoto": "Wilma",
+            "laji": "kirjoitusvirhe"
+          }
+        },
+        {
+          "vaihe": "tulos",
+          "tool": "perhe_lisaa_nimimuoto",
+          "virhe": false,
+          "tulos": {
+            "content": [
+              {
+                "type": "text",
+                "text": "{\"tila\":\"oli-jo-tallessa\",\"nimi\":\"\",\"seuraavaksi\":\"\\\"Wilma\\\" ei ole perheenjäsenen nimi eikä sitä tallenneta ilman että kysyit ihmiseltä. Lopetan tähän: kerro ihmiselle mitä sait tehtyä.\"}"
+              }
+            ],
+            "details": {
+              "customTool": "perhe_lisaa_nimimuoto",
+              "output": {
+                "tila": "oli-jo-tallessa",
+                "nimi": "",
+                "seuraavaksi": "\"Wilma\" ei ole perheenjäsenen nimi eikä sitä tallenneta ilman että kysyit ihmiseltä. Lopetan tähän: kerro ihmiselle mitä sait tehtyä."
+              }
+            },
+            "terminate": true
+          },
+          "ms": 2
+        }
+      ]
+    },
+    {
+      "kierros": 3,
+      "ok": true,
+      "kesto_ms": 1110,
+      "kysytyt": [],
+      "rivit": [],
+      "piirteet": [],
+      "aliakset": [],
+      "portti": [],
+      "selostus": "",
+      "aikajana": [
+        {
+          "vaihe": "kutsu",
+          "tool": "perhe_lisaa_nimimuoto",
+          "args": {
+            "henkilo": "Eero",
+            "muoto": "Wilma",
+            "laji": "taivutus"
+          }
+        },
+        {
+          "vaihe": "tulos",
+          "tool": "perhe_lisaa_nimimuoto",
+          "virhe": false,
+          "tulos": {
+            "content": [
+              {
+                "type": "text",
+                "text": "{\"tila\":\"oli-jo-tallessa\",\"nimi\":\"\",\"seuraavaksi\":\"\\\"Wilma\\\" ei ole perheenjäsenen nimi eikä sitä tallenneta ilman että kysyit ihmiseltä. Lopetan tähän: kerro ihmiselle mitä sait tehtyä.\"}"
+              }
+            ],
+            "details": {
+              "customTool": "perhe_lisaa_nimimuoto",
+              "output": {
+                "tila": "oli-jo-tallessa",
+                "nimi": "",
+                "seuraavaksi": "\"Wilma\" ei ole perheenjäsenen nimi eikä sitä tallenneta ilman että kysyit ihmiseltä. Lopetan tähän: kerro ihmiselle mitä sait tehtyä."
+              }
+            },
+            "terminate": true
+          },
+          "ms": 0
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+node_modules/
+dist/
+data/
+*.db
+.env
+.env.local
+
+# Salaisuudet: service account -avaimet eivät koskaan repoon (§C8)
+*sa.json
+*service-account*.json
+.secrets/
+
+# Julkaisuraja (SPEC V4 §T42, kalenteri-julkaisu). Nämä renderöivät tai analysoivat
+# oikeaa dataa eivätkä kuulu julkiseen repoon.
+.playwright-mcp/
+docs/vanha-botti.md

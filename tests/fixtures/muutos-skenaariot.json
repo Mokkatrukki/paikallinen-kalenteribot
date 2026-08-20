@@ -1,0 +1,284 @@
+{
+  "_mika": "Muutospolun skenaariot (T16). RAKENNETTUJA tapauksia, EI goldia — gold on aitoa dataa vanhasta botista (tests/fixtures/vanhat-viestit.json, §V8). Nämä testaavat create-vs-update-päätöstä, jota aidossa aineistossa on vain 2 tapausta.",
+  "_pvm": "2026-08-18",
+  "_henkilot": "Nimet viitataan indeksillä siemenperheeseen (lapsi 0,1,2), jotta perheen vaihtuminen ei riko joukkoa.",
+  "skenaariot": [
+    {
+      "id": "yksikasitteinen-otsikko",
+      "kalenteri": [
+        {
+          "otsikko": "Pyöräilyseikkailu",
+          "alku": "2026-10-09T10:00",
+          "lapsi": 0
+        }
+      ],
+      "viestit": [
+        {
+          "teksti": "pyöräilyseikkailu siirtyy 15.10 klo 10",
+          "saapui": "2026-10-01",
+          "odotus": {
+            "laji": "muutos",
+            "kohde": 0,
+            "alku": "2026-10-15T10:00"
+          }
+        }
+      ]
+    },
+    {
+      "id": "henkilo-ja-paiva",
+      "kalenteri": [
+        {
+          "otsikko": "Pyöräilyseikkailu",
+          "alku": "2026-10-09T10:00",
+          "lapsi": 0
+        },
+        {
+          "otsikko": "Hammaslääkäri",
+          "alku": "2026-10-11T09:00",
+          "lapsi": 1
+        }
+      ],
+      "viestit": [
+        {
+          "teksti": "{{LAPSI0}}n 9.10 tapahtuma siirtyy 15.10 klo 10",
+          "saapui": "2026-10-01",
+          "odotus": {
+            "laji": "muutos",
+            "kohde": 0,
+            "alku": "2026-10-15T10:00"
+          }
+        }
+      ]
+    },
+    {
+      "id": "kaksi-samannimista-kysy",
+      "kalenteri": [
+        {
+          "otsikko": "Pyöräilyseikkailu",
+          "alku": "2026-10-09T10:00",
+          "lapsi": 0
+        },
+        {
+          "otsikko": "Pyöräilyseikkailu",
+          "alku": "2026-10-10T10:00",
+          "lapsi": 1
+        }
+      ],
+      "viestit": [
+        {
+          "teksti": "pyöräilyseikkailu siirtyy 15.10 klo 10",
+          "saapui": "2026-10-01",
+          "odotus": {
+            "laji": "kysymys"
+          }
+        }
+      ]
+    },
+    {
+      "id": "henkilo-erottaa-parin",
+      "kalenteri": [
+        {
+          "otsikko": "Pyöräilyseikkailu",
+          "alku": "2026-10-09T10:00",
+          "lapsi": 0
+        },
+        {
+          "otsikko": "Pyöräilyseikkailu",
+          "alku": "2026-10-10T10:00",
+          "lapsi": 1
+        }
+      ],
+      "viestit": [
+        {
+          "teksti": "{{LAPSI1}}n pyöräilyseikkailu siirtyy 15.10 klo 10",
+          "saapui": "2026-10-01",
+          "odotus": {
+            "laji": "muutos",
+            "kohde": 1,
+            "alku": "2026-10-15T10:00"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ei-osumaa-uusi",
+      "kalenteri": [
+        {
+          "otsikko": "Pyöräilyseikkailu",
+          "alku": "2026-10-09T10:00",
+          "lapsi": 0
+        }
+      ],
+      "viestit": [
+        {
+          "teksti": "{{LAPSI2}}lla sählyvuoro 20.10 klo 17",
+          "saapui": "2026-10-01",
+          "odotus": {
+            "laji": "tapahtuma",
+            "alku": "2026-10-20T17:00"
+          }
+        }
+      ]
+    },
+    {
+      "id": "tyhja-kalenteri-uusi",
+      "kalenteri": [],
+      "viestit": [
+        {
+          "teksti": "{{LAPSI0}}lla neuvola 9.10 klo 8.15",
+          "saapui": "2026-10-01",
+          "odotus": {
+            "laji": "tapahtuma",
+            "alku": "2026-10-09T08:15"
+          }
+        }
+      ]
+    },
+    {
+      "id": "piirteesta-paateltava-muutos",
+      "kalenteri": [
+        {
+          "otsikko": "Neuvola",
+          "alku": "2026-09-09T08:15",
+          "lapsi": 2
+        }
+      ],
+      "viestit": [
+        {
+          "teksti": "neuvola siirtyy 16.9 klo 12",
+          "saapui": "2026-09-01",
+          "odotus": {
+            "laji": "muutos",
+            "kohde": 0,
+            "alku": "2026-09-16T12:00"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ketju-luo-siirra-siirra-takaisin",
+      "kalenteri": [],
+      "viestit": [
+        {
+          "teksti": "{{LAPSI0}}n pyöräilyseikkailu on 9.10 klo 10",
+          "saapui": "2026-10-01",
+          "odotus": {
+            "laji": "tapahtuma",
+            "alku": "2026-10-09T10:00"
+          }
+        },
+        {
+          "teksti": "pyöräilyseikkailu siirtyy 15.10 klo 10",
+          "saapui": "2026-10-02",
+          "odotus": {
+            "laji": "muutos",
+            "alku": "2026-10-15T10:00"
+          }
+        },
+        {
+          "teksti": "pyöräilyseikkailu siirtyy takaisin 9.10 klo 10",
+          "saapui": "2026-10-03",
+          "odotus": {
+            "laji": "muutos",
+            "alku": "2026-10-09T10:00"
+          }
+        }
+      ],
+      "_huom": "Ketjun lopussa kannassa saa olla TASAN yksi tapahtuma — vanha botti monisti tässä (§R15)."
+    },
+    {
+      "id": "suhteellinen-ensi-viikolle-samaan-aikaan",
+      "kalenteri": [
+        {
+          "otsikko": "Pyöräilyseikkailu",
+          "alku": "2026-10-09T10:00",
+          "lapsi": 0
+        }
+      ],
+      "viestit": [
+        {
+          "teksti": "{{LAPSI0}}n tapahtuma siirtyy ensi viikolle samaan aikaan",
+          "saapui": "2026-10-05",
+          "odotus": {
+            "laji": "muutos",
+            "kohde": 0,
+            "alku": "2026-10-16T10:00"
+          },
+          "_huom": "'Samaan aikaan' = kello 10:00 säilyy; 'ensi viikolle' = viikko eteenpäin tapahtuman omasta päivästä (pe 9.10 → pe 16.10)."
+        }
+      ]
+    },
+    {
+      "id": "suhteellinen-viikonpaivalle",
+      "kalenteri": [
+        {
+          "otsikko": "Hiihto",
+          "alku": "2026-10-09T10:00",
+          "lapsi": 0
+        }
+      ],
+      "viestit": [
+        {
+          "teksti": "{{LAPSI0}}n hiihto siirtyy sunnuntaille",
+          "saapui": "2026-10-05",
+          "odotus": {
+            "laji": "muutos",
+            "kohde": 0,
+            "alku_vaihtoehdot": [
+              "2026-10-11T10:00",
+              "2026-10-11",
+              "2026-10-04T10:00"
+            ]
+          },
+          "_huom": "Aidosti kaksitulkintainen: seuraava sunnuntai viestin jälkeen (11.10) tai tapahtumaa seuraava sunnuntai. Molemmat hyväksytään; kysymys olisi myös puolustettava vastaus."
+        }
+      ]
+    },
+    {
+      "id": "suhteellinen-paivien-paasta",
+      "kalenteri": [
+        {
+          "otsikko": "Hiihto",
+          "alku": "2026-10-09T10:00",
+          "lapsi": 0
+        }
+      ],
+      "viestit": [
+        {
+          "teksti": "{{LAPSI0}}n hiihto onkin 2 päivän päästä",
+          "saapui": "2026-10-05",
+          "odotus": {
+            "laji": "muutos",
+            "kohde": 0,
+            "alku_vaihtoehdot": [
+              "2026-10-07T10:00",
+              "2026-10-07"
+            ]
+          },
+          "_huom": "'2 päivän päästä' lasketaan viestin päivästä (5.10 → 7.10), ei tapahtuman päivästä."
+        }
+      ]
+    },
+    {
+      "id": "siirra-kaskyna-ensi-viikolle",
+      "kalenteri": [
+        {
+          "otsikko": "Neuvola",
+          "alku": "2026-10-09T08:15",
+          "lapsi": 2
+        }
+      ],
+      "viestit": [
+        {
+          "teksti": "siirrä {{LAPSI2}}n neuvola ensi viikolle samaan aikaan",
+          "saapui": "2026-10-05",
+          "odotus": {
+            "laji": "muutos",
+            "kohde": 0,
+            "alku": "2026-10-16T08:15"
+          }
+        }
+      ]
+    }
+  ]
+}

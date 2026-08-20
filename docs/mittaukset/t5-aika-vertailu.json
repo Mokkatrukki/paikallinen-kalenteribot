@@ -1,0 +1,705 @@
+{
+ "_mittaus": "T5 — koodi (src/aika.ts) vs. malli (roles/tunnista-aika.md) samalla gold-joukolla",
+ "_pvm": "2026-08-18",
+ "_malli": "gemma4-26b",
+ "_n": 14,
+ "_huom": "Koodi saa syotteekseen koko viestin, vaikka normalisoiAika() on kirjoitettu yhdelle ajanilmaukselle. Sama epareiluus koskee putkea (T6), joten se on osa tulosta.",
+ "koodi": {
+  "paiva": 14,
+  "kello": 12
+ },
+ "malli_ajot": [
+  {
+   "paiva": 13,
+   "kello": 13
+  },
+  {
+   "paiva": 12,
+   "kello": 12
+  },
+  {
+   "paiva": 12,
+   "kello": 12
+  }
+ ],
+ "ajot": [
+  [
+   {
+    "viesti": 1,
+    "viite": "2026-02-05",
+    "odotettu": "2026-02-08T12:00",
+    "koodi": "2026-02-08T12:00",
+    "malli": "2026-02-08T12:00",
+    "malli_status": "ok",
+    "koodi_osuma": {
+     "paiva": true,
+     "kello": true
+    },
+    "malli_osuma": {
+     "paiva": true,
+     "kello": true
+    }
+   },
+   {
+    "viesti": 2,
+    "viite": "2026-02-05",
+    "odotettu": "2026-02-08T12:00",
+    "koodi": "2026-02-08T12:00",
+    "malli": "2026-02-08T12:00",
+    "malli_status": "ok",
+    "koodi_osuma": {
+     "paiva": true,
+     "kello": true
+    },
+    "malli_osuma": {
+     "paiva": true,
+     "kello": true
+    }
+   },
+   {
+    "viesti": 11,
+    "viite": "2026-02-07",
+    "odotettu": "2026-02-08T16:00",
+    "koodi": "2026-02-08T16:00",
+    "malli": "2026-02-08T16:00",
+    "malli_status": "ok",
+    "koodi_osuma": {
+     "paiva": true,
+     "kello": true
+    },
+    "malli_osuma": {
+     "paiva": true,
+     "kello": true
+    }
+   },
+   {
+    "viesti": 15,
+    "viite": "2026-02-10",
+    "odotettu": "2026-02-10T17:30",
+    "koodi": "2026-02-10T17:30",
+    "malli": "2026-02-10T17:30",
+    "malli_status": "ok",
+    "koodi_osuma": {
+     "paiva": true,
+     "kello": true
+    },
+    "malli_osuma": {
+     "paiva": true,
+     "kello": true
+    }
+   },
+   {
+    "viesti": 16,
+    "viite": "2026-02-12",
+    "odotettu": "2026-02-17T08:30",
+    "koodi": "2026-02-17T03:00",
+    "malli": "2026-02-17T08:30",
+    "malli_status": "ok",
+    "koodi_osuma": {
+     "paiva": true,
+     "kello": false
+    },
+    "malli_osuma": {
+     "paiva": true,
+     "kello": true
+    }
+   },
+   {
+    "viesti": 20,
+    "viite": "2026-02-19",
+    "odotettu": "2026-02-27T09:00",
+    "koodi": "2026-02-27",
+    "malli": "2026-02-27",
+    "malli_status": "ok",
+    "koodi_osuma": {
+     "paiva": true,
+     "kello": false
+    },
+    "malli_osuma": {
+     "paiva": true,
+     "kello": false
+    }
+   },
+   {
+    "viesti": 21,
+    "viite": "2026-02-20",
+    "odotettu": "2026-02-26",
+    "koodi": "2026-02-26",
+    "malli": "2026-02-26",
+    "malli_status": "ok",
+    "koodi_osuma": {
+     "paiva": true,
+     "kello": true
+    },
+    "malli_osuma": {
+     "paiva": true,
+     "kello": true
+    }
+   },
+   {
+    "viesti": 22,
+    "viite": "2026-02-26",
+    "odotettu": "2026-02-28T12:00",
+    "koodi": "2026-02-28T12:00",
+    "malli": "2026-02-26T12:00",
+    "malli_status": "ok",
+    "koodi_osuma": {
+     "paiva": true,
+     "kello": true
+    },
+    "malli_osuma": {
+     "paiva": false,
+     "kello": true
+    }
+   },
+   {
+    "viesti": 25,
+    "viite": "2026-03-05",
+    "odotettu": "2026-03-06T10:00",
+    "koodi": "2026-03-06T10:00",
+    "malli": "2026-03-06T10:00",
+    "malli_status": "ok",
+    "koodi_osuma": {
+     "paiva": true,
+     "kello": true
+    },
+    "malli_osuma": {
+     "paiva": true,
+     "kello": true
+    }
+   },
+   {
+    "viesti": 26,
+    "viite": "2026-03-10",
+    "odotettu": "2026-03-16",
+    "koodi": "2026-03-16",
+    "malli": "2026-03-16",
+    "malli_status": "ok",
+    "koodi_osuma": {
+     "paiva": true,
+     "kello": true
+    },
+    "malli_osuma": {
+     "paiva": true,
+     "kello": true
+    }
+   },
+   {
+    "viesti": 27,
+    "viite": "2026-03-16",
+    "odotettu": "2026-03-31T12:00",
+    "koodi": "2026-03-31T12:00",
+    "malli": "2026-03-31T12:00",
+    "malli_status": "ok",
+    "koodi_osuma": {
+     "paiva": true,
+     "kello": true
+    },
+    "malli_osuma": {
+     "paiva": true,
+     "kello": true
+    }
+   },
+   {
+    "viesti": 33,
+    "viite": "2026-04-17",
+    "odotettu": "2026-04-16",
+    "koodi": "2026-04-16",
+    "malli": "2026-04-16",
+    "malli_status": "ok",
+    "koodi_osuma": {
+     "paiva": true,
+     "kello": true
+    },
+    "malli_osuma": {
+     "paiva": true,
+     "kello": true
+    }
+   },
+   {
+    "viesti": 34,
+    "viite": "2026-04-23",
+    "odotettu": "2026-04-28",
+    "koodi": "2026-04-28",
+    "malli": "2026-04-28",
+    "malli_status": "ok",
+    "koodi_osuma": {
+     "paiva": true,
+     "kello": true
+    },
+    "malli_osuma": {
+     "paiva": true,
+     "kello": true
+    }
+   },
+   {
+    "viesti": 37,
+    "viite": "2026-04-30",
+    "odotettu": "2026-05-21T07:30",
+    "koodi": "2026-05-21T07:30",
+    "malli": "2026-05-21T07:30",
+    "malli_status": "ok",
+    "koodi_osuma": {
+     "paiva": true,
+     "kello": true
+    },
+    "malli_osuma": {
+     "paiva": true,
+     "kello": true
+    }
+   }
+  ],
+  [
+   {
+    "viesti": 1,
+    "viite": "2026-02-05",
+    "odotettu": "2026-02-08T12:00",
+    "koodi": "2026-02-08T12:00",
+    "malli": "2026-02-08T12:00",
+    "malli_status": "ok",
+    "koodi_osuma": {
+     "paiva": true,
+     "kello": true
+    },
+    "malli_osuma": {
+     "paiva": true,
+     "kello": true
+    }
+   },
+   {
+    "viesti": 2,
+    "viite": "2026-02-05",
+    "odotettu": "2026-02-08T12:00",
+    "koodi": "2026-02-08T12:00",
+    "malli": "2026-02-08T12:00",
+    "malli_status": "ok",
+    "koodi_osuma": {
+     "paiva": true,
+     "kello": true
+    },
+    "malli_osuma": {
+     "paiva": true,
+     "kello": true
+    }
+   },
+   {
+    "viesti": 11,
+    "viite": "2026-02-07",
+    "odotettu": "2026-02-08T16:00",
+    "koodi": "2026-02-08T16:00",
+    "malli": "2026-02-08T16:00",
+    "malli_status": "ok",
+    "koodi_osuma": {
+     "paiva": true,
+     "kello": true
+    },
+    "malli_osuma": {
+     "paiva": true,
+     "kello": true
+    }
+   },
+   {
+    "viesti": 15,
+    "viite": "2026-02-10",
+    "odotettu": "2026-02-10T17:30",
+    "koodi": "2026-02-10T17:30",
+    "malli": "2026-02-10T17:30",
+    "malli_status": "ok",
+    "koodi_osuma": {
+     "paiva": true,
+     "kello": true
+    },
+    "malli_osuma": {
+     "paiva": true,
+     "kello": true
+    }
+   },
+   {
+    "viesti": 16,
+    "viite": "2026-02-12",
+    "odotettu": "2026-02-17T08:30",
+    "koodi": "2026-02-17T03:00",
+    "malli": "2026-02-17T08:30",
+    "malli_status": "ok",
+    "koodi_osuma": {
+     "paiva": true,
+     "kello": false
+    },
+    "malli_osuma": {
+     "paiva": true,
+     "kello": true
+    }
+   },
+   {
+    "viesti": 20,
+    "viite": "2026-02-19",
+    "odotettu": "2026-02-27T09:00",
+    "koodi": "2026-02-27",
+    "malli": "2026-02-27",
+    "malli_status": "ok",
+    "koodi_osuma": {
+     "paiva": true,
+     "kello": false
+    },
+    "malli_osuma": {
+     "paiva": true,
+     "kello": false
+    }
+   },
+   {
+    "viesti": 21,
+    "viite": "2026-02-20",
+    "odotettu": "2026-02-26",
+    "koodi": "2026-02-26",
+    "malli": "2026-02-26",
+    "malli_status": "ok",
+    "koodi_osuma": {
+     "paiva": true,
+     "kello": true
+    },
+    "malli_osuma": {
+     "paiva": true,
+     "kello": true
+    }
+   },
+   {
+    "viesti": 22,
+    "viite": "2026-02-26",
+    "odotettu": "2026-02-28T12:00",
+    "koodi": "2026-02-28T12:00",
+    "malli": "2026-02-26T12:00",
+    "malli_status": "ok",
+    "koodi_osuma": {
+     "paiva": true,
+     "kello": true
+    },
+    "malli_osuma": {
+     "paiva": false,
+     "kello": true
+    }
+   },
+   {
+    "viesti": 25,
+    "viite": "2026-03-05",
+    "odotettu": "2026-03-06T10:00",
+    "koodi": "2026-03-06T10:00",
+    "malli": "2026-03-06T10:00",
+    "malli_status": "ok",
+    "koodi_osuma": {
+     "paiva": true,
+     "kello": true
+    },
+    "malli_osuma": {
+     "paiva": true,
+     "kello": true
+    }
+   },
+   {
+    "viesti": 26,
+    "viite": "2026-03-10",
+    "odotettu": "2026-03-16",
+    "koodi": "2026-03-16",
+    "malli": "2026-03-16",
+    "malli_status": "ok",
+    "koodi_osuma": {
+     "paiva": true,
+     "kello": true
+    },
+    "malli_osuma": {
+     "paiva": true,
+     "kello": true
+    }
+   },
+   {
+    "viesti": 27,
+    "viite": "2026-03-16",
+    "odotettu": "2026-03-31T12:00",
+    "koodi": "2026-03-31T12:00",
+    "malli": "2026-03-31T12:00",
+    "malli_status": "ok",
+    "koodi_osuma": {
+     "paiva": true,
+     "kello": true
+    },
+    "malli_osuma": {
+     "paiva": true,
+     "kello": true
+    }
+   },
+   {
+    "viesti": 33,
+    "viite": "2026-04-17",
+    "odotettu": "2026-04-16",
+    "koodi": "2026-04-16",
+    "malli": null,
+    "malli_status": "unclear",
+    "koodi_osuma": {
+     "paiva": true,
+     "kello": true
+    },
+    "malli_osuma": {
+     "paiva": false,
+     "kello": false
+    }
+   },
+   {
+    "viesti": 34,
+    "viite": "2026-04-23",
+    "odotettu": "2026-04-28",
+    "koodi": "2026-04-28",
+    "malli": "2026-04-28",
+    "malli_status": "ok",
+    "koodi_osuma": {
+     "paiva": true,
+     "kello": true
+    },
+    "malli_osuma": {
+     "paiva": true,
+     "kello": true
+    }
+   },
+   {
+    "viesti": 37,
+    "viite": "2026-04-30",
+    "odotettu": "2026-05-21T07:30",
+    "koodi": "2026-05-21T07:30",
+    "malli": "2026-05-21T07:30",
+    "malli_status": "ok",
+    "koodi_osuma": {
+     "paiva": true,
+     "kello": true
+    },
+    "malli_osuma": {
+     "paiva": true,
+     "kello": true
+    }
+   }
+  ],
+  [
+   {
+    "viesti": 1,
+    "viite": "2026-02-05",
+    "odotettu": "2026-02-08T12:00",
+    "koodi": "2026-02-08T12:00",
+    "malli": "2026-02-08T12:00",
+    "malli_status": "ok",
+    "koodi_osuma": {
+     "paiva": true,
+     "kello": true
+    },
+    "malli_osuma": {
+     "paiva": true,
+     "kello": true
+    }
+   },
+   {
+    "viesti": 2,
+    "viite": "2026-02-05",
+    "odotettu": "2026-02-08T12:00",
+    "koodi": "2026-02-08T12:00",
+    "malli": "2026-02-08T12:00",
+    "malli_status": "ok",
+    "koodi_osuma": {
+     "paiva": true,
+     "kello": true
+    },
+    "malli_osuma": {
+     "paiva": true,
+     "kello": true
+    }
+   },
+   {
+    "viesti": 11,
+    "viite": "2026-02-07",
+    "odotettu": "2026-02-08T16:00",
+    "koodi": "2026-02-08T16:00",
+    "malli": "2026-02-08T16:00",
+    "malli_status": "ok",
+    "koodi_osuma": {
+     "paiva": true,
+     "kello": true
+    },
+    "malli_osuma": {
+     "paiva": true,
+     "kello": true
+    }
+   },
+   {
+    "viesti": 15,
+    "viite": "2026-02-10",
+    "odotettu": "2026-02-10T17:30",
+    "koodi": "2026-02-10T17:30",
+    "malli": "2026-02-10T17:30",
+    "malli_status": "ok",
+    "koodi_osuma": {
+     "paiva": true,
+     "kello": true
+    },
+    "malli_osuma": {
+     "paiva": true,
+     "kello": true
+    }
+   },
+   {
+    "viesti": 16,
+    "viite": "2026-02-12",
+    "odotettu": "2026-02-17T08:30",
+    "koodi": "2026-02-17T03:00",
+    "malli": "2026-02-17T08:30",
+    "malli_status": "ok",
+    "koodi_osuma": {
+     "paiva": true,
+     "kello": false
+    },
+    "malli_osuma": {
+     "paiva": true,
+     "kello": true
+    }
+   },
+   {
+    "viesti": 20,
+    "viite": "2026-02-19",
+    "odotettu": "2026-02-27T09:00",
+    "koodi": "2026-02-27",
+    "malli": "2026-02-27",
+    "malli_status": "ok",
+    "koodi_osuma": {
+     "paiva": true,
+     "kello": false
+    },
+    "malli_osuma": {
+     "paiva": true,
+     "kello": false
+    }
+   },
+   {
+    "viesti": 21,
+    "viite": "2026-02-20",
+    "odotettu": "2026-02-26",
+    "koodi": "2026-02-26",
+    "malli": "2026-02-26",
+    "malli_status": "ok",
+    "koodi_osuma": {
+     "paiva": true,
+     "kello": true
+    },
+    "malli_osuma": {
+     "paiva": true,
+     "kello": true
+    }
+   },
+   {
+    "viesti": 22,
+    "viite": "2026-02-26",
+    "odotettu": "2026-02-28T12:00",
+    "koodi": "2026-02-28T12:00",
+    "malli": "2026-02-26T12:00",
+    "malli_status": "ok",
+    "koodi_osuma": {
+     "paiva": true,
+     "kello": true
+    },
+    "malli_osuma": {
+     "paiva": false,
+     "kello": true
+    }
+   },
+   {
+    "viesti": 25,
+    "viite": "2026-03-05",
+    "odotettu": "2026-03-06T10:00",
+    "koodi": "2026-03-06T10:00",
+    "malli": "2026-03-06T10:00",
+    "malli_status": "ok",
+    "koodi_osuma": {
+     "paiva": true,
+     "kello": true
+    },
+    "malli_osuma": {
+     "paiva": true,
+     "kello": true
+    }
+   },
+   {
+    "viesti": 26,
+    "viite": "2026-03-10",
+    "odotettu": "2026-03-16",
+    "koodi": "2026-03-16",
+    "malli": "2026-03-16",
+    "malli_status": "ok",
+    "koodi_osuma": {
+     "paiva": true,
+     "kello": true
+    },
+    "malli_osuma": {
+     "paiva": true,
+     "kello": true
+    }
+   },
+   {
+    "viesti": 27,
+    "viite": "2026-03-16",
+    "odotettu": "2026-03-31T12:00",
+    "koodi": "2026-03-31T12:00",
+    "malli": "2026-03-31T12:00",
+    "malli_status": "ok",
+    "koodi_osuma": {
+     "paiva": true,
+     "kello": true
+    },
+    "malli_osuma": {
+     "paiva": true,
+     "kello": true
+    }
+   },
+   {
+    "viesti": 33,
+    "viite": "2026-04-17",
+    "odotettu": "2026-04-16",
+    "koodi": "2026-04-16",
+    "malli": null,
+    "malli_status": "unclear",
+    "koodi_osuma": {
+     "paiva": true,
+     "kello": true
+    },
+    "malli_osuma": {
+     "paiva": false,
+     "kello": false
+    }
+   },
+   {
+    "viesti": 34,
+    "viite": "2026-04-23",
+    "odotettu": "2026-04-28",
+    "koodi": "2026-04-28",
+    "malli": "2026-04-28",
+    "malli_status": "ok",
+    "koodi_osuma": {
+     "paiva": true,
+     "kello": true
+    },
+    "malli_osuma": {
+     "paiva": true,
+     "kello": true
+    }
+   },
+   {
+    "viesti": 37,
+    "viite": "2026-04-30",
+    "odotettu": "2026-05-21T07:30",
+    "koodi": "2026-05-21T07:30",
+    "malli": "2026-05-21T07:30",
+    "malli_status": "ok",
+    "koodi_osuma": {
+     "paiva": true,
+     "kello": true
+    },
+    "malli_osuma": {
+     "paiva": true,
+     "kello": true
+    }
+   }
+  ]
+ ]
+}

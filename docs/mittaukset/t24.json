@@ -1,0 +1,586 @@
+{
+  "ajettu": "2026-08-19T13:40:11.834Z",
+  "kirjoitettu": false,
+  "tapauksia": 41,
+  "kesto_s": 35,
+  "mediaani_ms": 817,
+  "A_vanhalla_henkilo": {
+    "n": 21,
+    "luokat": {
+      "oikein": 20,
+      "vaara": 1
+    },
+    "nimi_otsikossa": {
+      "oikein": 20,
+      "vaara": 1
+    },
+    "ei_nimea_otsikossa": {}
+  },
+  "B_ei_vertailukohtaa": {
+    "n": 20,
+    "status": {
+      "unclear": 11,
+      "ok": 9
+    },
+    "nimi_otsikossa_ja_tunnistettu": 7,
+    "ei_nimea_mutta_tunnistettu": 2
+  },
+  "tuntemattomia_nimia": 0,
+  "rivit": [
+    {
+      "id": 1,
+      "otsikko": "Vastakohtien voima - Lasten luoma taidepolku Koitelissa",
+      "alku": "2026-02-02",
+      "nimi_otsikossa": false,
+      "vanha": null,
+      "saatu": [],
+      "status": "unclear",
+      "luokka": null,
+      "kesto_ms": 2361
+    },
+    {
+      "id": 2,
+      "otsikko": "Luistelua",
+      "alku": "2026-02-02",
+      "nimi_otsikossa": false,
+      "vanha": null,
+      "saatu": [],
+      "status": "unclear",
+      "luokka": null,
+      "kesto_ms": 719
+    },
+    {
+      "id": 3,
+      "otsikko": "Luistelu - Eero",
+      "alku": "2026-02-09",
+      "nimi_otsikossa": true,
+      "vanha": null,
+      "saatu": [
+        "Eero"
+      ],
+      "status": "ok",
+      "luokka": null,
+      "kesto_ms": 844
+    },
+    {
+      "id": 4,
+      "otsikko": "Hiihtoa",
+      "alku": "2026-02-09",
+      "nimi_otsikossa": false,
+      "vanha": null,
+      "saatu": [],
+      "status": "unclear",
+      "luokka": null,
+      "kesto_ms": 743
+    },
+    {
+      "id": 5,
+      "otsikko": "A2-kielivalintainfo",
+      "alku": "2026-02-10T17:30",
+      "nimi_otsikossa": false,
+      "vanha": null,
+      "saatu": [],
+      "status": "unclear",
+      "luokka": null,
+      "kesto_ms": 770
+    },
+    {
+      "id": 6,
+      "otsikko": "Hiihtojakson aloitus - Eero",
+      "alku": "2026-02-11",
+      "nimi_otsikossa": true,
+      "vanha": null,
+      "saatu": [
+        "Eero"
+      ],
+      "status": "ok",
+      "luokka": null,
+      "kesto_ms": 879
+    },
+    {
+      "id": 7,
+      "otsikko": "Kanan fileeleikkeen viimeinen käyttöpäivä",
+      "alku": "2026-02-13",
+      "nimi_otsikossa": false,
+      "vanha": null,
+      "saatu": [],
+      "status": "unclear",
+      "luokka": null,
+      "kesto_ms": 802
+    },
+    {
+      "id": 8,
+      "otsikko": "Uintiviikko - Eero",
+      "alku": "2026-02-16",
+      "nimi_otsikossa": true,
+      "vanha": null,
+      "saatu": [
+        "Eero"
+      ],
+      "status": "ok",
+      "luokka": null,
+      "kesto_ms": 948
+    },
+    {
+      "id": 9,
+      "otsikko": "Koulu - Eero",
+      "alku": "2026-02-16T09:00",
+      "nimi_otsikossa": true,
+      "vanha": [
+        "Eero"
+      ],
+      "saatu": [
+        "Eero"
+      ],
+      "status": "ok",
+      "luokka": "oikein",
+      "kesto_ms": 779
+    },
+    {
+      "id": 10,
+      "otsikko": "Muistutus: Villasukat pihatapahtumaan - Aatos",
+      "alku": "2026-02-16T18:00",
+      "nimi_otsikossa": true,
+      "vanha": [
+        "Aatos"
+      ],
+      "saatu": [
+        "Aatos"
+      ],
+      "status": "ok",
+      "luokka": "oikein",
+      "kesto_ms": 944
+    },
+    {
+      "id": 11,
+      "otsikko": "Koulu - Eero",
+      "alku": "2026-02-17T08:15",
+      "nimi_otsikossa": true,
+      "vanha": [
+        "Eero"
+      ],
+      "saatu": [
+        "Eero"
+      ],
+      "status": "ok",
+      "luokka": "oikein",
+      "kesto_ms": 821
+    },
+    {
+      "id": 12,
+      "otsikko": "Päiväkodin yhteinen pihatapahtuma - Aatos",
+      "alku": "2026-02-17T08:30",
+      "nimi_otsikossa": true,
+      "vanha": [
+        "Aatos"
+      ],
+      "saatu": [
+        "Aatos"
+      ],
+      "status": "ok",
+      "luokka": "oikein",
+      "kesto_ms": 805
+    },
+    {
+      "id": 13,
+      "otsikko": "Kauppatilausten hakuaika",
+      "alku": "2026-02-17T18:00",
+      "nimi_otsikossa": false,
+      "vanha": null,
+      "saatu": [],
+      "status": "unclear",
+      "luokka": null,
+      "kesto_ms": 794
+    },
+    {
+      "id": 14,
+      "otsikko": "Koulu - Eero",
+      "alku": "2026-02-18T08:15",
+      "nimi_otsikossa": true,
+      "vanha": [
+        "Eero"
+      ],
+      "saatu": [
+        "Eero"
+      ],
+      "status": "ok",
+      "luokka": "oikein",
+      "kesto_ms": 748
+    },
+    {
+      "id": 15,
+      "otsikko": "Koulu - Eero",
+      "alku": "2026-02-19T08:15",
+      "nimi_otsikossa": true,
+      "vanha": [
+        "Eero"
+      ],
+      "saatu": [
+        "Eero"
+      ],
+      "status": "ok",
+      "luokka": "oikein",
+      "kesto_ms": 818
+    },
+    {
+      "id": 16,
+      "otsikko": "Koulu - Eero",
+      "alku": "2026-02-20T09:00",
+      "nimi_otsikossa": true,
+      "vanha": [
+        "Eero"
+      ],
+      "saatu": [
+        "Eero"
+      ],
+      "status": "ok",
+      "luokka": "oikein",
+      "kesto_ms": 745
+    },
+    {
+      "id": 17,
+      "otsikko": "Hiihto - Eero",
+      "alku": "2026-02-23",
+      "nimi_otsikossa": true,
+      "vanha": null,
+      "saatu": [
+        "Eero"
+      ],
+      "status": "ok",
+      "luokka": null,
+      "kesto_ms": 905
+    },
+    {
+      "id": 18,
+      "otsikko": "Matikan murtolukujakson koe - Eero",
+      "alku": "2026-02-26",
+      "nimi_otsikossa": true,
+      "vanha": [
+        "Eero"
+      ],
+      "saatu": [
+        "Eero"
+      ],
+      "status": "ok",
+      "luokka": "oikein",
+      "kesto_ms": 899
+    },
+    {
+      "id": 19,
+      "otsikko": "Muistutus: Hiihtoretki huomenna - Eero",
+      "alku": "2026-02-26T18:00",
+      "nimi_otsikossa": true,
+      "vanha": [
+        "Eero"
+      ],
+      "saatu": [
+        "Eero"
+      ],
+      "status": "ok",
+      "luokka": "oikein",
+      "kesto_ms": 821
+    },
+    {
+      "id": 20,
+      "otsikko": "Läheisen päivä",
+      "alku": "2026-02-27",
+      "nimi_otsikossa": false,
+      "vanha": null,
+      "saatu": [],
+      "status": "unclear",
+      "luokka": null,
+      "kesto_ms": 772
+    },
+    {
+      "id": 21,
+      "otsikko": "Hiihtoretki Kuusimajalle - Eero",
+      "alku": "2026-02-27T09:00",
+      "nimi_otsikossa": true,
+      "vanha": [
+        "Eero"
+      ],
+      "saatu": [
+        "Eero"
+      ],
+      "status": "ok",
+      "luokka": "oikein",
+      "kesto_ms": 965
+    },
+    {
+      "id": 22,
+      "otsikko": "Kauppatilausten hakuaika",
+      "alku": "2026-02-27T16:00",
+      "nimi_otsikossa": false,
+      "vanha": null,
+      "saatu": [],
+      "status": "unclear",
+      "luokka": null,
+      "kesto_ms": 732
+    },
+    {
+      "id": 23,
+      "otsikko": "Palaveri Marjan kanssa - Sanna",
+      "alku": "2026-02-28T16:00",
+      "nimi_otsikossa": true,
+      "vanha": null,
+      "saatu": [
+        "Sanna"
+      ],
+      "status": "ok",
+      "luokka": null,
+      "kesto_ms": 934
+    },
+    {
+      "id": 24,
+      "otsikko": "Makkaranpaistoa jäällä",
+      "alku": "2026-03-06T10:00",
+      "nimi_otsikossa": false,
+      "vanha": null,
+      "saatu": [],
+      "status": "unclear",
+      "luokka": null,
+      "kesto_ms": 891
+    },
+    {
+      "id": 25,
+      "otsikko": "Hiihto - Eero",
+      "alku": "2026-03-09",
+      "nimi_otsikossa": true,
+      "vanha": null,
+      "saatu": [
+        "Eero"
+      ],
+      "status": "ok",
+      "luokka": null,
+      "kesto_ms": 831
+    },
+    {
+      "id": 26,
+      "otsikko": "Hiihtovarusteet mukaan - Eero",
+      "alku": "2026-03-11",
+      "nimi_otsikossa": true,
+      "vanha": [
+        "Eero"
+      ],
+      "saatu": [
+        "Eero"
+      ],
+      "status": "ok",
+      "luokka": "oikein",
+      "kesto_ms": 788
+    },
+    {
+      "id": 27,
+      "otsikko": "KPS talviliiga",
+      "alku": "2026-03-14T11:30",
+      "nimi_otsikossa": false,
+      "vanha": null,
+      "saatu": [
+        "Eero"
+      ],
+      "status": "ok",
+      "luokka": null,
+      "kesto_ms": 786
+    },
+    {
+      "id": 28,
+      "otsikko": "Ympin koe - Eero",
+      "alku": "2026-03-16",
+      "nimi_otsikossa": true,
+      "vanha": [
+        "Eero"
+      ],
+      "saatu": [
+        "Eero"
+      ],
+      "status": "ok",
+      "luokka": "oikein",
+      "kesto_ms": 907
+    },
+    {
+      "id": 29,
+      "otsikko": "Sisäliikuntaa - Eero",
+      "alku": "2026-03-16",
+      "nimi_otsikossa": true,
+      "vanha": null,
+      "saatu": [
+        "Eero"
+      ],
+      "status": "ok",
+      "luokka": null,
+      "kesto_ms": 837
+    },
+    {
+      "id": 30,
+      "otsikko": "Vasu-arviointi",
+      "alku": "2026-04-01T12:45",
+      "nimi_otsikossa": false,
+      "vanha": null,
+      "saatu": [],
+      "status": "unclear",
+      "luokka": null,
+      "kesto_ms": 713
+    },
+    {
+      "id": 31,
+      "otsikko": "Matikan koe - Eero",
+      "alku": "2026-04-10",
+      "nimi_otsikossa": true,
+      "vanha": [
+        "Eero"
+      ],
+      "saatu": [
+        "Eero"
+      ],
+      "status": "ok",
+      "luokka": "oikein",
+      "kesto_ms": 817
+    },
+    {
+      "id": 32,
+      "otsikko": "KPS talviliiga",
+      "alku": "2026-04-11T11:30",
+      "nimi_otsikossa": false,
+      "vanha": null,
+      "saatu": [
+        "Eero"
+      ],
+      "status": "ok",
+      "luokka": null,
+      "kesto_ms": 720
+    },
+    {
+      "id": 33,
+      "otsikko": "Kirjastoretki pyörillä - Eero",
+      "alku": "2026-04-15",
+      "nimi_otsikossa": true,
+      "vanha": [
+        "Eero"
+      ],
+      "saatu": [
+        "Eero"
+      ],
+      "status": "ok",
+      "luokka": "oikein",
+      "kesto_ms": 919
+    },
+    {
+      "id": 34,
+      "otsikko": "Eero aloitti kirjan lukemisen - Eero",
+      "alku": "2026-04-16",
+      "nimi_otsikossa": true,
+      "vanha": [
+        "Eero"
+      ],
+      "saatu": [
+        "Eero"
+      ],
+      "status": "ok",
+      "luokka": "oikein",
+      "kesto_ms": 858
+    },
+    {
+      "id": 35,
+      "otsikko": "Monimuotoinen koulupiha - Eero",
+      "alku": "2026-04-21",
+      "nimi_otsikossa": true,
+      "vanha": [
+        "Eero"
+      ],
+      "saatu": [
+        "Eero"
+      ],
+      "status": "ok",
+      "luokka": "oikein",
+      "kesto_ms": 955
+    },
+    {
+      "id": 36,
+      "otsikko": "Vappunaamiaiset - Aatos",
+      "alku": "2026-04-28T09:00",
+      "nimi_otsikossa": true,
+      "vanha": [
+        "Aatos"
+      ],
+      "saatu": [
+        "Aatos"
+      ],
+      "status": "ok",
+      "luokka": "oikein",
+      "kesto_ms": 808
+    },
+    {
+      "id": 37,
+      "otsikko": "Niittypuisto - Eero",
+      "alku": "2026-04-29T17:15",
+      "nimi_otsikossa": true,
+      "vanha": [
+        "Eero"
+      ],
+      "saatu": [
+        "Eero"
+      ],
+      "status": "ok",
+      "luokka": "oikein",
+      "kesto_ms": 909
+    },
+    {
+      "id": 38,
+      "otsikko": "Vappuhulinat - Eero",
+      "alku": "2026-04-30",
+      "nimi_otsikossa": true,
+      "vanha": [
+        "Eero"
+      ],
+      "saatu": [
+        "Eero"
+      ],
+      "status": "ok",
+      "luokka": "oikein",
+      "kesto_ms": 799
+    },
+    {
+      "id": 39,
+      "otsikko": "Lehtomäen koulun kenttä - Eero",
+      "alku": "2026-05-01T16:15",
+      "nimi_otsikossa": true,
+      "vanha": [
+        "Eero"
+      ],
+      "saatu": [
+        "Eero"
+      ],
+      "status": "ok",
+      "luokka": "oikein",
+      "kesto_ms": 770
+    },
+    {
+      "id": 40,
+      "otsikko": "Kahvikeskustelu toimintakauden muutoksista",
+      "alku": "2026-05-21T07:30",
+      "nimi_otsikossa": false,
+      "vanha": null,
+      "saatu": [],
+      "status": "unclear",
+      "luokka": null,
+      "kesto_ms": 786
+    },
+    {
+      "id": 41,
+      "otsikko": "Paikallinen pihatapahtuma - Sanna",
+      "alku": "2026-05-26T15:00",
+      "nimi_otsikossa": true,
+      "vanha": [
+        "Sanna",
+        "Aatos",
+        "Eero"
+      ],
+      "saatu": [
+        "Sanna"
+      ],
+      "status": "ok",
+      "luokka": "vaara",
+      "kesto_ms": 757
+    }
+  ]
+}

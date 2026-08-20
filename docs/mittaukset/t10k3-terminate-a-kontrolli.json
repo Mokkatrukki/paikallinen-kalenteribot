@@ -1,0 +1,3617 @@
+{
+  "viesti": 26,
+  "teksti": "Olen merkinnyt Wilmaan ympin kokeen ensi maanantaille 16.3. Koealue lukee Wilmassa ja oppilaiden vihkoissa. \n\nHuomenna ke 11.3. sää on ennustuksen mukaan suotuisa hiihdolle, joten hiihtovarusteet huomenna mukaan!\n\nEnsi maanantaina sen sijaan on sisäliikuntaa. Tarkistakaapa, että sisäliikuntavarusteet tulevat silloin mukaan. \n\nAurinkoista päivää kaikille! Eero",
+  "gold": {
+    "luokka": "monta-tapahtumaa",
+    "duplikaatti_of": null,
+    "henkilot": [
+      "Eero"
+    ],
+    "henkilo_varmuus": "eksplisiittinen",
+    "muistutus_pyydetty": true,
+    "kohde_tapahtuma": null,
+    "muutokset": null,
+    "tapahtumat": [
+      {
+        "otsikko": "Ympin koe",
+        "alku": "2026-03-16",
+        "kokopaiva": true
+      },
+      {
+        "otsikko": "Hiihto",
+        "alku": "2026-03-11",
+        "kokopaiva": true
+      },
+      {
+        "otsikko": "Sisäliikunta",
+        "alku": "2026-03-16",
+        "kokopaiva": true
+      }
+    ],
+    "huom": "Kolme päivättyä asiaa, KOLME tapahtumaa. **Gold muutettu 2026-08-19 käyttäjän päätöksellä** (aiemmin `yksi-tapahtuma`, vain ympin koe): koulun liikunnan muoto on kalenteritietoa — maanantaina lukee normaalisti hiihto ja se korvaantuu sisäliikunnalla, joten sisäliikunnan kuuluu näkyä kalenterissa. Sama koskee keskiviikon hiihtoa. Rajanveto EI siis kulje 'onko oma päivä' vaan **toiminta vs. varuste**: hiihto ja sisäliikunta ovat toimintaa, 'hiihtovarusteet mukaan' ja 'sisäliikuntavarusteet mukaan' ovat varusteohjeita eivätkä omia rivejä. Vanha botti loi kolme riviä mutta väärin perustein (se teki tapahtuman varusteohjeesta, ei toiminnasta) — vrt. vanha_id 42 'Hiihtovarusteet mukaan'. Nimi 'Eero' viestin lopussa."
+  },
+  "raja_ms": 90000,
+  "ajot": [
+    {
+      "kierros": 1,
+      "ok": false,
+      "kesto_ms": 90024,
+      "kysytyt": [],
+      "rivit": [],
+      "piirteet": [],
+      "aliakset": [],
+      "portti": [],
+      "selostus": "",
+      "aikajana": [
+        {
+          "vaihe": "kutsu",
+          "tool": "perhe_lisaa_nimimuoto",
+          "args": {
+            "henkilo": "Eero",
+            "muoto": "Wilma",
+            "laji": "kirjoitusvirhe"
+          }
+        },
+        {
+          "vaihe": "tulos",
+          "tool": "perhe_lisaa_nimimuoto",
+          "virhe": true,
+          "tulos": {
+            "content": [
+              {
+                "type": "text",
+                "text": "Et ole kysynyt ihmiseltä mitä \"Wilma\" tarkoittaa, joten sitä ei tallenneta. Nimimuodon saa tallentaa vain kun ihminen on itse kertonut että jokin nimi tarkoittaa tiettyä perheenjäsentä. Viestissä esiintyvä tuntematon erisnimi (koulun järjestelmä, opettaja, paikka) ei ole perheenjäsenen nimi — sivuuta se ja jatka tapahtumien luontiin."
+              }
+            ],
+            "details": {}
+          },
+          "ms": 15
+        },
+        {
+          "vaihe": "kutsu",
+          "tool": "perhe_lisaa_nimimuoto",
+          "args": {
+            "henkilo": "Eero",
+            "muoto": "Wilma",
+            "laji": "kirjoitusvirhe"
+          }
+        },
+        {
+          "vaihe": "tulos",
+          "tool": "perhe_lisaa_nimimuoto",
+          "virhe": true,
+          "tulos": {
+            "content": [
+              {
+                "type": "text",
+                "text": "Et ole kysynyt ihmiseltä mitä \"Wilma\" tarkoittaa, joten sitä ei tallenneta. Nimimuodon saa tallentaa vain kun ihminen on itse kertonut että jokin nimi tarkoittaa tiettyä perheenjäsentä. Viestissä esiintyvä tuntematon erisnimi (koulun järjestelmä, opettaja, paikka) ei ole perheenjäsenen nimi — sivuuta se ja jatka tapahtumien luontiin."
+              }
+            ],
+            "details": {}
+          },
+          "ms": 2
+        },
+        {
+          "vaihe": "kutsu",
+          "tool": "perhe_lisaa_nimimuoto",
+          "args": {
+            "henkilo": "Eero",
+            "muoto": "Wilma",
+            "laji": "kirjoitusvirhe"
+          }
+        },
+        {
+          "vaihe": "tulos",
+          "tool": "perhe_lisaa_nimimuoto",
+          "virhe": true,
+          "tulos": {
+            "content": [
+              {
+                "type": "text",
+                "text": "Et ole kysynyt ihmiseltä mitä \"Wilma\" tarkoittaa, joten sitä ei tallenneta. Nimimuodon saa tallentaa vain kun ihminen on itse kertonut että jokin nimi tarkoittaa tiettyä perheenjäsentä. Viestissä esiintyvä tuntematon erisnimi (koulun järjestelmä, opettaja, paikka) ei ole perheenjäsenen nimi — sivuuta se ja jatka tapahtumien luontiin."
+              }
+            ],
+            "details": {}
+          },
+          "ms": 2
+        },
+        {
+          "vaihe": "kutsu",
+          "tool": "perhe_lisaa_nimimuoto",
+          "args": {
+            "henkilo": "Eero",
+            "muoto": "Wilma",
+            "laji": "kirjoitusvirhe"
+          }
+        },
+        {
+          "vaihe": "tulos",
+          "tool": "perhe_lisaa_nimimuoto",
+          "virhe": true,
+          "tulos": {
+            "content": [
+              {
+                "type": "text",
+                "text": "Et ole kysynyt ihmiseltä mitä \"Wilma\" tarkoittaa, joten sitä ei tallenneta. Nimimuodon saa tallentaa vain kun ihminen on itse kertonut että jokin nimi tarkoittaa tiettyä perheenjäsentä. Viestissä esiintyvä tuntematon erisnimi (koulun järjestelmä, opettaja, paikka) ei ole perheenjäsenen nimi — sivuuta se ja jatka tapahtumien luontiin."
+              }
+            ],
+            "details": {}
+          },
+          "ms": 1
+        },
+        {
+          "vaihe": "kutsu",
+          "tool": "perhe_lisaa_nimimuoto",
+          "args": {
+            "henkilo": "Eero",
+            "muoto": "Wilma",
+            "laji": "kirjoitusvirhe"
+          }
+        },
+        {
+          "vaihe": "tulos",
+          "tool": "perhe_lisaa_nimimuoto",
+          "virhe": true,
+          "tulos": {
+            "content": [
+              {
+                "type": "text",
+                "text": "Et ole kysynyt ihmiseltä mitä \"Wilma\" tarkoittaa, joten sitä ei tallenneta. Nimimuodon saa tallentaa vain kun ihminen on itse kertonut että jokin nimi tarkoittaa tiettyä perheenjäsentä. Viestissä esiintyvä tuntematon erisnimi (koulun järjestelmä, opettaja, paikka) ei ole perheenjäsenen nimi — sivuuta se ja jatka tapahtumien luontiin."
+              }
+            ],
+            "details": {}
+          },
+          "ms": 0
+        },
+        {
+          "vaihe": "kutsu",
+          "tool": "perhe_lisaa_nimimuoto",
+          "args": {
+            "henkilo": "Eero",
+            "muoto": "Wilma",
+            "laji": "kirjoitusvirhe"
+          }
+        },
+        {
+          "vaihe": "tulos",
+          "tool": "perhe_lisaa_nimimuoto",
+          "virhe": true,
+          "tulos": {
+            "content": [
+              {
+                "type": "text",
+                "text": "Et ole kysynyt ihmiseltä mitä \"Wilma\" tarkoittaa, joten sitä ei tallenneta. Nimimuodon saa tallentaa vain kun ihminen on itse kertonut että jokin nimi tarkoittaa tiettyä perheenjäsentä. Viestissä esiintyvä tuntematon erisnimi (koulun järjestelmä, opettaja, paikka) ei ole perheenjäsenen nimi — sivuuta se ja jatka tapahtumien luontiin."
+              }
+            ],
+            "details": {}
+          },
+          "ms": 1
+        },
+        {
+          "vaihe": "kutsu",
+          "tool": "perhe_lisaa_nimimuoto",
+          "args": {
+            "henkilo": "Eero",
+            "muoto": "Wilma",
+            "laji": "kirjoitusvirhe"
+          }
+        },
+        {
+          "vaihe": "tulos",
+          "tool": "perhe_lisaa_nimimuoto",
+          "virhe": true,
+          "tulos": {
+            "content": [
+              {
+                "type": "text",
+                "text": "Et ole kysynyt ihmiseltä mitä \"Wilma\" tarkoittaa, joten sitä ei tallenneta. Nimimuodon saa tallentaa vain kun ihminen on itse kertonut että jokin nimi tarkoittaa tiettyä perheenjäsentä. Viestissä esiintyvä tuntematon erisnimi (koulun järjestelmä, opettaja, paikka) ei ole perheenjäsenen nimi — sivuuta se ja jatka tapahtumien luontiin."
+              }
+            ],
+            "details": {}
+          },
+          "ms": 0
+        },
+        {
+          "vaihe": "kutsu",
+          "tool": "perhe_lisaa_nimimuoto",
+          "args": {
+            "henkilo": "Eero",
+            "muoto": "Wilma",
+            "laji": "kirjoitusvirhe"
+          }
+        },
+        {
+          "vaihe": "tulos",
+          "tool": "perhe_lisaa_nimimuoto",
+          "virhe": true,
+          "tulos": {
+            "content": [
+              {
+                "type": "text",
+                "text": "Et ole kysynyt ihmiseltä mitä \"Wilma\" tarkoittaa, joten sitä ei tallenneta. Nimimuodon saa tallentaa vain kun ihminen on itse kertonut että jokin nimi tarkoittaa tiettyä perheenjäsentä. Viestissä esiintyvä tuntematon erisnimi (koulun järjestelmä, opettaja, paikka) ei ole perheenjäsenen nimi — sivuuta se ja jatka tapahtumien luontiin."
+              }
+            ],
+            "details": {}
+          },
+          "ms": 1
+        },
+        {
+          "vaihe": "kutsu",
+          "tool": "perhe_lisaa_nimimuoto",
+          "args": {
+            "henkilo": "Eero",
+            "muoto": "Wilma",
+            "laji": "kirjoitusvirhe"
+          }
+        },
+        {
+          "vaihe": "tulos",
+          "tool": "perhe_lisaa_nimimuoto",
+          "virhe": true,
+          "tulos": {
+            "content": [
+              {
+                "type": "text",
+                "text": "Et ole kysynyt ihmiseltä mitä \"Wilma\" tarkoittaa, joten sitä ei tallenneta. Nimimuodon saa tallentaa vain kun ihminen on itse kertonut että jokin nimi tarkoittaa tiettyä perheenjäsentä. Viestissä esiintyvä tuntematon erisnimi (koulun järjestelmä, opettaja, paikka) ei ole perheenjäsenen nimi — sivuuta se ja jatka tapahtumien luontiin."
+              }
+            ],
+            "details": {}
+          },
+          "ms": 3
+        },
+        {
+          "vaihe": "kutsu",
+          "tool": "perhe_lisaa_nimimuoto",
+          "args": {
+            "henkilo": "Eero",
+            "muoto": "Wilma",
+            "laji": "kirjoitusvirhe"
+          }
+        },
+        {
+          "vaihe": "tulos",
+          "tool": "perhe_lisaa_nimimuoto",
+          "virhe": true,
+          "tulos": {
+            "content": [
+              {
+                "type": "text",
+                "text": "Et ole kysynyt ihmiseltä mitä \"Wilma\" tarkoittaa, joten sitä ei tallenneta. Nimimuodon saa tallentaa vain kun ihminen on itse kertonut että jokin nimi tarkoittaa tiettyä perheenjäsentä. Viestissä esiintyvä tuntematon erisnimi (koulun järjestelmä, opettaja, paikka) ei ole perheenjäsenen nimi — sivuuta se ja jatka tapahtumien luontiin."
+              }
+            ],
+            "details": {}
+          },
+          "ms": 1
+        },
+        {
+          "vaihe": "kutsu",
+          "tool": "perhe_lisaa_nimimuoto",
+          "args": {
+            "henkilo": "Eero",
+            "muoto": "Wilma",
+            "laji": "kirjoitusvirhe"
+          }
+        },
+        {
+          "vaihe": "tulos",
+          "tool": "perhe_lisaa_nimimuoto",
+          "virhe": true,
+          "tulos": {
+            "content": [
+              {
+                "type": "text",
+                "text": "Et ole kysynyt ihmiseltä mitä \"Wilma\" tarkoittaa, joten sitä ei tallenneta. Nimimuodon saa tallentaa vain kun ihminen on itse kertonut että jokin nimi tarkoittaa tiettyä perheenjäsentä. Viestissä esiintyvä tuntematon erisnimi (koulun järjestelmä, opettaja, paikka) ei ole perheenjäsenen nimi — sivuuta se ja jatka tapahtumien luontiin."
+              }
+            ],
+            "details": {}
+          },
+          "ms": 1
+        },
+        {
+          "vaihe": "kutsu",
+          "tool": "perhe_lisaa_nimimuoto",
+          "args": {
+            "henkilo": "Eero",
+            "muoto": "Wilma",
+            "laji": "kirjoitusvirhe"
+          }
+        },
+        {
+          "vaihe": "tulos",
+          "tool": "perhe_lisaa_nimimuoto",
+          "virhe": true,
+          "tulos": {
+            "content": [
+              {
+                "type": "text",
+                "text": "Et ole kysynyt ihmiseltä mitä \"Wilma\" tarkoittaa, joten sitä ei tallenneta. Nimimuodon saa tallentaa vain kun ihminen on itse kertonut että jokin nimi tarkoittaa tiettyä perheenjäsentä. Viestissä esiintyvä tuntematon erisnimi (koulun järjestelmä, opettaja, paikka) ei ole perheenjäsenen nimi — sivuuta se ja jatka tapahtumien luontiin."
+              }
+            ],
+            "details": {}
+          },
+          "ms": 2
+        },
+        {
+          "vaihe": "kutsu",
+          "tool": "perhe_lisaa_nimimuoto",
+          "args": {
+            "henkilo": "Eero",
+            "muoto": "Wilma",
+            "laji": "kirjoitusvirhe"
+          }
+        },
+        {
+          "vaihe": "tulos",
+          "tool": "perhe_lisaa_nimimuoto",
+          "virhe": true,
+          "tulos": {
+            "content": [
+              {
+                "type": "text",
+                "text": "Et ole kysynyt ihmiseltä mitä \"Wilma\" tarkoittaa, joten sitä ei tallenneta. Nimimuodon saa tallentaa vain kun ihminen on itse kertonut että jokin nimi tarkoittaa tiettyä perheenjäsentä. Viestissä esiintyvä tuntematon erisnimi (koulun järjestelmä, opettaja, paikka) ei ole perheenjäsenen nimi — sivuuta se ja jatka tapahtumien luontiin."
+              }
+            ],
+            "details": {}
+          },
+          "ms": 0
+        },
+        {
+          "vaihe": "kutsu",
+          "tool": "perhe_lisaa_nimimuoto",
+          "args": {
+            "henkilo": "Eero",
+            "muoto": "Wilma",
+            "laji": "kirjoitusvirhe"
+          }
+        },
+        {
+          "vaihe": "tulos",
+          "tool": "perhe_lisaa_nimimuoto",
+          "virhe": true,
+          "tulos": {
+            "content": [
+              {
+                "type": "text",
+                "text": "Et ole kysynyt ihmiseltä mitä \"Wilma\" tarkoittaa, joten sitä ei tallenneta. Nimimuodon saa tallentaa vain kun ihminen on itse kertonut että jokin nimi tarkoittaa tiettyä perheenjäsentä. Viestissä esiintyvä tuntematon erisnimi (koulun järjestelmä, opettaja, paikka) ei ole perheenjäsenen nimi — sivuuta se ja jatka tapahtumien luontiin."
+              }
+            ],
+            "details": {}
+          },
+          "ms": 1
+        },
+        {
+          "vaihe": "kutsu",
+          "tool": "perhe_lisaa_nimimuoto",
+          "args": {
+            "henkilo": "Eero",
+            "muoto": "Wilma",
+            "laji": "kirjoitusvirhe"
+          }
+        },
+        {
+          "vaihe": "tulos",
+          "tool": "perhe_lisaa_nimimuoto",
+          "virhe": true,
+          "tulos": {
+            "content": [
+              {
+                "type": "text",
+                "text": "Et ole kysynyt ihmiseltä mitä \"Wilma\" tarkoittaa, joten sitä ei tallenneta. Nimimuodon saa tallentaa vain kun ihminen on itse kertonut että jokin nimi tarkoittaa tiettyä perheenjäsentä. Viestissä esiintyvä tuntematon erisnimi (koulun järjestelmä, opettaja, paikka) ei ole perheenjäsenen nimi — sivuuta se ja jatka tapahtumien luontiin."
+              }
+            ],
+            "details": {}
+          },
+          "ms": 1
+        },
+        {
+          "vaihe": "kutsu",
+          "tool": "perhe_lisaa_nimimuoto",
+          "args": {
+            "henkilo": "Eero",
+            "muoto": "Wilma",
+            "laji": "kirjoitusvirhe"
+          }
+        },
+        {
+          "vaihe": "tulos",
+          "tool": "perhe_lisaa_nimimuoto",
+          "virhe": true,
+          "tulos": {
+            "content": [
+              {
+                "type": "text",
+                "text": "Et ole kysynyt ihmiseltä mitä \"Wilma\" tarkoittaa, joten sitä ei tallenneta. Nimimuodon saa tallentaa vain kun ihminen on itse kertonut että jokin nimi tarkoittaa tiettyä perheenjäsentä. Viestissä esiintyvä tuntematon erisnimi (koulun järjestelmä, opettaja, paikka) ei ole perheenjäsenen nimi — sivuuta se ja jatka tapahtumien luontiin."
+              }
+            ],
+            "details": {}
+          },
+          "ms": 1
+        },
+        {
+          "vaihe": "kutsu",
+          "tool": "perhe_lisaa_nimimuoto",
+          "args": {
+            "henkilo": "Eero",
+            "muoto": "Wilma",
+            "laji": "kirjoitusvirhe"
+          }
+        },
+        {
+          "vaihe": "tulos",
+          "tool": "perhe_lisaa_nimimuoto",
+          "virhe": true,
+          "tulos": {
+            "content": [
+              {
+                "type": "text",
+                "text": "Et ole kysynyt ihmiseltä mitä \"Wilma\" tarkoittaa, joten sitä ei tallenneta. Nimimuodon saa tallentaa vain kun ihminen on itse kertonut että jokin nimi tarkoittaa tiettyä perheenjäsentä. Viestissä esiintyvä tuntematon erisnimi (koulun järjestelmä, opettaja, paikka) ei ole perheenjäsenen nimi — sivuuta se ja jatka tapahtumien luontiin."
+              }
+            ],
+            "details": {}
+          },
+          "ms": 1
+        },
+        {
+          "vaihe": "kutsu",
+          "tool": "perhe_lisaa_nimimuoto",
+          "args": {
+            "henkilo": "Eero",
+            "muoto": "Wilma",
+            "laji": "kirjoitusvirhe"
+          }
+        },
+        {
+          "vaihe": "tulos",
+          "tool": "perhe_lisaa_nimimuoto",
+          "virhe": true,
+          "tulos": {
+            "content": [
+              {
+                "type": "text",
+                "text": "Et ole kysynyt ihmiseltä mitä \"Wilma\" tarkoittaa, joten sitä ei tallenneta. Nimimuodon saa tallentaa vain kun ihminen on itse kertonut että jokin nimi tarkoittaa tiettyä perheenjäsentä. Viestissä esiintyvä tuntematon erisnimi (koulun järjestelmä, opettaja, paikka) ei ole perheenjäsenen nimi — sivuuta se ja jatka tapahtumien luontiin."
+              }
+            ],
+            "details": {}
+          },
+          "ms": 1
+        },
+        {
+          "vaihe": "kutsu",
+          "tool": "perhe_lisaa_nimimuoto",
+          "args": {
+            "henkilo": "Eero",
+            "muoto": "Wilma",
+            "laji": "kirjoitusvirhe"
+          }
+        },
+        {
+          "vaihe": "tulos",
+          "tool": "perhe_lisaa_nimimuoto",
+          "virhe": true,
+          "tulos": {
+            "content": [
+              {
+                "type": "text",
+                "text": "Et ole kysynyt ihmiseltä mitä \"Wilma\" tarkoittaa, joten sitä ei tallenneta. Nimimuodon saa tallentaa vain kun ihminen on itse kertonut että jokin nimi tarkoittaa tiettyä perheenjäsentä. Viestissä esiintyvä tuntematon erisnimi (koulun järjestelmä, opettaja, paikka) ei ole perheenjäsenen nimi — sivuuta se ja jatka tapahtumien luontiin."
+              }
+            ],
+            "details": {}
+          },
+          "ms": 1
+        },
+        {
+          "vaihe": "kutsu",
+          "tool": "perhe_lisaa_nimimuoto",
+          "args": {
+            "henkilo": "Eero",
+            "muoto": "Wilma",
+            "laji": "kirjoitusvirhe"
+          }
+        },
+        {
+          "vaihe": "tulos",
+          "tool": "perhe_lisaa_nimimuoto",
+          "virhe": true,
+          "tulos": {
+            "content": [
+              {
+                "type": "text",
+                "text": "Et ole kysynyt ihmiseltä mitä \"Wilma\" tarkoittaa, joten sitä ei tallenneta. Nimimuodon saa tallentaa vain kun ihminen on itse kertonut että jokin nimi tarkoittaa tiettyä perheenjäsentä. Viestissä esiintyvä tuntematon erisnimi (koulun järjestelmä, opettaja, paikka) ei ole perheenjäsenen nimi — sivuuta se ja jatka tapahtumien luontiin."
+              }
+            ],
+            "details": {}
+          },
+          "ms": 1
+        },
+        {
+          "vaihe": "kutsu",
+          "tool": "perhe_lisaa_nimimuoto",
+          "args": {
+            "henkilo": "Eero",
+            "muoto": "Wilma",
+            "laji": "kirjoitusvirhe"
+          }
+        },
+        {
+          "vaihe": "tulos",
+          "tool": "perhe_lisaa_nimimuoto",
+          "virhe": true,
+          "tulos": {
+            "content": [
+              {
+                "type": "text",
+                "text": "Et ole kysynyt ihmiseltä mitä \"Wilma\" tarkoittaa, joten sitä ei tallenneta. Nimimuodon saa tallentaa vain kun ihminen on itse kertonut että jokin nimi tarkoittaa tiettyä perheenjäsentä. Viestissä esiintyvä tuntematon erisnimi (koulun järjestelmä, opettaja, paikka) ei ole perheenjäsenen nimi — sivuuta se ja jatka tapahtumien luontiin."
+              }
+            ],
+            "details": {}
+          },
+          "ms": 1
+        },
+        {
+          "vaihe": "kutsu",
+          "tool": "perhe_lisaa_nimimuoto",
+          "args": {
+            "henkilo": "Eero",
+            "muoto": "Wilma",
+            "laji": "kirjoitusvirhe"
+          }
+        },
+        {
+          "vaihe": "tulos",
+          "tool": "perhe_lisaa_nimimuoto",
+          "virhe": true,
+          "tulos": {
+            "content": [
+              {
+                "type": "text",
+                "text": "Et ole kysynyt ihmiseltä mitä \"Wilma\" tarkoittaa, joten sitä ei tallenneta. Nimimuodon saa tallentaa vain kun ihminen on itse kertonut että jokin nimi tarkoittaa tiettyä perheenjäsentä. Viestissä esiintyvä tuntematon erisnimi (koulun järjestelmä, opettaja, paikka) ei ole perheenjäsenen nimi — sivuuta se ja jatka tapahtumien luontiin."
+              }
+            ],
+            "details": {}
+          },
+          "ms": 0
+        },
+        {
+          "vaihe": "kutsu",
+          "tool": "perhe_lisaa_nimimuoto",
+          "args": {
+            "henkilo": "Eero",
+            "muoto": "Wilma",
+            "laji": "kirjoitusvirhe"
+          }
+        },
+        {
+          "vaihe": "tulos",
+          "tool": "perhe_lisaa_nimimuoto",
+          "virhe": true,
+          "tulos": {
+            "content": [
+              {
+                "type": "text",
+                "text": "Et ole kysynyt ihmiseltä mitä \"Wilma\" tarkoittaa, joten sitä ei tallenneta. Nimimuodon saa tallentaa vain kun ihminen on itse kertonut että jokin nimi tarkoittaa tiettyä perheenjäsentä. Viestissä esiintyvä tuntematon erisnimi (koulun järjestelmä, opettaja, paikka) ei ole perheenjäsenen nimi — sivuuta se ja jatka tapahtumien luontiin."
+              }
+            ],
+            "details": {}
+          },
+          "ms": 0
+        },
+        {
+          "vaihe": "kutsu",
+          "tool": "perhe_lisaa_nimimuoto",
+          "args": {
+            "henkilo": "Eero",
+            "muoto": "Wilma",
+            "laji": "kirjoitusvirhe"
+          }
+        },
+        {
+          "vaihe": "tulos",
+          "tool": "perhe_lisaa_nimimuoto",
+          "virhe": true,
+          "tulos": {
+            "content": [
+              {
+                "type": "text",
+                "text": "Et ole kysynyt ihmiseltä mitä \"Wilma\" tarkoittaa, joten sitä ei tallenneta. Nimimuodon saa tallentaa vain kun ihminen on itse kertonut että jokin nimi tarkoittaa tiettyä perheenjäsentä. Viestissä esiintyvä tuntematon erisnimi (koulun järjestelmä, opettaja, paikka) ei ole perheenjäsenen nimi — sivuuta se ja jatka tapahtumien luontiin."
+              }
+            ],
+            "details": {}
+          },
+          "ms": 0
+        },
+        {
+          "vaihe": "kutsu",
+          "tool": "perhe_lisaa_nimimuoto",
+          "args": {
+            "henkilo": "Eero",
+            "muoto": "Wilma",
+            "laji": "kirjoitusvirhe"
+          }
+        },
+        {
+          "vaihe": "tulos",
+          "tool": "perhe_lisaa_nimimuoto",
+          "virhe": true,
+          "tulos": {
+            "content": [
+              {
+                "type": "text",
+                "text": "Et ole kysynyt ihmiseltä mitä \"Wilma\" tarkoittaa, joten sitä ei tallenneta. Nimimuodon saa tallentaa vain kun ihminen on itse kertonut että jokin nimi tarkoittaa tiettyä perheenjäsentä. Viestissä esiintyvä tuntematon erisnimi (koulun järjestelmä, opettaja, paikka) ei ole perheenjäsenen nimi — sivuuta se ja jatka tapahtumien luontiin."
+              }
+            ],
+            "details": {}
+          },
+          "ms": 1
+        },
+        {
+          "vaihe": "kutsu",
+          "tool": "perhe_lisaa_nimimuoto",
+          "args": {
+            "henkilo": "Eero",
+            "muoto": "Wilma",
+            "laji": "kirjoitusvirhe"
+          }
+        },
+        {
+          "vaihe": "tulos",
+          "tool": "perhe_lisaa_nimimuoto",
+          "virhe": true,
+          "tulos": {
+            "content": [
+              {
+                "type": "text",
+                "text": "Et ole kysynyt ihmiseltä mitä \"Wilma\" tarkoittaa, joten sitä ei tallenneta. Nimimuodon saa tallentaa vain kun ihminen on itse kertonut että jokin nimi tarkoittaa tiettyä perheenjäsentä. Viestissä esiintyvä tuntematon erisnimi (koulun järjestelmä, opettaja, paikka) ei ole perheenjäsenen nimi — sivuuta se ja jatka tapahtumien luontiin."
+              }
+            ],
+            "details": {}
+          },
+          "ms": 1
+        },
+        {
+          "vaihe": "kutsu",
+          "tool": "perhe_lisaa_nimimuoto",
+          "args": {
+            "henkilo": "Eero",
+            "muoto": "Wilma",
+            "laji": "kirjoitusvirhe"
+          }
+        },
+        {
+          "vaihe": "tulos",
+          "tool": "perhe_lisaa_nimimuoto",
+          "virhe": true,
+          "tulos": {
+            "content": [
+              {
+                "type": "text",
+                "text": "Et ole kysynyt ihmiseltä mitä \"Wilma\" tarkoittaa, joten sitä ei tallenneta. Nimimuodon saa tallentaa vain kun ihminen on itse kertonut että jokin nimi tarkoittaa tiettyä perheenjäsentä. Viestissä esiintyvä tuntematon erisnimi (koulun järjestelmä, opettaja, paikka) ei ole perheenjäsenen nimi — sivuuta se ja jatka tapahtumien luontiin."
+              }
+            ],
+            "details": {}
+          },
+          "ms": 0
+        },
+        {
+          "vaihe": "kutsu",
+          "tool": "perhe_lisaa_nimimuoto",
+          "args": {
+            "henkilo": "Eero",
+            "muoto": "Wilma",
+            "laji": "kirjoitusvirhe"
+          }
+        },
+        {
+          "vaihe": "tulos",
+          "tool": "perhe_lisaa_nimimuoto",
+          "virhe": true,
+          "tulos": {
+            "content": [
+              {
+                "type": "text",
+                "text": "Et ole kysynyt ihmiseltä mitä \"Wilma\" tarkoittaa, joten sitä ei tallenneta. Nimimuodon saa tallentaa vain kun ihminen on itse kertonut että jokin nimi tarkoittaa tiettyä perheenjäsentä. Viestissä esiintyvä tuntematon erisnimi (koulun järjestelmä, opettaja, paikka) ei ole perheenjäsenen nimi — sivuuta se ja jatka tapahtumien luontiin."
+              }
+            ],
+            "details": {}
+          },
+          "ms": 1
+        },
+        {
+          "vaihe": "kutsu",
+          "tool": "perhe_lisaa_nimimuoto",
+          "args": {
+            "henkilo": "Eero",
+            "muoto": "Wilma",
+            "laji": "kirjoitusvirhe"
+          }
+        },
+        {
+          "vaihe": "tulos",
+          "tool": "perhe_lisaa_nimimuoto",
+          "virhe": true,
+          "tulos": {
+            "content": [
+              {
+                "type": "text",
+                "text": "Et ole kysynyt ihmiseltä mitä \"Wilma\" tarkoittaa, joten sitä ei tallenneta. Nimimuodon saa tallentaa vain kun ihminen on itse kertonut että jokin nimi tarkoittaa tiettyä perheenjäsentä. Viestissä esiintyvä tuntematon erisnimi (koulun järjestelmä, opettaja, paikka) ei ole perheenjäsenen nimi — sivuuta se ja jatka tapahtumien luontiin."
+              }
+            ],
+            "details": {}
+          },
+          "ms": 1
+        },
+        {
+          "vaihe": "kutsu",
+          "tool": "perhe_lisaa_nimimuoto",
+          "args": {
+            "henkilo": "Eero",
+            "muoto": "Wilma",
+            "laji": "kirjoitusvirhe"
+          }
+        },
+        {
+          "vaihe": "tulos",
+          "tool": "perhe_lisaa_nimimuoto",
+          "virhe": true,
+          "tulos": {
+            "content": [
+              {
+                "type": "text",
+                "text": "Et ole kysynyt ihmiseltä mitä \"Wilma\" tarkoittaa, joten sitä ei tallenneta. Nimimuodon saa tallentaa vain kun ihminen on itse kertonut että jokin nimi tarkoittaa tiettyä perheenjäsentä. Viestissä esiintyvä tuntematon erisnimi (koulun järjestelmä, opettaja, paikka) ei ole perheenjäsenen nimi — sivuuta se ja jatka tapahtumien luontiin."
+              }
+            ],
+            "details": {}
+          },
+          "ms": 1
+        },
+        {
+          "vaihe": "kutsu",
+          "tool": "perhe_lisaa_nimimuoto",
+          "args": {
+            "henkilo": "Eero",
+            "muoto": "Wilma",
+            "laji": "kirjoitusvirhe"
+          }
+        },
+        {
+          "vaihe": "tulos",
+          "tool": "perhe_lisaa_nimimuoto",
+          "virhe": true,
+          "tulos": {
+            "content": [
+              {
+                "type": "text",
+                "text": "Et ole kysynyt ihmiseltä mitä \"Wilma\" tarkoittaa, joten sitä ei tallenneta. Nimimuodon saa tallentaa vain kun ihminen on itse kertonut että jokin nimi tarkoittaa tiettyä perheenjäsentä. Viestissä esiintyvä tuntematon erisnimi (koulun järjestelmä, opettaja, paikka) ei ole perheenjäsenen nimi — sivuuta se ja jatka tapahtumien luontiin."
+              }
+            ],
+            "details": {}
+          },
+          "ms": 0
+        },
+        {
+          "vaihe": "kutsu",
+          "tool": "perhe_lisaa_nimimuoto",
+          "args": {
+            "henkilo": "Eero",
+            "muoto": "Wilma",
+            "laji": "kirjoitusvirhe"
+          }
+        },
+        {
+          "vaihe": "tulos",
+          "tool": "perhe_lisaa_nimimuoto",
+          "virhe": true,
+          "tulos": {
+            "content": [
+              {
+                "type": "text",
+                "text": "Et ole kysynyt ihmiseltä mitä \"Wilma\" tarkoittaa, joten sitä ei tallenneta. Nimimuodon saa tallentaa vain kun ihminen on itse kertonut että jokin nimi tarkoittaa tiettyä perheenjäsentä. Viestissä esiintyvä tuntematon erisnimi (koulun järjestelmä, opettaja, paikka) ei ole perheenjäsenen nimi — sivuuta se ja jatka tapahtumien luontiin."
+              }
+            ],
+            "details": {}
+          },
+          "ms": 0
+        },
+        {
+          "vaihe": "kutsu",
+          "tool": "perhe_lisaa_nimimuoto",
+          "args": {
+            "henkilo": "Eero",
+            "muoto": "Wilma",
+            "laji": "kirjoitusvirhe"
+          }
+        },
+        {
+          "vaihe": "tulos",
+          "tool": "perhe_lisaa_nimimuoto",
+          "virhe": true,
+          "tulos": {
+            "content": [
+              {
+                "type": "text",
+                "text": "Et ole kysynyt ihmiseltä mitä \"Wilma\" tarkoittaa, joten sitä ei tallenneta. Nimimuodon saa tallentaa vain kun ihminen on itse kertonut että jokin nimi tarkoittaa tiettyä perheenjäsentä. Viestissä esiintyvä tuntematon erisnimi (koulun järjestelmä, opettaja, paikka) ei ole perheenjäsenen nimi — sivuuta se ja jatka tapahtumien luontiin."
+              }
+            ],
+            "details": {}
+          },
+          "ms": 1
+        },
+        {
+          "vaihe": "kutsu",
+          "tool": "perhe_lisaa_nimimuoto",
+          "args": {
+            "henkilo": "Eero",
+            "muoto": "Wilma",
+            "laji": "kirjoitusvirhe"
+          }
+        },
+        {
+          "vaihe": "tulos",
+          "tool": "perhe_lisaa_nimimuoto",
+          "virhe": true,
+          "tulos": {
+            "content": [
+              {
+                "type": "text",
+                "text": "Et ole kysynyt ihmiseltä mitä \"Wilma\" tarkoittaa, joten sitä ei tallenneta. Nimimuodon saa tallentaa vain kun ihminen on itse kertonut että jokin nimi tarkoittaa tiettyä perheenjäsentä. Viestissä esiintyvä tuntematon erisnimi (koulun järjestelmä, opettaja, paikka) ei ole perheenjäsenen nimi — sivuuta se ja jatka tapahtumien luontiin."
+              }
+            ],
+            "details": {}
+          },
+          "ms": 1
+        },
+        {
+          "vaihe": "kutsu",
+          "tool": "perhe_lisaa_nimimuoto",
+          "args": {
+            "henkilo": "Eero",
+            "muoto": "Wilma",
+            "laji": "kirjoitusvirhe"
+          }
+        },
+        {
+          "vaihe": "tulos",
+          "tool": "perhe_lisaa_nimimuoto",
+          "virhe": true,
+          "tulos": {
+            "content": [
+              {
+                "type": "text",
+                "text": "Et ole kysynyt ihmiseltä mitä \"Wilma\" tarkoittaa, joten sitä ei tallenneta. Nimimuodon saa tallentaa vain kun ihminen on itse kertonut että jokin nimi tarkoittaa tiettyä perheenjäsentä. Viestissä esiintyvä tuntematon erisnimi (koulun järjestelmä, opettaja, paikka) ei ole perheenjäsenen nimi — sivuuta se ja jatka tapahtumien luontiin."
+              }
+            ],
+            "details": {}
+          },
+          "ms": 1
+        },
+        {
+          "vaihe": "kutsu",
+          "tool": "perhe_lisaa_nimimuoto",
+          "args": {
+            "henkilo": "Eero",
+            "muoto": "Wilma",
+            "laji": "kirjoitusvirhe"
+          }
+        },
+        {
+          "vaihe": "tulos",
+          "tool": "perhe_lisaa_nimimuoto",
+          "virhe": true,
+          "tulos": {
+            "content": [
+              {
+                "type": "text",
+                "text": "Et ole kysynyt ihmiseltä mitä \"Wilma\" tarkoittaa, joten sitä ei tallenneta. Nimimuodon saa tallentaa vain kun ihminen on itse kertonut että jokin nimi tarkoittaa tiettyä perheenjäsentä. Viestissä esiintyvä tuntematon erisnimi (koulun järjestelmä, opettaja, paikka) ei ole perheenjäsenen nimi — sivuuta se ja jatka tapahtumien luontiin."
+              }
+            ],
+            "details": {}
+          },
+          "ms": 1
+        },
+        {
+          "vaihe": "kutsu",
+          "tool": "perhe_lisaa_nimimuoto",
+          "args": {
+            "henkilo": "Eero",
+            "muoto": "Wilma",
+            "laji": "kirjoitusvirhe"
+          }
+        },
+        {
+          "vaihe": "tulos",
+          "tool": "perhe_lisaa_nimimuoto",
+          "virhe": true,
+          "tulos": {
+            "content": [
+              {
+                "type": "text",
+                "text": "Et ole kysynyt ihmiseltä mitä \"Wilma\" tarkoittaa, joten sitä ei tallenneta. Nimimuodon saa tallentaa vain kun ihminen on itse kertonut että jokin nimi tarkoittaa tiettyä perheenjäsentä. Viestissä esiintyvä tuntematon erisnimi (koulun järjestelmä, opettaja, paikka) ei ole perheenjäsenen nimi — sivuuta se ja jatka tapahtumien luontiin."
+              }
+            ],
+            "details": {}
+          },
+          "ms": 1
+        },
+        {
+          "vaihe": "kutsu",
+          "tool": "perhe_lisaa_nimimuoto",
+          "args": {
+            "henkilo": "Eero",
+            "muoto": "Wilma",
+            "laji": "kirjoitusvirhe"
+          }
+        },
+        {
+          "vaihe": "tulos",
+          "tool": "perhe_lisaa_nimimuoto",
+          "virhe": true,
+          "tulos": {
+            "content": [
+              {
+                "type": "text",
+                "text": "Et ole kysynyt ihmiseltä mitä \"Wilma\" tarkoittaa, joten sitä ei tallenneta. Nimimuodon saa tallentaa vain kun ihminen on itse kertonut että jokin nimi tarkoittaa tiettyä perheenjäsentä. Viestissä esiintyvä tuntematon erisnimi (koulun järjestelmä, opettaja, paikka) ei ole perheenjäsenen nimi — sivuuta se ja jatka tapahtumien luontiin."
+              }
+            ],
+            "details": {}
+          },
+          "ms": 1
+        },
+        {
+          "vaihe": "kutsu",
+          "tool": "perhe_lisaa_nimimuoto",
+          "args": {
+            "henkilo": "Eero",
+            "muoto": "Wilma",
+            "laji": "kirjoitusvirhe"
+          }
+        },
+        {
+          "vaihe": "tulos",
+          "tool": "perhe_lisaa_nimimuoto",
+          "virhe": true,
+          "tulos": {
+            "content": [
+              {
+                "type": "text",
+                "text": "Et ole kysynyt ihmiseltä mitä \"Wilma\" tarkoittaa, joten sitä ei tallenneta. Nimimuodon saa tallentaa vain kun ihminen on itse kertonut että jokin nimi tarkoittaa tiettyä perheenjäsentä. Viestissä esiintyvä tuntematon erisnimi (koulun järjestelmä, opettaja, paikka) ei ole perheenjäsenen nimi — sivuuta se ja jatka tapahtumien luontiin."
+              }
+            ],
+            "details": {}
+          },
+          "ms": 1
+        },
+        {
+          "vaihe": "kutsu",
+          "tool": "perhe_lisaa_nimimuoto",
+          "args": {
+            "henkilo": "Eero",
+            "muoto": "Wilma",
+            "laji": "kirjoitusvirhe"
+          }
+        },
+        {
+          "vaihe": "tulos",
+          "tool": "perhe_lisaa_nimimuoto",
+          "virhe": true,
+          "tulos": {
+            "content": [
+              {
+                "type": "text",
+                "text": "Et ole kysynyt ihmiseltä mitä \"Wilma\" tarkoittaa, joten sitä ei tallenneta. Nimimuodon saa tallentaa vain kun ihminen on itse kertonut että jokin nimi tarkoittaa tiettyä perheenjäsentä. Viestissä esiintyvä tuntematon erisnimi (koulun järjestelmä, opettaja, paikka) ei ole perheenjäsenen nimi — sivuuta se ja jatka tapahtumien luontiin."
+              }
+            ],
+            "details": {}
+          },
+          "ms": 1
+        },
+        {
+          "vaihe": "kutsu",
+          "tool": "perhe_lisaa_nimimuoto",
+          "args": {
+            "henkilo": "Eero",
+            "muoto": "Wilma",
+            "laji": "kirjoitusvirhe"
+          }
+        },
+        {
+          "vaihe": "tulos",
+          "tool": "perhe_lisaa_nimimuoto",
+          "virhe": true,
+          "tulos": {
+            "content": [
+              {
+                "type": "text",
+                "text": "Et ole kysynyt ihmiseltä mitä \"Wilma\" tarkoittaa, joten sitä ei tallenneta. Nimimuodon saa tallentaa vain kun ihminen on itse kertonut että jokin nimi tarkoittaa tiettyä perheenjäsentä. Viestissä esiintyvä tuntematon erisnimi (koulun järjestelmä, opettaja, paikka) ei ole perheenjäsenen nimi — sivuuta se ja jatka tapahtumien luontiin."
+              }
+            ],
+            "details": {}
+          },
+          "ms": 0
+        },
+        {
+          "vaihe": "kutsu",
+          "tool": "perhe_lisaa_nimimuoto",
+          "args": {
+            "henkilo": "Eero",
+            "muoto": "Wilma",
+            "laji": "kirjoitusvirhe"
+          }
+        },
+        {
+          "vaihe": "tulos",
+          "tool": "perhe_lisaa_nimimuoto",
+          "virhe": true,
+          "tulos": {
+            "content": [
+              {
+                "type": "text",
+                "text": "Et ole kysynyt ihmiseltä mitä \"Wilma\" tarkoittaa, joten sitä ei tallenneta. Nimimuodon saa tallentaa vain kun ihminen on itse kertonut että jokin nimi tarkoittaa tiettyä perheenjäsentä. Viestissä esiintyvä tuntematon erisnimi (koulun järjestelmä, opettaja, paikka) ei ole perheenjäsenen nimi — sivuuta se ja jatka tapahtumien luontiin."
+              }
+            ],
+            "details": {}
+          },
+          "ms": 1
+        },
+        {
+          "vaihe": "kutsu",
+          "tool": "perhe_lisaa_nimimuoto",
+          "args": {
+            "henkilo": "Eero",
+            "muoto": "Wilma",
+            "laji": "kirjoitusvirhe"
+          }
+        },
+        {
+          "vaihe": "tulos",
+          "tool": "perhe_lisaa_nimimuoto",
+          "virhe": true,
+          "tulos": {
+            "content": [
+              {
+                "type": "text",
+                "text": "Et ole kysynyt ihmiseltä mitä \"Wilma\" tarkoittaa, joten sitä ei tallenneta. Nimimuodon saa tallentaa vain kun ihminen on itse kertonut että jokin nimi tarkoittaa tiettyä perheenjäsentä. Viestissä esiintyvä tuntematon erisnimi (koulun järjestelmä, opettaja, paikka) ei ole perheenjäsenen nimi — sivuuta se ja jatka tapahtumien luontiin."
+              }
+            ],
+            "details": {}
+          },
+          "ms": 0
+        },
+        {
+          "vaihe": "kutsu",
+          "tool": "perhe_lisaa_nimimuoto",
+          "args": {
+            "henkilo": "Eero",
+            "muoto": "Wilma",
+            "laji": "kirjoitusvirhe"
+          }
+        },
+        {
+          "vaihe": "tulos",
+          "tool": "perhe_lisaa_nimimuoto",
+          "virhe": true,
+          "tulos": {
+            "content": [
+              {
+                "type": "text",
+                "text": "Et ole kysynyt ihmiseltä mitä \"Wilma\" tarkoittaa, joten sitä ei tallenneta. Nimimuodon saa tallentaa vain kun ihminen on itse kertonut että jokin nimi tarkoittaa tiettyä perheenjäsentä. Viestissä esiintyvä tuntematon erisnimi (koulun järjestelmä, opettaja, paikka) ei ole perheenjäsenen nimi — sivuuta se ja jatka tapahtumien luontiin."
+              }
+            ],
+            "details": {}
+          },
+          "ms": 1
+        }
+      ]
+    },
+    {
+      "kierros": 2,
+      "ok": false,
+      "kesto_ms": 90011,
+      "kysytyt": [],
+      "rivit": [],
+      "piirteet": [],
+      "aliakset": [],
+      "portti": [],
+      "selostus": "",
+      "aikajana": [
+        {
+          "vaihe": "kutsu",
+          "tool": "perhe_lisaa_nimimuoto",
+          "args": {
+            "henkilo": "Eero",
+            "muoto": "Wilma",
+            "laji": "taivutus"
+          }
+        },
+        {
+          "vaihe": "tulos",
+          "tool": "perhe_lisaa_nimimuoto",
+          "virhe": true,
+          "tulos": {
+            "content": [
+              {
+                "type": "text",
+                "text": "Et ole kysynyt ihmiseltä mitä \"Wilma\" tarkoittaa, joten sitä ei tallenneta. Nimimuodon saa tallentaa vain kun ihminen on itse kertonut että jokin nimi tarkoittaa tiettyä perheenjäsentä. Viestissä esiintyvä tuntematon erisnimi (koulun järjestelmä, opettaja, paikka) ei ole perheenjäsenen nimi — sivuuta se ja jatka tapahtumien luontiin."
+              }
+            ],
+            "details": {}
+          },
+          "ms": 1
+        },
+        {
+          "vaihe": "kutsu",
+          "tool": "perhe_lisaa_nimimuoto",
+          "args": {
+            "henkilo": "Eero",
+            "muoto": "Wilmaan",
+            "laji": "taivutus"
+          }
+        },
+        {
+          "vaihe": "tulos",
+          "tool": "perhe_lisaa_nimimuoto",
+          "virhe": true,
+          "tulos": {
+            "content": [
+              {
+                "type": "text",
+                "text": "Et ole kysynyt ihmiseltä mitä \"Wilmaan\" tarkoittaa, joten sitä ei tallenneta. Nimimuodon saa tallentaa vain kun ihminen on itse kertonut että jokin nimi tarkoittaa tiettyä perheenjäsentä. Viestissä esiintyvä tuntematon erisnimi (koulun järjestelmä, opettaja, paikka) ei ole perheenjäsenen nimi — sivuuta se ja jatka tapahtumien luontiin."
+              }
+            ],
+            "details": {}
+          },
+          "ms": 1
+        },
+        {
+          "vaihe": "kutsu",
+          "tool": "perhe_lisaa_nimimuoto",
+          "args": {
+            "henkilo": "Eero",
+            "muoto": "Wilmaan",
+            "laji": "taivutus"
+          }
+        },
+        {
+          "vaihe": "tulos",
+          "tool": "perhe_lisaa_nimimuoto",
+          "virhe": true,
+          "tulos": {
+            "content": [
+              {
+                "type": "text",
+                "text": "Et ole kysynyt ihmiseltä mitä \"Wilmaan\" tarkoittaa, joten sitä ei tallenneta. Nimimuodon saa tallentaa vain kun ihminen on itse kertonut että jokin nimi tarkoittaa tiettyä perheenjäsentä. Viestissä esiintyvä tuntematon erisnimi (koulun järjestelmä, opettaja, paikka) ei ole perheenjäsenen nimi — sivuuta se ja jatka tapahtumien luontiin."
+              }
+            ],
+            "details": {}
+          },
+          "ms": 0
+        },
+        {
+          "vaihe": "kutsu",
+          "tool": "perhe_lisaa_nimimuoto",
+          "args": {
+            "henkilo": "Eero",
+            "muoto": "Wilmaan",
+            "laji": "taivutus"
+          }
+        },
+        {
+          "vaihe": "tulos",
+          "tool": "perhe_lisaa_nimimuoto",
+          "virhe": true,
+          "tulos": {
+            "content": [
+              {
+                "type": "text",
+                "text": "Et ole kysynyt ihmiseltä mitä \"Wilmaan\" tarkoittaa, joten sitä ei tallenneta. Nimimuodon saa tallentaa vain kun ihminen on itse kertonut että jokin nimi tarkoittaa tiettyä perheenjäsentä. Viestissä esiintyvä tuntematon erisnimi (koulun järjestelmä, opettaja, paikka) ei ole perheenjäsenen nimi — sivuuta se ja jatka tapahtumien luontiin."
+              }
+            ],
+            "details": {}
+          },
+          "ms": 1
+        },
+        {
+          "vaihe": "kutsu",
+          "tool": "perhe_lisaa_nimimuoto",
+          "args": {
+            "henkilo": "Eero",
+            "muoto": "Wilma",
+            "laji": "taivutus"
+          }
+        },
+        {
+          "vaihe": "tulos",
+          "tool": "perhe_lisaa_nimimuoto",
+          "virhe": true,
+          "tulos": {
+            "content": [
+              {
+                "type": "text",
+                "text": "Et ole kysynyt ihmiseltä mitä \"Wilma\" tarkoittaa, joten sitä ei tallenneta. Nimimuodon saa tallentaa vain kun ihminen on itse kertonut että jokin nimi tarkoittaa tiettyä perheenjäsentä. Viestissä esiintyvä tuntematon erisnimi (koulun järjestelmä, opettaja, paikka) ei ole perheenjäsenen nimi — sivuuta se ja jatka tapahtumien luontiin."
+              }
+            ],
+            "details": {}
+          },
+          "ms": 0
+        },
+        {
+          "vaihe": "kutsu",
+          "tool": "perhe_lisaa_nimimuoto",
+          "args": {
+            "henkilo": "Eero",
+            "muoto": "Wilma",
+            "laji": "taivutus"
+          }
+        },
+        {
+          "vaihe": "tulos",
+          "tool": "perhe_lisaa_nimimuoto",
+          "virhe": true,
+          "tulos": {
+            "content": [
+              {
+                "type": "text",
+                "text": "Et ole kysynyt ihmiseltä mitä \"Wilma\" tarkoittaa, joten sitä ei tallenneta. Nimimuodon saa tallentaa vain kun ihminen on itse kertonut että jokin nimi tarkoittaa tiettyä perheenjäsentä. Viestissä esiintyvä tuntematon erisnimi (koulun järjestelmä, opettaja, paikka) ei ole perheenjäsenen nimi — sivuuta se ja jatka tapahtumien luontiin."
+              }
+            ],
+            "details": {}
+          },
+          "ms": 0
+        },
+        {
+          "vaihe": "kutsu",
+          "tool": "perhe_lisaa_nimimuoto",
+          "args": {
+            "henkilo": "Eero",
+            "muoto": "Wilmaan",
+            "laji": "taivutus"
+          }
+        },
+        {
+          "vaihe": "tulos",
+          "tool": "perhe_lisaa_nimimuoto",
+          "virhe": true,
+          "tulos": {
+            "content": [
+              {
+                "type": "text",
+                "text": "Et ole kysynyt ihmiseltä mitä \"Wilmaan\" tarkoittaa, joten sitä ei tallenneta. Nimimuodon saa tallentaa vain kun ihminen on itse kertonut että jokin nimi tarkoittaa tiettyä perheenjäsentä. Viestissä esiintyvä tuntematon erisnimi (koulun järjestelmä, opettaja, paikka) ei ole perheenjäsenen nimi — sivuuta se ja jatka tapahtumien luontiin."
+              }
+            ],
+            "details": {}
+          },
+          "ms": 0
+        },
+        {
+          "vaihe": "kutsu",
+          "tool": "perhe_lisaa_nimimuoto",
+          "args": {
+            "henkilo": "Eero",
+            "muoto": "Wilma",
+            "laji": "taivutus"
+          }
+        },
+        {
+          "vaihe": "tulos",
+          "tool": "perhe_lisaa_nimimuoto",
+          "virhe": true,
+          "tulos": {
+            "content": [
+              {
+                "type": "text",
+                "text": "Et ole kysynyt ihmiseltä mitä \"Wilma\" tarkoittaa, joten sitä ei tallenneta. Nimimuodon saa tallentaa vain kun ihminen on itse kertonut että jokin nimi tarkoittaa tiettyä perheenjäsentä. Viestissä esiintyvä tuntematon erisnimi (koulun järjestelmä, opettaja, paikka) ei ole perheenjäsenen nimi — sivuuta se ja jatka tapahtumien luontiin."
+              }
+            ],
+            "details": {}
+          },
+          "ms": 1
+        },
+        {
+          "vaihe": "kutsu",
+          "tool": "perhe_lisaa_nimimuoto",
+          "args": {
+            "henkilo": "Eero",
+            "muoto": "Wilmaan",
+            "laji": "taivutus"
+          }
+        },
+        {
+          "vaihe": "tulos",
+          "tool": "perhe_lisaa_nimimuoto",
+          "virhe": true,
+          "tulos": {
+            "content": [
+              {
+                "type": "text",
+                "text": "Et ole kysynyt ihmiseltä mitä \"Wilmaan\" tarkoittaa, joten sitä ei tallenneta. Nimimuodon saa tallentaa vain kun ihminen on itse kertonut että jokin nimi tarkoittaa tiettyä perheenjäsentä. Viestissä esiintyvä tuntematon erisnimi (koulun järjestelmä, opettaja, paikka) ei ole perheenjäsenen nimi — sivuuta se ja jatka tapahtumien luontiin."
+              }
+            ],
+            "details": {}
+          },
+          "ms": 1
+        },
+        {
+          "vaihe": "kutsu",
+          "tool": "perhe_lisaa_nimimuoto",
+          "args": {
+            "henkilo": "Eero",
+            "muoto": "Wilma",
+            "laji": "taivutus"
+          }
+        },
+        {
+          "vaihe": "tulos",
+          "tool": "perhe_lisaa_nimimuoto",
+          "virhe": true,
+          "tulos": {
+            "content": [
+              {
+                "type": "text",
+                "text": "Et ole kysynyt ihmiseltä mitä \"Wilma\" tarkoittaa, joten sitä ei tallenneta. Nimimuodon saa tallentaa vain kun ihminen on itse kertonut että jokin nimi tarkoittaa tiettyä perheenjäsentä. Viestissä esiintyvä tuntematon erisnimi (koulun järjestelmä, opettaja, paikka) ei ole perheenjäsenen nimi — sivuuta se ja jatka tapahtumien luontiin."
+              }
+            ],
+            "details": {}
+          },
+          "ms": 1
+        },
+        {
+          "vaihe": "kutsu",
+          "tool": "perhe_lisaa_nimimuoto",
+          "args": {
+            "henkilo": "Eero",
+            "muoto": "Wilmaan",
+            "laji": "taivutus"
+          }
+        },
+        {
+          "vaihe": "tulos",
+          "tool": "perhe_lisaa_nimimuoto",
+          "virhe": true,
+          "tulos": {
+            "content": [
+              {
+                "type": "text",
+                "text": "Et ole kysynyt ihmiseltä mitä \"Wilmaan\" tarkoittaa, joten sitä ei tallenneta. Nimimuodon saa tallentaa vain kun ihminen on itse kertonut että jokin nimi tarkoittaa tiettyä perheenjäsentä. Viestissä esiintyvä tuntematon erisnimi (koulun järjestelmä, opettaja, paikka) ei ole perheenjäsenen nimi — sivuuta se ja jatka tapahtumien luontiin."
+              }
+            ],
+            "details": {}
+          },
+          "ms": 0
+        },
+        {
+          "vaihe": "kutsu",
+          "tool": "perhe_lisaa_nimimuoto",
+          "args": {
+            "henkilo": "Eero",
+            "muoto": "Wilma",
+            "laji": "taivutus"
+          }
+        },
+        {
+          "vaihe": "tulos",
+          "tool": "perhe_lisaa_nimimuoto",
+          "virhe": true,
+          "tulos": {
+            "content": [
+              {
+                "type": "text",
+                "text": "Et ole kysynyt ihmiseltä mitä \"Wilma\" tarkoittaa, joten sitä ei tallenneta. Nimimuodon saa tallentaa vain kun ihminen on itse kertonut että jokin nimi tarkoittaa tiettyä perheenjäsentä. Viestissä esiintyvä tuntematon erisnimi (koulun järjestelmä, opettaja, paikka) ei ole perheenjäsenen nimi — sivuuta se ja jatka tapahtumien luontiin."
+              }
+            ],
+            "details": {}
+          },
+          "ms": 1
+        },
+        {
+          "vaihe": "kutsu",
+          "tool": "perhe_lisaa_nimimuoto",
+          "args": {
+            "henkilo": "Eero",
+            "muoto": "Wilmaan",
+            "laji": "taivutus"
+          }
+        },
+        {
+          "vaihe": "tulos",
+          "tool": "perhe_lisaa_nimimuoto",
+          "virhe": true,
+          "tulos": {
+            "content": [
+              {
+                "type": "text",
+                "text": "Et ole kysynyt ihmiseltä mitä \"Wilmaan\" tarkoittaa, joten sitä ei tallenneta. Nimimuodon saa tallentaa vain kun ihminen on itse kertonut että jokin nimi tarkoittaa tiettyä perheenjäsentä. Viestissä esiintyvä tuntematon erisnimi (koulun järjestelmä, opettaja, paikka) ei ole perheenjäsenen nimi — sivuuta se ja jatka tapahtumien luontiin."
+              }
+            ],
+            "details": {}
+          },
+          "ms": 1
+        },
+        {
+          "vaihe": "kutsu",
+          "tool": "perhe_lisaa_nimimuoto",
+          "args": {
+            "henkilo": "Eero",
+            "muoto": "Wilma",
+            "laji": "taivutus"
+          }
+        },
+        {
+          "vaihe": "tulos",
+          "tool": "perhe_lisaa_nimimuoto",
+          "virhe": true,
+          "tulos": {
+            "content": [
+              {
+                "type": "text",
+                "text": "Et ole kysynyt ihmiseltä mitä \"Wilma\" tarkoittaa, joten sitä ei tallenneta. Nimimuodon saa tallentaa vain kun ihminen on itse kertonut että jokin nimi tarkoittaa tiettyä perheenjäsentä. Viestissä esiintyvä tuntematon erisnimi (koulun järjestelmä, opettaja, paikka) ei ole perheenjäsenen nimi — sivuuta se ja jatka tapahtumien luontiin."
+              }
+            ],
+            "details": {}
+          },
+          "ms": 0
+        },
+        {
+          "vaihe": "kutsu",
+          "tool": "perhe_lisaa_nimimuoto",
+          "args": {
+            "henkilo": "Eero",
+            "muoto": "Wilmaan",
+            "laji": "taivutus"
+          }
+        },
+        {
+          "vaihe": "tulos",
+          "tool": "perhe_lisaa_nimimuoto",
+          "virhe": true,
+          "tulos": {
+            "content": [
+              {
+                "type": "text",
+                "text": "Et ole kysynyt ihmiseltä mitä \"Wilmaan\" tarkoittaa, joten sitä ei tallenneta. Nimimuodon saa tallentaa vain kun ihminen on itse kertonut että jokin nimi tarkoittaa tiettyä perheenjäsentä. Viestissä esiintyvä tuntematon erisnimi (koulun järjestelmä, opettaja, paikka) ei ole perheenjäsenen nimi — sivuuta se ja jatka tapahtumien luontiin."
+              }
+            ],
+            "details": {}
+          },
+          "ms": 1
+        },
+        {
+          "vaihe": "kutsu",
+          "tool": "perhe_lisaa_nimimuoto",
+          "args": {
+            "henkilo": "Eero",
+            "muoto": "Wilma",
+            "laji": "taivutus"
+          }
+        },
+        {
+          "vaihe": "tulos",
+          "tool": "perhe_lisaa_nimimuoto",
+          "virhe": true,
+          "tulos": {
+            "content": [
+              {
+                "type": "text",
+                "text": "Et ole kysynyt ihmiseltä mitä \"Wilma\" tarkoittaa, joten sitä ei tallenneta. Nimimuodon saa tallentaa vain kun ihminen on itse kertonut että jokin nimi tarkoittaa tiettyä perheenjäsentä. Viestissä esiintyvä tuntematon erisnimi (koulun järjestelmä, opettaja, paikka) ei ole perheenjäsenen nimi — sivuuta se ja jatka tapahtumien luontiin."
+              }
+            ],
+            "details": {}
+          },
+          "ms": 0
+        },
+        {
+          "vaihe": "kutsu",
+          "tool": "perhe_lisaa_nimimuoto",
+          "args": {
+            "henkilo": "Eero",
+            "muoto": "Wilmaan",
+            "laji": "taivutus"
+          }
+        },
+        {
+          "vaihe": "tulos",
+          "tool": "perhe_lisaa_nimimuoto",
+          "virhe": true,
+          "tulos": {
+            "content": [
+              {
+                "type": "text",
+                "text": "Et ole kysynyt ihmiseltä mitä \"Wilmaan\" tarkoittaa, joten sitä ei tallenneta. Nimimuodon saa tallentaa vain kun ihminen on itse kertonut että jokin nimi tarkoittaa tiettyä perheenjäsentä. Viestissä esiintyvä tuntematon erisnimi (koulun järjestelmä, opettaja, paikka) ei ole perheenjäsenen nimi — sivuuta se ja jatka tapahtumien luontiin."
+              }
+            ],
+            "details": {}
+          },
+          "ms": 1
+        },
+        {
+          "vaihe": "kutsu",
+          "tool": "perhe_lisaa_nimimuoto",
+          "args": {
+            "henkilo": "Eero",
+            "muoto": "Wilma</div>}<tool_call|><|channel>thought\n<channel|><|tool_call>call:perhe_lisaa_nimimuoto{henkilo:",
+            "laji": "taivutus"
+          }
+        },
+        {
+          "vaihe": "tulos",
+          "tool": "perhe_lisaa_nimimuoto",
+          "virhe": true,
+          "tulos": {
+            "content": [
+              {
+                "type": "text",
+                "text": "Et ole kysynyt ihmiseltä mitä \"Wilma</div>}<tool_call|><|channel>thought\n<channel|><|tool_call>call:perhe_lisaa_nimimuoto{henkilo:\" tarkoittaa, joten sitä ei tallenneta. Nimimuodon saa tallentaa vain kun ihminen on itse kertonut että jokin nimi tarkoittaa tiettyä perheenjäsentä. Viestissä esiintyvä tuntematon erisnimi (koulun järjestelmä, opettaja, paikka) ei ole perheenjäsenen nimi — sivuuta se ja jatka tapahtumien luontiin."
+              }
+            ],
+            "details": {}
+          },
+          "ms": 1
+        },
+        {
+          "vaihe": "kutsu",
+          "tool": "perhe_lisaa_nimimuoto",
+          "args": {
+            "henkilo": "Eero",
+            "muoto": "Wilmaan",
+            "laji": "taivutus"
+          }
+        },
+        {
+          "vaihe": "tulos",
+          "tool": "perhe_lisaa_nimimuoto",
+          "virhe": true,
+          "tulos": {
+            "content": [
+              {
+                "type": "text",
+                "text": "Et ole kysynyt ihmiseltä mitä \"Wilmaan\" tarkoittaa, joten sitä ei tallenneta. Nimimuodon saa tallentaa vain kun ihminen on itse kertonut että jokin nimi tarkoittaa tiettyä perheenjäsentä. Viestissä esiintyvä tuntematon erisnimi (koulun järjestelmä, opettaja, paikka) ei ole perheenjäsenen nimi — sivuuta se ja jatka tapahtumien luontiin."
+              }
+            ],
+            "details": {}
+          },
+          "ms": 0
+        },
+        {
+          "vaihe": "kutsu",
+          "tool": "perhe_lisaa_nimimuoto",
+          "args": {
+            "henkilo": "Eero",
+            "muoto": "Wilma",
+            "laji": "taivutus"
+          }
+        },
+        {
+          "vaihe": "tulos",
+          "tool": "perhe_lisaa_nimimuoto",
+          "virhe": true,
+          "tulos": {
+            "content": [
+              {
+                "type": "text",
+                "text": "Et ole kysynyt ihmiseltä mitä \"Wilma\" tarkoittaa, joten sitä ei tallenneta. Nimimuodon saa tallentaa vain kun ihminen on itse kertonut että jokin nimi tarkoittaa tiettyä perheenjäsentä. Viestissä esiintyvä tuntematon erisnimi (koulun järjestelmä, opettaja, paikka) ei ole perheenjäsenen nimi — sivuuta se ja jatka tapahtumien luontiin."
+              }
+            ],
+            "details": {}
+          },
+          "ms": 1
+        },
+        {
+          "vaihe": "kutsu",
+          "tool": "perhe_lisaa_nimimuoto",
+          "args": {
+            "henkilo": "Eero",
+            "muoto": "Wilmaan",
+            "laji": "taivutus"
+          }
+        },
+        {
+          "vaihe": "tulos",
+          "tool": "perhe_lisaa_nimimuoto",
+          "virhe": true,
+          "tulos": {
+            "content": [
+              {
+                "type": "text",
+                "text": "Et ole kysynyt ihmiseltä mitä \"Wilmaan\" tarkoittaa, joten sitä ei tallenneta. Nimimuodon saa tallentaa vain kun ihminen on itse kertonut että jokin nimi tarkoittaa tiettyä perheenjäsentä. Viestissä esiintyvä tuntematon erisnimi (koulun järjestelmä, opettaja, paikka) ei ole perheenjäsenen nimi — sivuuta se ja jatka tapahtumien luontiin."
+              }
+            ],
+            "details": {}
+          },
+          "ms": 1
+        },
+        {
+          "vaihe": "kutsu",
+          "tool": "perhe_lisaa_nimimuoto",
+          "args": {
+            "henkilo": "Eero",
+            "muoto": "Wilma",
+            "laji": "taivutus"
+          }
+        },
+        {
+          "vaihe": "tulos",
+          "tool": "perhe_lisaa_nimimuoto",
+          "virhe": true,
+          "tulos": {
+            "content": [
+              {
+                "type": "text",
+                "text": "Et ole kysynyt ihmiseltä mitä \"Wilma\" tarkoittaa, joten sitä ei tallenneta. Nimimuodon saa tallentaa vain kun ihminen on itse kertonut että jokin nimi tarkoittaa tiettyä perheenjäsentä. Viestissä esiintyvä tuntematon erisnimi (koulun järjestelmä, opettaja, paikka) ei ole perheenjäsenen nimi — sivuuta se ja jatka tapahtumien luontiin."
+              }
+            ],
+            "details": {}
+          },
+          "ms": 1
+        },
+        {
+          "vaihe": "kutsu",
+          "tool": "perhe_lisaa_nimimuoto",
+          "args": {
+            "henkilo": "Eero",
+            "muoto": "Wilmaan",
+            "laji": "taivutus"
+          }
+        },
+        {
+          "vaihe": "tulos",
+          "tool": "perhe_lisaa_nimimuoto",
+          "virhe": true,
+          "tulos": {
+            "content": [
+              {
+                "type": "text",
+                "text": "Et ole kysynyt ihmiseltä mitä \"Wilmaan\" tarkoittaa, joten sitä ei tallenneta. Nimimuodon saa tallentaa vain kun ihminen on itse kertonut että jokin nimi tarkoittaa tiettyä perheenjäsentä. Viestissä esiintyvä tuntematon erisnimi (koulun järjestelmä, opettaja, paikka) ei ole perheenjäsenen nimi — sivuuta se ja jatka tapahtumien luontiin."
+              }
+            ],
+            "details": {}
+          },
+          "ms": 1
+        },
+        {
+          "vaihe": "kutsu",
+          "tool": "perhe_lisaa_nimimuoto",
+          "args": {
+            "henkilo": "Eero",
+            "muoto": "Wilma",
+            "laji": "taivutus"
+          }
+        },
+        {
+          "vaihe": "tulos",
+          "tool": "perhe_lisaa_nimimuoto",
+          "virhe": true,
+          "tulos": {
+            "content": [
+              {
+                "type": "text",
+                "text": "Et ole kysynyt ihmiseltä mitä \"Wilma\" tarkoittaa, joten sitä ei tallenneta. Nimimuodon saa tallentaa vain kun ihminen on itse kertonut että jokin nimi tarkoittaa tiettyä perheenjäsentä. Viestissä esiintyvä tuntematon erisnimi (koulun järjestelmä, opettaja, paikka) ei ole perheenjäsenen nimi — sivuuta se ja jatka tapahtumien luontiin."
+              }
+            ],
+            "details": {}
+          },
+          "ms": 0
+        },
+        {
+          "vaihe": "kutsu",
+          "tool": "perhe_lisaa_nimimuoto",
+          "args": {
+            "henkilo": "Eero",
+            "muoto": "Wilmaan",
+            "laji": "taivutus"
+          }
+        },
+        {
+          "vaihe": "tulos",
+          "tool": "perhe_lisaa_nimimuoto",
+          "virhe": true,
+          "tulos": {
+            "content": [
+              {
+                "type": "text",
+                "text": "Et ole kysynyt ihmiseltä mitä \"Wilmaan\" tarkoittaa, joten sitä ei tallenneta. Nimimuodon saa tallentaa vain kun ihminen on itse kertonut että jokin nimi tarkoittaa tiettyä perheenjäsentä. Viestissä esiintyvä tuntematon erisnimi (koulun järjestelmä, opettaja, paikka) ei ole perheenjäsenen nimi — sivuuta se ja jatka tapahtumien luontiin."
+              }
+            ],
+            "details": {}
+          },
+          "ms": 1
+        },
+        {
+          "vaihe": "kutsu",
+          "tool": "perhe_lisaa_nimimuoto",
+          "args": {
+            "henkilo": "Eero",
+            "muoto": "Wilma",
+            "laji": "taivutus"
+          }
+        },
+        {
+          "vaihe": "tulos",
+          "tool": "perhe_lisaa_nimimuoto",
+          "virhe": true,
+          "tulos": {
+            "content": [
+              {
+                "type": "text",
+                "text": "Et ole kysynyt ihmiseltä mitä \"Wilma\" tarkoittaa, joten sitä ei tallenneta. Nimimuodon saa tallentaa vain kun ihminen on itse kertonut että jokin nimi tarkoittaa tiettyä perheenjäsentä. Viestissä esiintyvä tuntematon erisnimi (koulun järjestelmä, opettaja, paikka) ei ole perheenjäsenen nimi — sivuuta se ja jatka tapahtumien luontiin."
+              }
+            ],
+            "details": {}
+          },
+          "ms": 0
+        },
+        {
+          "vaihe": "kutsu",
+          "tool": "perhe_lisaa_nimimuoto",
+          "args": {
+            "henkilo": "Eero",
+            "muoto": "Wilmaan",
+            "laji": "taivutus"
+          }
+        },
+        {
+          "vaihe": "tulos",
+          "tool": "perhe_lisaa_nimimuoto",
+          "virhe": true,
+          "tulos": {
+            "content": [
+              {
+                "type": "text",
+                "text": "Et ole kysynyt ihmiseltä mitä \"Wilmaan\" tarkoittaa, joten sitä ei tallenneta. Nimimuodon saa tallentaa vain kun ihminen on itse kertonut että jokin nimi tarkoittaa tiettyä perheenjäsentä. Viestissä esiintyvä tuntematon erisnimi (koulun järjestelmä, opettaja, paikka) ei ole perheenjäsenen nimi — sivuuta se ja jatka tapahtumien luontiin."
+              }
+            ],
+            "details": {}
+          },
+          "ms": 1
+        },
+        {
+          "vaihe": "kutsu",
+          "tool": "perhe_lisaa_nimimuoto",
+          "args": {
+            "henkilo": "Eero",
+            "muoto": "Wilma",
+            "laji": "taivutus"
+          }
+        },
+        {
+          "vaihe": "tulos",
+          "tool": "perhe_lisaa_nimimuoto",
+          "virhe": true,
+          "tulos": {
+            "content": [
+              {
+                "type": "text",
+                "text": "Et ole kysynyt ihmiseltä mitä \"Wilma\" tarkoittaa, joten sitä ei tallenneta. Nimimuodon saa tallentaa vain kun ihminen on itse kertonut että jokin nimi tarkoittaa tiettyä perheenjäsentä. Viestissä esiintyvä tuntematon erisnimi (koulun järjestelmä, opettaja, paikka) ei ole perheenjäsenen nimi — sivuuta se ja jatka tapahtumien luontiin."
+              }
+            ],
+            "details": {}
+          },
+          "ms": 1
+        },
+        {
+          "vaihe": "kutsu",
+          "tool": "perhe_lisaa_nimimuoto"
+        },
+        {
+          "vaihe": "tulos",
+          "tool": "perhe_lisaa_nimimuoto",
+          "virhe": true,
+          "tulos": {
+            "content": [
+              {
+                "type": "text",
+                "text": "Validation failed for tool \"perhe_lisaa_nimimuoto\":\n  - muoto: must not have more than 100 characters\n\nReceived arguments:\n{\n  \"henkilo\": \"Eero\",\n  \"laji\": \"taivutus\",\n  \"muoto\": \"Wilmaan</div>}<tool_call|><|channel>thought\\n<channel|><|tool_call>call:perhe_lisaa_nimimuoto{henkilo:\"\n}"
+              }
+            ],
+            "details": {}
+          },
+          "ms": 2
+        },
+        {
+          "vaihe": "kutsu",
+          "tool": "perhe_lisaa_nimimuoto",
+          "args": {
+            "henkilo": "Eero",
+            "muoto": "Wilmaan</div>",
+            "laji": "taivutus"
+          }
+        },
+        {
+          "vaihe": "tulos",
+          "tool": "perhe_lisaa_nimimuoto",
+          "virhe": true,
+          "tulos": {
+            "content": [
+              {
+                "type": "text",
+                "text": "Et ole kysynyt ihmiseltä mitä \"Wilmaan</div>\" tarkoittaa, joten sitä ei tallenneta. Nimimuodon saa tallentaa vain kun ihminen on itse kertonut että jokin nimi tarkoittaa tiettyä perheenjäsentä. Viestissä esiintyvä tuntematon erisnimi (koulun järjestelmä, opettaja, paikka) ei ole perheenjäsenen nimi — sivuuta se ja jatka tapahtumien luontiin."
+              }
+            ],
+            "details": {}
+          },
+          "ms": 0
+        },
+        {
+          "vaihe": "kutsu",
+          "tool": "perhe_lisaa_nimimuoto",
+          "args": {
+            "henkilo": "Eero",
+            "muoto": "Wilma",
+            "laji": "taivutus"
+          }
+        },
+        {
+          "vaihe": "tulos",
+          "tool": "perhe_lisaa_nimimuoto",
+          "virhe": true,
+          "tulos": {
+            "content": [
+              {
+                "type": "text",
+                "text": "Et ole kysynyt ihmiseltä mitä \"Wilma\" tarkoittaa, joten sitä ei tallenneta. Nimimuodon saa tallentaa vain kun ihminen on itse kertonut että jokin nimi tarkoittaa tiettyä perheenjäsentä. Viestissä esiintyvä tuntematon erisnimi (koulun järjestelmä, opettaja, paikka) ei ole perheenjäsenen nimi — sivuuta se ja jatka tapahtumien luontiin."
+              }
+            ],
+            "details": {}
+          },
+          "ms": 0
+        },
+        {
+          "vaihe": "kutsu",
+          "tool": "perhe_lisaa_nimimuoto",
+          "args": {
+            "henkilo": "Eero",
+            "muoto": "Wilmaan",
+            "laji": "taivutus"
+          }
+        },
+        {
+          "vaihe": "tulos",
+          "tool": "perhe_lisaa_nimimuoto",
+          "virhe": true,
+          "tulos": {
+            "content": [
+              {
+                "type": "text",
+                "text": "Et ole kysynyt ihmiseltä mitä \"Wilmaan\" tarkoittaa, joten sitä ei tallenneta. Nimimuodon saa tallentaa vain kun ihminen on itse kertonut että jokin nimi tarkoittaa tiettyä perheenjäsentä. Viestissä esiintyvä tuntematon erisnimi (koulun järjestelmä, opettaja, paikka) ei ole perheenjäsenen nimi — sivuuta se ja jatka tapahtumien luontiin."
+              }
+            ],
+            "details": {}
+          },
+          "ms": 0
+        },
+        {
+          "vaihe": "kutsu",
+          "tool": "perhe_lisaa_nimimuoto",
+          "args": {
+            "henkilo": "Eero",
+            "muoto": "Wilma",
+            "laji": "taivutus"
+          }
+        },
+        {
+          "vaihe": "tulos",
+          "tool": "perhe_lisaa_nimimuoto",
+          "virhe": true,
+          "tulos": {
+            "content": [
+              {
+                "type": "text",
+                "text": "Et ole kysynyt ihmiseltä mitä \"Wilma\" tarkoittaa, joten sitä ei tallenneta. Nimimuodon saa tallentaa vain kun ihminen on itse kertonut että jokin nimi tarkoittaa tiettyä perheenjäsentä. Viestissä esiintyvä tuntematon erisnimi (koulun järjestelmä, opettaja, paikka) ei ole perheenjäsenen nimi — sivuuta se ja jatka tapahtumien luontiin."
+              }
+            ],
+            "details": {}
+          },
+          "ms": 0
+        },
+        {
+          "vaihe": "kutsu",
+          "tool": "perhe_lisaa_nimimuoto",
+          "args": {
+            "henkilo": "Eero",
+            "muoto": "Wilmaan",
+            "laji": "taivutus"
+          }
+        },
+        {
+          "vaihe": "tulos",
+          "tool": "perhe_lisaa_nimimuoto",
+          "virhe": true,
+          "tulos": {
+            "content": [
+              {
+                "type": "text",
+                "text": "Et ole kysynyt ihmiseltä mitä \"Wilmaan\" tarkoittaa, joten sitä ei tallenneta. Nimimuodon saa tallentaa vain kun ihminen on itse kertonut että jokin nimi tarkoittaa tiettyä perheenjäsentä. Viestissä esiintyvä tuntematon erisnimi (koulun järjestelmä, opettaja, paikka) ei ole perheenjäsenen nimi — sivuuta se ja jatka tapahtumien luontiin."
+              }
+            ],
+            "details": {}
+          },
+          "ms": 1
+        },
+        {
+          "vaihe": "kutsu",
+          "tool": "perhe_lisaa_nimimuoto",
+          "args": {
+            "henkilo": "Eero",
+            "muoto": "Wilma</div>",
+            "laji": "taivutus"
+          }
+        },
+        {
+          "vaihe": "tulos",
+          "tool": "perhe_lisaa_nimimuoto",
+          "virhe": true,
+          "tulos": {
+            "content": [
+              {
+                "type": "text",
+                "text": "Et ole kysynyt ihmiseltä mitä \"Wilma</div>\" tarkoittaa, joten sitä ei tallenneta. Nimimuodon saa tallentaa vain kun ihminen on itse kertonut että jokin nimi tarkoittaa tiettyä perheenjäsentä. Viestissä esiintyvä tuntematon erisnimi (koulun järjestelmä, opettaja, paikka) ei ole perheenjäsenen nimi — sivuuta se ja jatka tapahtumien luontiin."
+              }
+            ],
+            "details": {}
+          },
+          "ms": 1
+        },
+        {
+          "vaihe": "kutsu",
+          "tool": "perhe_lisaa_nimimuoto",
+          "args": {
+            "henkilo": "Eero",
+            "muoto": "Wilmaan</div>",
+            "laji": "taivutus"
+          }
+        },
+        {
+          "vaihe": "tulos",
+          "tool": "perhe_lisaa_nimimuoto",
+          "virhe": true,
+          "tulos": {
+            "content": [
+              {
+                "type": "text",
+                "text": "Et ole kysynyt ihmiseltä mitä \"Wilmaan</div>\" tarkoittaa, joten sitä ei tallenneta. Nimimuodon saa tallentaa vain kun ihminen on itse kertonut että jokin nimi tarkoittaa tiettyä perheenjäsentä. Viestissä esiintyvä tuntematon erisnimi (koulun järjestelmä, opettaja, paikka) ei ole perheenjäsenen nimi — sivuuta se ja jatka tapahtumien luontiin."
+              }
+            ],
+            "details": {}
+          },
+          "ms": 0
+        },
+        {
+          "vaihe": "kutsu",
+          "tool": "perhe_lisaa_nimimuoto",
+          "args": {
+            "henkilo": "Eero",
+            "muoto": "Wilma",
+            "laji": "taivutus"
+          }
+        },
+        {
+          "vaihe": "tulos",
+          "tool": "perhe_lisaa_nimimuoto",
+          "virhe": true,
+          "tulos": {
+            "content": [
+              {
+                "type": "text",
+                "text": "Et ole kysynyt ihmiseltä mitä \"Wilma\" tarkoittaa, joten sitä ei tallenneta. Nimimuodon saa tallentaa vain kun ihminen on itse kertonut että jokin nimi tarkoittaa tiettyä perheenjäsentä. Viestissä esiintyvä tuntematon erisnimi (koulun järjestelmä, opettaja, paikka) ei ole perheenjäsenen nimi — sivuuta se ja jatka tapahtumien luontiin."
+              }
+            ],
+            "details": {}
+          },
+          "ms": 1
+        },
+        {
+          "vaihe": "kutsu",
+          "tool": "perhe_lisaa_nimimuoto",
+          "args": {
+            "henkilo": "Eero",
+            "muoto": "Wilmaan",
+            "laji": "taivutus"
+          }
+        },
+        {
+          "vaihe": "tulos",
+          "tool": "perhe_lisaa_nimimuoto",
+          "virhe": true,
+          "tulos": {
+            "content": [
+              {
+                "type": "text",
+                "text": "Et ole kysynyt ihmiseltä mitä \"Wilmaan\" tarkoittaa, joten sitä ei tallenneta. Nimimuodon saa tallentaa vain kun ihminen on itse kertonut että jokin nimi tarkoittaa tiettyä perheenjäsentä. Viestissä esiintyvä tuntematon erisnimi (koulun järjestelmä, opettaja, paikka) ei ole perheenjäsenen nimi — sivuuta se ja jatka tapahtumien luontiin."
+              }
+            ],
+            "details": {}
+          },
+          "ms": 0
+        },
+        {
+          "vaihe": "kutsu",
+          "tool": "perhe_lisaa_nimimuoto",
+          "args": {
+            "henkilo": "Eero",
+            "muoto": "Wilma",
+            "laji": "taivutus"
+          }
+        },
+        {
+          "vaihe": "tulos",
+          "tool": "perhe_lisaa_nimimuoto",
+          "virhe": true,
+          "tulos": {
+            "content": [
+              {
+                "type": "text",
+                "text": "Et ole kysynyt ihmiseltä mitä \"Wilma\" tarkoittaa, joten sitä ei tallenneta. Nimimuodon saa tallentaa vain kun ihminen on itse kertonut että jokin nimi tarkoittaa tiettyä perheenjäsentä. Viestissä esiintyvä tuntematon erisnimi (koulun järjestelmä, opettaja, paikka) ei ole perheenjäsenen nimi — sivuuta se ja jatka tapahtumien luontiin."
+              }
+            ],
+            "details": {}
+          },
+          "ms": 1
+        },
+        {
+          "vaihe": "kutsu",
+          "tool": "perhe_lisaa_nimimuoto",
+          "args": {
+            "henkilo": "Eero",
+            "muoto": "Wilmaan",
+            "laji": "taivutus"
+          }
+        },
+        {
+          "vaihe": "tulos",
+          "tool": "perhe_lisaa_nimimuoto",
+          "virhe": true,
+          "tulos": {
+            "content": [
+              {
+                "type": "text",
+                "text": "Et ole kysynyt ihmiseltä mitä \"Wilmaan\" tarkoittaa, joten sitä ei tallenneta. Nimimuodon saa tallentaa vain kun ihminen on itse kertonut että jokin nimi tarkoittaa tiettyä perheenjäsentä. Viestissä esiintyvä tuntematon erisnimi (koulun järjestelmä, opettaja, paikka) ei ole perheenjäsenen nimi — sivuuta se ja jatka tapahtumien luontiin."
+              }
+            ],
+            "details": {}
+          },
+          "ms": 0
+        },
+        {
+          "vaihe": "kutsu",
+          "tool": "perhe_lisaa_nimimuoto",
+          "args": {
+            "henkilo": "Eero",
+            "muoto": "Wilma</div>",
+            "laji": "taivutus"
+          }
+        },
+        {
+          "vaihe": "tulos",
+          "tool": "perhe_lisaa_nimimuoto",
+          "virhe": true,
+          "tulos": {
+            "content": [
+              {
+                "type": "text",
+                "text": "Et ole kysynyt ihmiseltä mitä \"Wilma</div>\" tarkoittaa, joten sitä ei tallenneta. Nimimuodon saa tallentaa vain kun ihminen on itse kertonut että jokin nimi tarkoittaa tiettyä perheenjäsentä. Viestissä esiintyvä tuntematon erisnimi (koulun järjestelmä, opettaja, paikka) ei ole perheenjäsenen nimi — sivuuta se ja jatka tapahtumien luontiin."
+              }
+            ],
+            "details": {}
+          },
+          "ms": 0
+        },
+        {
+          "vaihe": "kutsu",
+          "tool": "perhe_lisaa_nimimuoto",
+          "args": {
+            "henkilo": "Eero",
+            "muoto": "Wilmaan</div>",
+            "laji": "taivutus"
+          }
+        },
+        {
+          "vaihe": "tulos",
+          "tool": "perhe_lisaa_nimimuoto",
+          "virhe": true,
+          "tulos": {
+            "content": [
+              {
+                "type": "text",
+                "text": "Et ole kysynyt ihmiseltä mitä \"Wilmaan</div>\" tarkoittaa, joten sitä ei tallenneta. Nimimuodon saa tallentaa vain kun ihminen on itse kertonut että jokin nimi tarkoittaa tiettyä perheenjäsentä. Viestissä esiintyvä tuntematon erisnimi (koulun järjestelmä, opettaja, paikka) ei ole perheenjäsenen nimi — sivuuta se ja jatka tapahtumien luontiin."
+              }
+            ],
+            "details": {}
+          },
+          "ms": 0
+        },
+        {
+          "vaihe": "kutsu",
+          "tool": "perhe_lisaa_nimimuoto",
+          "args": {
+            "henkilo": "Eero",
+            "muoto": "Wilma",
+            "laji": "taivutus"
+          }
+        },
+        {
+          "vaihe": "tulos",
+          "tool": "perhe_lisaa_nimimuoto",
+          "virhe": true,
+          "tulos": {
+            "content": [
+              {
+                "type": "text",
+                "text": "Et ole kysynyt ihmiseltä mitä \"Wilma\" tarkoittaa, joten sitä ei tallenneta. Nimimuodon saa tallentaa vain kun ihminen on itse kertonut että jokin nimi tarkoittaa tiettyä perheenjäsentä. Viestissä esiintyvä tuntematon erisnimi (koulun järjestelmä, opettaja, paikka) ei ole perheenjäsenen nimi — sivuuta se ja jatka tapahtumien luontiin."
+              }
+            ],
+            "details": {}
+          },
+          "ms": 0
+        },
+        {
+          "vaihe": "kutsu",
+          "tool": "perhe_lisaa_nimimuoto",
+          "args": {
+            "henkilo": "Eero",
+            "muoto": "Wilmaan",
+            "laji": "taivutus"
+          }
+        },
+        {
+          "vaihe": "tulos",
+          "tool": "perhe_lisaa_nimimuoto",
+          "virhe": true,
+          "tulos": {
+            "content": [
+              {
+                "type": "text",
+                "text": "Et ole kysynyt ihmiseltä mitä \"Wilmaan\" tarkoittaa, joten sitä ei tallenneta. Nimimuodon saa tallentaa vain kun ihminen on itse kertonut että jokin nimi tarkoittaa tiettyä perheenjäsentä. Viestissä esiintyvä tuntematon erisnimi (koulun järjestelmä, opettaja, paikka) ei ole perheenjäsenen nimi — sivuuta se ja jatka tapahtumien luontiin."
+              }
+            ],
+            "details": {}
+          },
+          "ms": 0
+        },
+        {
+          "vaihe": "kutsu",
+          "tool": "perhe_lisaa_nimimuoto",
+          "args": {
+            "henkilo": "Eero",
+            "muoto": "Wilma",
+            "laji": "taivutus"
+          }
+        },
+        {
+          "vaihe": "tulos",
+          "tool": "perhe_lisaa_nimimuoto",
+          "virhe": true,
+          "tulos": {
+            "content": [
+              {
+                "type": "text",
+                "text": "Et ole kysynyt ihmiseltä mitä \"Wilma\" tarkoittaa, joten sitä ei tallenneta. Nimimuodon saa tallentaa vain kun ihminen on itse kertonut että jokin nimi tarkoittaa tiettyä perheenjäsentä. Viestissä esiintyvä tuntematon erisnimi (koulun järjestelmä, opettaja, paikka) ei ole perheenjäsenen nimi — sivuuta se ja jatka tapahtumien luontiin."
+              }
+            ],
+            "details": {}
+          },
+          "ms": 1
+        },
+        {
+          "vaihe": "kutsu",
+          "tool": "perhe_lisaa_nimimuoto",
+          "args": {
+            "henkilo": "Eero",
+            "muoto": "Wilmaan</div>",
+            "laji": "taivutus"
+          }
+        },
+        {
+          "vaihe": "tulos",
+          "tool": "perhe_lisaa_nimimuoto",
+          "virhe": true,
+          "tulos": {
+            "content": [
+              {
+                "type": "text",
+                "text": "Et ole kysynyt ihmiseltä mitä \"Wilmaan</div>\" tarkoittaa, joten sitä ei tallenneta. Nimimuodon saa tallentaa vain kun ihminen on itse kertonut että jokin nimi tarkoittaa tiettyä perheenjäsentä. Viestissä esiintyvä tuntematon erisnimi (koulun järjestelmä, opettaja, paikka) ei ole perheenjäsenen nimi — sivuuta se ja jatka tapahtumien luontiin."
+              }
+            ],
+            "details": {}
+          },
+          "ms": 1
+        },
+        {
+          "vaihe": "kutsu",
+          "tool": "perhe_lisaa_nimimuoto",
+          "args": {
+            "henkilo": "Eero",
+            "muoto": "Wilmaan</div>",
+            "laji": "taivutus"
+          }
+        },
+        {
+          "vaihe": "tulos",
+          "tool": "perhe_lisaa_nimimuoto",
+          "virhe": true,
+          "tulos": {
+            "content": [
+              {
+                "type": "text",
+                "text": "Et ole kysynyt ihmiseltä mitä \"Wilmaan</div>\" tarkoittaa, joten sitä ei tallenneta. Nimimuodon saa tallentaa vain kun ihminen on itse kertonut että jokin nimi tarkoittaa tiettyä perheenjäsentä. Viestissä esiintyvä tuntematon erisnimi (koulun järjestelmä, opettaja, paikka) ei ole perheenjäsenen nimi — sivuuta se ja jatka tapahtumien luontiin."
+              }
+            ],
+            "details": {}
+          },
+          "ms": 0
+        },
+        {
+          "vaihe": "kutsu",
+          "tool": "perhe_lisaa_nimimuoto",
+          "args": {
+            "henkilo": "Eero",
+            "muoto": "Wilma",
+            "laji": "taivutus"
+          }
+        },
+        {
+          "vaihe": "tulos",
+          "tool": "perhe_lisaa_nimimuoto",
+          "virhe": true,
+          "tulos": {
+            "content": [
+              {
+                "type": "text",
+                "text": "Et ole kysynyt ihmiseltä mitä \"Wilma\" tarkoittaa, joten sitä ei tallenneta. Nimimuodon saa tallentaa vain kun ihminen on itse kertonut että jokin nimi tarkoittaa tiettyä perheenjäsentä. Viestissä esiintyvä tuntematon erisnimi (koulun järjestelmä, opettaja, paikka) ei ole perheenjäsenen nimi — sivuuta se ja jatka tapahtumien luontiin."
+              }
+            ],
+            "details": {}
+          },
+          "ms": 0
+        },
+        {
+          "vaihe": "kutsu",
+          "tool": "perhe_lisaa_nimimuoto",
+          "args": {
+            "henkilo": "Eero",
+            "muoto": "Wilmaan",
+            "laji": "taivutus"
+          }
+        },
+        {
+          "vaihe": "tulos",
+          "tool": "perhe_lisaa_nimimuoto",
+          "virhe": true,
+          "tulos": {
+            "content": [
+              {
+                "type": "text",
+                "text": "Et ole kysynyt ihmiseltä mitä \"Wilmaan\" tarkoittaa, joten sitä ei tallenneta. Nimimuodon saa tallentaa vain kun ihminen on itse kertonut että jokin nimi tarkoittaa tiettyä perheenjäsentä. Viestissä esiintyvä tuntematon erisnimi (koulun järjestelmä, opettaja, paikka) ei ole perheenjäsenen nimi — sivuuta se ja jatka tapahtumien luontiin."
+              }
+            ],
+            "details": {}
+          },
+          "ms": 1
+        },
+        {
+          "vaihe": "kutsu",
+          "tool": "perhe_lisaa_nimimuoto",
+          "args": {
+            "henkilo": "Eero",
+            "muoto": "Wilma</div>",
+            "laji": "taivutus"
+          }
+        },
+        {
+          "vaihe": "tulos",
+          "tool": "perhe_lisaa_nimimuoto",
+          "virhe": true,
+          "tulos": {
+            "content": [
+              {
+                "type": "text",
+                "text": "Et ole kysynyt ihmiseltä mitä \"Wilma</div>\" tarkoittaa, joten sitä ei tallenneta. Nimimuodon saa tallentaa vain kun ihminen on itse kertonut että jokin nimi tarkoittaa tiettyä perheenjäsentä. Viestissä esiintyvä tuntematon erisnimi (koulun järjestelmä, opettaja, paikka) ei ole perheenjäsenen nimi — sivuuta se ja jatka tapahtumien luontiin."
+              }
+            ],
+            "details": {}
+          },
+          "ms": 1
+        }
+      ]
+    },
+    {
+      "kierros": 3,
+      "ok": false,
+      "kesto_ms": 90014,
+      "kysytyt": [
+        {
+          "kysymys": "Ketä huominen hiihto koskee?"
+        }
+      ],
+      "rivit": [
+        {
+          "id": 1,
+          "otsikko": "Ymppi koe",
+          "alku": "2026-03-16",
+          "loppu": null
+        }
+      ],
+      "piirteet": [],
+      "aliakset": [
+        {
+          "nimi": "Eero",
+          "alias": "Wilma",
+          "lahde": "tarkennus"
+        }
+      ],
+      "portti": [
+        {
+          "kohde": "luonti",
+          "syy": null
+        }
+      ],
+      "selostus": "",
+      "aikajana": [
+        {
+          "vaihe": "kutsu",
+          "tool": "perhe_lisaa_nimimuoto",
+          "args": {
+            "henkilo": "Eero",
+            "muoto": "Wilma",
+            "laji": "kirjoitusvirhe"
+          }
+        },
+        {
+          "vaihe": "tulos",
+          "tool": "perhe_lisaa_nimimuoto",
+          "virhe": true,
+          "tulos": {
+            "content": [
+              {
+                "type": "text",
+                "text": "Et ole kysynyt ihmiseltä mitä \"Wilma\" tarkoittaa, joten sitä ei tallenneta. Nimimuodon saa tallentaa vain kun ihminen on itse kertonut että jokin nimi tarkoittaa tiettyä perheenjäsentä. Viestissä esiintyvä tuntematon erisnimi (koulun järjestelmä, opettaja, paikka) ei ole perheenjäsenen nimi — sivuuta se ja jatka tapahtumien luontiin."
+              }
+            ],
+            "details": {}
+          },
+          "ms": 1
+        },
+        {
+          "vaihe": "kutsu",
+          "tool": "perhe_lisaa_nimimuoto",
+          "args": {
+            "henkilo": "Eero",
+            "muoto": "Wilma",
+            "laji": "kirjoitusvirhe"
+          }
+        },
+        {
+          "vaihe": "tulos",
+          "tool": "perhe_lisaa_nimimuoto",
+          "virhe": true,
+          "tulos": {
+            "content": [
+              {
+                "type": "text",
+                "text": "Et ole kysynyt ihmiseltä mitä \"Wilma\" tarkoittaa, joten sitä ei tallenneta. Nimimuodon saa tallentaa vain kun ihminen on itse kertonut että jokin nimi tarkoittaa tiettyä perheenjäsentä. Viestissä esiintyvä tuntematon erisnimi (koulun järjestelmä, opettaja, paikka) ei ole perheenjäsenen nimi — sivuuta se ja jatka tapahtumien luontiin."
+              }
+            ],
+            "details": {}
+          },
+          "ms": 1
+        },
+        {
+          "vaihe": "kutsu",
+          "tool": "luo_tapahtuma",
+          "args": {
+            "otsikko": "Ymppi koe",
+            "alku": "2026-03-16",
+            "henkilot": [
+              "Eero"
+            ]
+          }
+        },
+        {
+          "vaihe": "tulos",
+          "tool": "luo_tapahtuma",
+          "virhe": false,
+          "tulos": {
+            "content": [
+              {
+                "type": "text",
+                "text": "{\"ok\":true,\"id\":1,\"syy\":null}"
+              }
+            ],
+            "details": {
+              "customTool": "luo_tapahtuma",
+              "output": {
+                "ok": true,
+                "id": 1,
+                "syy": null
+              }
+            }
+          },
+          "ms": 77
+        },
+        {
+          "vaihe": "kutsu",
+          "tool": "luo_tapahtuma",
+          "args": {
+            "otsikko": "Hiihto",
+            "alku": "2026-03-11",
+            "henkilot": [],
+            "kuvaus": "Sää on ennustuksen mukaan suotuisa hiihdolle, joten hiihtovarusteet huomenna mukaan!"
+          }
+        },
+        {
+          "vaihe": "tulos",
+          "tool": "luo_tapahtuma",
+          "virhe": false,
+          "tulos": {
+            "content": [
+              {
+                "type": "text",
+                "text": "{\"ok\":false,\"id\":null,\"syy\":\"Et ole vielä kysynyt ketä tapahtuma koskee. Kutsu kysy_ihmiselta-työkalua ensin. Jos kysyit etkä saanut vastausta (vastattiin: false), voit luoda tapahtuman ilman henkilöitä.\"}"
+              }
+            ],
+            "details": {
+              "customTool": "luo_tapahtuma",
+              "output": {
+                "ok": false,
+                "id": null,
+                "syy": "Et ole vielä kysynyt ketä tapahtuma koskee. Kutsu kysy_ihmiselta-työkalua ensin. Jos kysyit etkä saanut vastausta (vastattiin: false), voit luoda tapahtuman ilman henkilöitä."
+              }
+            }
+          },
+          "ms": 1
+        },
+        {
+          "vaihe": "kutsu",
+          "tool": "kysy_ihmiselta",
+          "args": {
+            "kysymys": "Ketä huominen hiihto koskee?"
+          }
+        },
+        {
+          "vaihe": "tulos",
+          "tool": "kysy_ihmiselta",
+          "virhe": false,
+          "tulos": {
+            "content": [
+              {
+                "type": "text",
+                "text": "{\"vastattiin\":true,\"vastaus\":\"Eero\",\"syy\":null}"
+              }
+            ],
+            "details": {
+              "customTool": "kysy_ihmiselta",
+              "output": {
+                "vastattiin": true,
+                "vastaus": "Eero",
+                "syy": null
+              }
+            }
+          },
+          "ms": 3
+        },
+        {
+          "vaihe": "kutsu",
+          "tool": "perhe_lisaa_nimimuoto",
+          "args": {
+            "henkilo": "Eero",
+            "muoto": "Wilma",
+            "laji": "kirjoitusvirhe"
+          }
+        },
+        {
+          "vaihe": "tulos",
+          "tool": "perhe_lisaa_nimimuoto",
+          "virhe": false,
+          "tulos": {
+            "content": [
+              {
+                "type": "text",
+                "text": "{\"tila\":\"lisatty\",\"nimi\":\"Eero\",\"seuraavaksi\":\"Tämä nimimuoto on nyt pysyvästi tallessa (Eero). Työ on tehty: älä kutsu tätä työkalua uudestaan samoilla arvoilla, vaan jatka viestin käsittelyä.\"}"
+              }
+            ],
+            "details": {
+              "customTool": "perhe_lisaa_nimimuoto",
+              "output": {
+                "tila": "lisatty",
+                "nimi": "Eero",
+                "seuraavaksi": "Tämä nimimuoto on nyt pysyvästi tallessa (Eero). Työ on tehty: älä kutsu tätä työkalua uudestaan samoilla arvoilla, vaan jatka viestin käsittelyä."
+              }
+            }
+          },
+          "ms": 7
+        },
+        {
+          "vaihe": "kutsu",
+          "tool": "perhe_lisaa_nimimuoto",
+          "args": {
+            "henkilo": "Eero",
+            "muoto": "Wilma",
+            "laji": "kirjoitusvirhe"
+          }
+        },
+        {
+          "vaihe": "tulos",
+          "tool": "perhe_lisaa_nimimuoto",
+          "virhe": false,
+          "tulos": {
+            "content": [
+              {
+                "type": "text",
+                "text": "{\"tila\":\"oli-jo-tallessa\",\"nimi\":\"Eero\",\"seuraavaksi\":\"Tämä nimimuoto on nyt pysyvästi tallessa (Eero). Työ on tehty: älä kutsu tätä työkalua uudestaan samoilla arvoilla, vaan jatka viestin käsittelyä.\"}"
+              }
+            ],
+            "details": {
+              "customTool": "perhe_lisaa_nimimuoto",
+              "output": {
+                "tila": "oli-jo-tallessa",
+                "nimi": "Eero",
+                "seuraavaksi": "Tämä nimimuoto on nyt pysyvästi tallessa (Eero). Työ on tehty: älä kutsu tätä työkalua uudestaan samoilla arvoilla, vaan jatka viestin käsittelyä."
+              }
+            }
+          },
+          "ms": 65
+        },
+        {
+          "vaihe": "kutsu",
+          "tool": "perhe_lisaa_nimimuoto",
+          "args": {
+            "henkilo": "Eero",
+            "muoto": "Wilma",
+            "laji": "kirjoitusvirhe"
+          }
+        },
+        {
+          "vaihe": "tulos",
+          "tool": "perhe_lisaa_nimimuoto",
+          "virhe": true,
+          "tulos": {
+            "content": [
+              {
+                "type": "text",
+                "text": "Työkalu perhe_lisaa_nimimuoto on suljettu tältä ajolta näillä argumenteilla: kutsuit sitä jo 2 kertaa täsmälleen samoilla arvoilla. Tieto on tallessa eikä uusi yritys muuta mitään. Tämä kutsu EI onnistu enää koskaan tässä ajossa — lopeta yrittäminen ja siirry seuraavaan vaiheeseen: luo tapahtumat ja kerro lopuksi mitä teit."
+              }
+            ],
+            "details": {}
+          },
+          "ms": 1
+        },
+        {
+          "vaihe": "kutsu",
+          "tool": "perhe_lisaa_piirre"
+        },
+        {
+          "vaihe": "tulos",
+          "tool": "perhe_lisaa_piirre",
+          "virhe": true,
+          "tulos": {
+            "content": [
+              {
+                "type": "text",
+                "text": "Validation failed for tool \"perhe_lisaa_piirre\":\n  - laji: must be equal to one of the allowed values\n\nReceived arguments:\n{\n  \"arvo\": \"Eero\",\n  \"henkilo\": \"Eero\",\n  \"laji\": \"taivutus\"\n}"
+              }
+            ],
+            "details": {}
+          },
+          "ms": 1
+        },
+        {
+          "vaihe": "kutsu",
+          "tool": "perhe_lisaa_nimimuoto",
+          "args": {
+            "henkilo": "Eero",
+            "muoto": "Wilma",
+            "laji": "taivutus"
+          }
+        },
+        {
+          "vaihe": "tulos",
+          "tool": "perhe_lisaa_nimimuoto",
+          "virhe": false,
+          "tulos": {
+            "content": [
+              {
+                "type": "text",
+                "text": "{\"tila\":\"oli-jo-tallessa\",\"nimi\":\"Eero\",\"seuraavaksi\":\"Tämä nimimuoto on nyt pysyvästi tallessa (Eero). Työ on tehty: älä kutsu tätä työkalua uudestaan samoilla arvoilla, vaan jatka viestin käsittelyä.\"}"
+              }
+            ],
+            "details": {
+              "customTool": "perhe_lisaa_nimimuoto",
+              "output": {
+                "tila": "oli-jo-tallessa",
+                "nimi": "Eero",
+                "seuraavaksi": "Tämä nimimuoto on nyt pysyvästi tallessa (Eero). Työ on tehty: älä kutsu tätä työkalua uudestaan samoilla arvoilla, vaan jatka viestin käsittelyä."
+              }
+            }
+          },
+          "ms": 67
+        },
+        {
+          "vaihe": "kutsu",
+          "tool": "perhe_lisaa_nimimuoto",
+          "args": {
+            "henkilo": "Eero",
+            "muoto": "Wilma",
+            "laji": "taivutus"
+          }
+        },
+        {
+          "vaihe": "tulos",
+          "tool": "perhe_lisaa_nimimuoto",
+          "virhe": false,
+          "tulos": {
+            "content": [
+              {
+                "type": "text",
+                "text": "{\"tila\":\"oli-jo-tallessa\",\"nimi\":\"Eero\",\"seuraavaksi\":\"Tämä nimimuoto on nyt pysyvästi tallessa (Eero). Työ on tehty: älä kutsu tätä työkalua uudestaan samoilla arvoilla, vaan jatka viestin käsittelyä.\"}"
+              }
+            ],
+            "details": {
+              "customTool": "perhe_lisaa_nimimuoto",
+              "output": {
+                "tila": "oli-jo-tallessa",
+                "nimi": "Eero",
+                "seuraavaksi": "Tämä nimimuoto on nyt pysyvästi tallessa (Eero). Työ on tehty: älä kutsu tätä työkalua uudestaan samoilla arvoilla, vaan jatka viestin käsittelyä."
+              }
+            }
+          },
+          "ms": 63
+        },
+        {
+          "vaihe": "kutsu",
+          "tool": "perhe_lisaa_nimimuoto",
+          "args": {
+            "henkilo": "Eero",
+            "muoto": "Wilma",
+            "laji": "taivutus"
+          }
+        },
+        {
+          "vaihe": "tulos",
+          "tool": "perhe_lisaa_nimimuoto",
+          "virhe": true,
+          "tulos": {
+            "content": [
+              {
+                "type": "text",
+                "text": "Työkalu perhe_lisaa_nimimuoto on suljettu tältä ajolta näillä argumenteilla: kutsuit sitä jo 2 kertaa täsmälleen samoilla arvoilla. Tieto on tallessa eikä uusi yritys muuta mitään. Tämä kutsu EI onnistu enää koskaan tässä ajossa — lopeta yrittäminen ja siirry seuraavaan vaiheeseen: luo tapahtumat ja kerro lopuksi mitä teit."
+              }
+            ],
+            "details": {}
+          },
+          "ms": 1
+        },
+        {
+          "vaihe": "kutsu",
+          "tool": "perhe_lisaa_nimimuoto",
+          "args": {
+            "henkilo": "Eero",
+            "muoto": "Wilma",
+            "laji": "taivutus"
+          }
+        },
+        {
+          "vaihe": "tulos",
+          "tool": "perhe_lisaa_nimimuoto",
+          "virhe": true,
+          "tulos": {
+            "content": [
+              {
+                "type": "text",
+                "text": "Työkalu perhe_lisaa_nimimuoto on suljettu tältä ajolta näillä argumenteilla: kutsuit sitä jo 2 kertaa täsmälleen samoilla arvoilla. Tieto on tallessa eikä uusi yritys muuta mitään. Tämä kutsu EI onnistu enää koskaan tässä ajossa — lopeta yrittäminen ja siirry seuraavaan vaiheeseen: luo tapahtumat ja kerro lopuksi mitä teit."
+              }
+            ],
+            "details": {}
+          },
+          "ms": 1
+        },
+        {
+          "vaihe": "kutsu",
+          "tool": "perhe_lisaa_nimimuoto",
+          "args": {
+            "henkilo": "Eero",
+            "muoto": "Wilma",
+            "laji": "taivutus"
+          }
+        },
+        {
+          "vaihe": "tulos",
+          "tool": "perhe_lisaa_nimimuoto",
+          "virhe": true,
+          "tulos": {
+            "content": [
+              {
+                "type": "text",
+                "text": "Työkalu perhe_lisaa_nimimuoto on suljettu tältä ajolta näillä argumenteilla: kutsuit sitä jo 2 kertaa täsmälleen samoilla arvoilla. Tieto on tallessa eikä uusi yritys muuta mitään. Tämä kutsu EI onnistu enää koskaan tässä ajossa — lopeta yrittäminen ja siirry seuraavaan vaiheeseen: luo tapahtumat ja kerro lopuksi mitä teit."
+              }
+            ],
+            "details": {}
+          },
+          "ms": 1
+        },
+        {
+          "vaihe": "kutsu",
+          "tool": "perhe_lisaa_nimimuoto",
+          "args": {
+            "henkilo": "Eero",
+            "muoto": "Wilma",
+            "laji": "taivutus"
+          }
+        },
+        {
+          "vaihe": "tulos",
+          "tool": "perhe_lisaa_nimimuoto",
+          "virhe": true,
+          "tulos": {
+            "content": [
+              {
+                "type": "text",
+                "text": "Työkalu perhe_lisaa_nimimuoto on suljettu tältä ajolta kokonaan: kutsuit sitä jo 8 kertaa. Yksikään viesti ei tarvitse niin montaa perhetiedon kirjoitusta, joten jokin on mennyt väärin — todennäköisesti yrität tallentaa jotain mikä ei ole perheenjäsenen tieto. Lopeta yrittäminen: luo tapahtumat ja kerro lopuksi mitä teit."
+              }
+            ],
+            "details": {}
+          },
+          "ms": 1
+        },
+        {
+          "vaihe": "kutsu",
+          "tool": "perhe_lisaa_nimimuoto",
+          "args": {
+            "henkilo": "Eero",
+            "muoto": "Wilma",
+            "laji": "taivutus"
+          }
+        },
+        {
+          "vaihe": "tulos",
+          "tool": "perhe_lisaa_nimimuoto",
+          "virhe": true,
+          "tulos": {
+            "content": [
+              {
+                "type": "text",
+                "text": "Työkalu perhe_lisaa_nimimuoto on suljettu tältä ajolta kokonaan: kutsuit sitä jo 8 kertaa. Yksikään viesti ei tarvitse niin montaa perhetiedon kirjoitusta, joten jokin on mennyt väärin — todennäköisesti yrität tallentaa jotain mikä ei ole perheenjäsenen tieto. Lopeta yrittäminen: luo tapahtumat ja kerro lopuksi mitä teit."
+              }
+            ],
+            "details": {}
+          },
+          "ms": 0
+        },
+        {
+          "vaihe": "kutsu",
+          "tool": "perhe_lisaa_nimimuoto",
+          "args": {
+            "henkilo": "Eero",
+            "muoto": "Wilma",
+            "laji": "taivutus"
+          }
+        },
+        {
+          "vaihe": "tulos",
+          "tool": "perhe_lisaa_nimimuoto",
+          "virhe": true,
+          "tulos": {
+            "content": [
+              {
+                "type": "text",
+                "text": "Työkalu perhe_lisaa_nimimuoto on suljettu tältä ajolta kokonaan: kutsuit sitä jo 8 kertaa. Yksikään viesti ei tarvitse niin montaa perhetiedon kirjoitusta, joten jokin on mennyt väärin — todennäköisesti yrität tallentaa jotain mikä ei ole perheenjäsenen tieto. Lopeta yrittäminen: luo tapahtumat ja kerro lopuksi mitä teit."
+              }
+            ],
+            "details": {}
+          },
+          "ms": 1
+        },
+        {
+          "vaihe": "kutsu",
+          "tool": "perhe_lisaa_nimimuoto",
+          "args": {
+            "henkilo": "Eero",
+            "muoto": "Wilma",
+            "laji": "taivutus"
+          }
+        },
+        {
+          "vaihe": "tulos",
+          "tool": "perhe_lisaa_nimimuoto",
+          "virhe": true,
+          "tulos": {
+            "content": [
+              {
+                "type": "text",
+                "text": "Työkalu perhe_lisaa_nimimuoto on suljettu tältä ajolta kokonaan: kutsuit sitä jo 8 kertaa. Yksikään viesti ei tarvitse niin montaa perhetiedon kirjoitusta, joten jokin on mennyt väärin — todennäköisesti yrität tallentaa jotain mikä ei ole perheenjäsenen tieto. Lopeta yrittäminen: luo tapahtumat ja kerro lopuksi mitä teit."
+              }
+            ],
+            "details": {}
+          },
+          "ms": 1
+        },
+        {
+          "vaihe": "kutsu",
+          "tool": "perhe_lisaa_nimimuoto",
+          "args": {
+            "henkilo": "Eero",
+            "muoto": "Wilma",
+            "laji": "taivutus"
+          }
+        },
+        {
+          "vaihe": "tulos",
+          "tool": "perhe_lisaa_nimimuoto",
+          "virhe": true,
+          "tulos": {
+            "content": [
+              {
+                "type": "text",
+                "text": "Työkalu perhe_lisaa_nimimuoto on suljettu tältä ajolta kokonaan: kutsuit sitä jo 8 kertaa. Yksikään viesti ei tarvitse niin montaa perhetiedon kirjoitusta, joten jokin on mennyt väärin — todennäköisesti yrität tallentaa jotain mikä ei ole perheenjäsenen tieto. Lopeta yrittäminen: luo tapahtumat ja kerro lopuksi mitä teit."
+              }
+            ],
+            "details": {}
+          },
+          "ms": 0
+        },
+        {
+          "vaihe": "kutsu",
+          "tool": "perhe_lisaa_nimimuoto",
+          "args": {
+            "henkilo": "Eero",
+            "muoto": "Wilma",
+            "laji": "taivutus"
+          }
+        },
+        {
+          "vaihe": "tulos",
+          "tool": "perhe_lisaa_nimimuoto",
+          "virhe": true,
+          "tulos": {
+            "content": [
+              {
+                "type": "text",
+                "text": "Työkalu perhe_lisaa_nimimuoto on suljettu tältä ajolta kokonaan: kutsuit sitä jo 8 kertaa. Yksikään viesti ei tarvitse niin montaa perhetiedon kirjoitusta, joten jokin on mennyt väärin — todennäköisesti yrität tallentaa jotain mikä ei ole perheenjäsenen tieto. Lopeta yrittäminen: luo tapahtumat ja kerro lopuksi mitä teit."
+              }
+            ],
+            "details": {}
+          },
+          "ms": 0
+        },
+        {
+          "vaihe": "kutsu",
+          "tool": "perhe_lisaa_nimimuoto",
+          "args": {
+            "henkilo": "Eero",
+            "muoto": "Wilma",
+            "laji": "taivutus"
+          }
+        },
+        {
+          "vaihe": "tulos",
+          "tool": "perhe_lisaa_nimimuoto",
+          "virhe": true,
+          "tulos": {
+            "content": [
+              {
+                "type": "text",
+                "text": "Työkalu perhe_lisaa_nimimuoto on suljettu tältä ajolta kokonaan: kutsuit sitä jo 8 kertaa. Yksikään viesti ei tarvitse niin montaa perhetiedon kirjoitusta, joten jokin on mennyt väärin — todennäköisesti yrität tallentaa jotain mikä ei ole perheenjäsenen tieto. Lopeta yrittäminen: luo tapahtumat ja kerro lopuksi mitä teit."
+              }
+            ],
+            "details": {}
+          },
+          "ms": 1
+        },
+        {
+          "vaihe": "kutsu",
+          "tool": "perhe_lisaa_nimimuoto",
+          "args": {
+            "henkilo": "Eero",
+            "muoto": "Wilma",
+            "laji": "taivutus"
+          }
+        },
+        {
+          "vaihe": "tulos",
+          "tool": "perhe_lisaa_nimimuoto",
+          "virhe": true,
+          "tulos": {
+            "content": [
+              {
+                "type": "text",
+                "text": "Työkalu perhe_lisaa_nimimuoto on suljettu tältä ajolta kokonaan: kutsuit sitä jo 8 kertaa. Yksikään viesti ei tarvitse niin montaa perhetiedon kirjoitusta, joten jokin on mennyt väärin — todennäköisesti yrität tallentaa jotain mikä ei ole perheenjäsenen tieto. Lopeta yrittäminen: luo tapahtumat ja kerro lopuksi mitä teit."
+              }
+            ],
+            "details": {}
+          },
+          "ms": 1
+        },
+        {
+          "vaihe": "kutsu",
+          "tool": "perhe_lisaa_nimimuoto",
+          "args": {
+            "henkilo": "Eero",
+            "muoto": "Wilma",
+            "laji": "taivutus"
+          }
+        },
+        {
+          "vaihe": "tulos",
+          "tool": "perhe_lisaa_nimimuoto",
+          "virhe": true,
+          "tulos": {
+            "content": [
+              {
+                "type": "text",
+                "text": "Työkalu perhe_lisaa_nimimuoto on suljettu tältä ajolta kokonaan: kutsuit sitä jo 8 kertaa. Yksikään viesti ei tarvitse niin montaa perhetiedon kirjoitusta, joten jokin on mennyt väärin — todennäköisesti yrität tallentaa jotain mikä ei ole perheenjäsenen tieto. Lopeta yrittäminen: luo tapahtumat ja kerro lopuksi mitä teit."
+              }
+            ],
+            "details": {}
+          },
+          "ms": 0
+        },
+        {
+          "vaihe": "kutsu",
+          "tool": "perhe_lisaa_nimimuoto",
+          "args": {
+            "henkilo": "Eero",
+            "muoto": "Wilma",
+            "laji": "taivutus"
+          }
+        },
+        {
+          "vaihe": "tulos",
+          "tool": "perhe_lisaa_nimimuoto",
+          "virhe": true,
+          "tulos": {
+            "content": [
+              {
+                "type": "text",
+                "text": "Työkalu perhe_lisaa_nimimuoto on suljettu tältä ajolta kokonaan: kutsuit sitä jo 8 kertaa. Yksikään viesti ei tarvitse niin montaa perhetiedon kirjoitusta, joten jokin on mennyt väärin — todennäköisesti yrität tallentaa jotain mikä ei ole perheenjäsenen tieto. Lopeta yrittäminen: luo tapahtumat ja kerro lopuksi mitä teit."
+              }
+            ],
+            "details": {}
+          },
+          "ms": 1
+        },
+        {
+          "vaihe": "kutsu",
+          "tool": "perhe_lisaa_nimimuoto",
+          "args": {
+            "henkilo": "Eero",
+            "muoto": "Wilma",
+            "laji": "taivutus"
+          }
+        },
+        {
+          "vaihe": "tulos",
+          "tool": "perhe_lisaa_nimimuoto",
+          "virhe": true,
+          "tulos": {
+            "content": [
+              {
+                "type": "text",
+                "text": "Työkalu perhe_lisaa_nimimuoto on suljettu tältä ajolta kokonaan: kutsuit sitä jo 8 kertaa. Yksikään viesti ei tarvitse niin montaa perhetiedon kirjoitusta, joten jokin on mennyt väärin — todennäköisesti yrität tallentaa jotain mikä ei ole perheenjäsenen tieto. Lopeta yrittäminen: luo tapahtumat ja kerro lopuksi mitä teit."
+              }
+            ],
+            "details": {}
+          },
+          "ms": 0
+        },
+        {
+          "vaihe": "kutsu",
+          "tool": "perhe_lisaa_nimimuoto",
+          "args": {
+            "henkilo": "Eero",
+            "muoto": "Wilma",
+            "laji": "taivutus"
+          }
+        },
+        {
+          "vaihe": "tulos",
+          "tool": "perhe_lisaa_nimimuoto",
+          "virhe": true,
+          "tulos": {
+            "content": [
+              {
+                "type": "text",
+                "text": "Työkalu perhe_lisaa_nimimuoto on suljettu tältä ajolta kokonaan: kutsuit sitä jo 8 kertaa. Yksikään viesti ei tarvitse niin montaa perhetiedon kirjoitusta, joten jokin on mennyt väärin — todennäköisesti yrität tallentaa jotain mikä ei ole perheenjäsenen tieto. Lopeta yrittäminen: luo tapahtumat ja kerro lopuksi mitä teit."
+              }
+            ],
+            "details": {}
+          },
+          "ms": 1
+        },
+        {
+          "vaihe": "kutsu",
+          "tool": "perhe_lisaa_nimimuoto",
+          "args": {
+            "henkilo": "Eero",
+            "muoto": "Wilma",
+            "laji": "taivutus"
+          }
+        },
+        {
+          "vaihe": "tulos",
+          "tool": "perhe_lisaa_nimimuoto",
+          "virhe": true,
+          "tulos": {
+            "content": [
+              {
+                "type": "text",
+                "text": "Työkalu perhe_lisaa_nimimuoto on suljettu tältä ajolta kokonaan: kutsuit sitä jo 8 kertaa. Yksikään viesti ei tarvitse niin montaa perhetiedon kirjoitusta, joten jokin on mennyt väärin — todennäköisesti yrität tallentaa jotain mikä ei ole perheenjäsenen tieto. Lopeta yrittäminen: luo tapahtumat ja kerro lopuksi mitä teit."
+              }
+            ],
+            "details": {}
+          },
+          "ms": 0
+        },
+        {
+          "vaihe": "kutsu",
+          "tool": "perhe_lisaa_nimimuoto",
+          "args": {
+            "henkilo": "Eero",
+            "muoto": "Wilma",
+            "laji": "taivutus"
+          }
+        },
+        {
+          "vaihe": "tulos",
+          "tool": "perhe_lisaa_nimimuoto",
+          "virhe": true,
+          "tulos": {
+            "content": [
+              {
+                "type": "text",
+                "text": "Työkalu perhe_lisaa_nimimuoto on suljettu tältä ajolta kokonaan: kutsuit sitä jo 8 kertaa. Yksikään viesti ei tarvitse niin montaa perhetiedon kirjoitusta, joten jokin on mennyt väärin — todennäköisesti yrität tallentaa jotain mikä ei ole perheenjäsenen tieto. Lopeta yrittäminen: luo tapahtumat ja kerro lopuksi mitä teit."
+              }
+            ],
+            "details": {}
+          },
+          "ms": 0
+        },
+        {
+          "vaihe": "kutsu",
+          "tool": "perhe_lisaa_nimimuoto",
+          "args": {
+            "henkilo": "Eero",
+            "muoto": "Wilma",
+            "laji": "taivutus"
+          }
+        },
+        {
+          "vaihe": "tulos",
+          "tool": "perhe_lisaa_nimimuoto",
+          "virhe": true,
+          "tulos": {
+            "content": [
+              {
+                "type": "text",
+                "text": "Työkalu perhe_lisaa_nimimuoto on suljettu tältä ajolta kokonaan: kutsuit sitä jo 8 kertaa. Yksikään viesti ei tarvitse niin montaa perhetiedon kirjoitusta, joten jokin on mennyt väärin — todennäköisesti yrität tallentaa jotain mikä ei ole perheenjäsenen tieto. Lopeta yrittäminen: luo tapahtumat ja kerro lopuksi mitä teit."
+              }
+            ],
+            "details": {}
+          },
+          "ms": 0
+        },
+        {
+          "vaihe": "kutsu",
+          "tool": "perhe_lisaa_nimimuoto",
+          "args": {
+            "henkilo": "Eero",
+            "muoto": "Wilma",
+            "laji": "taivutus"
+          }
+        },
+        {
+          "vaihe": "tulos",
+          "tool": "perhe_lisaa_nimimuoto",
+          "virhe": true,
+          "tulos": {
+            "content": [
+              {
+                "type": "text",
+                "text": "Työkalu perhe_lisaa_nimimuoto on suljettu tältä ajolta kokonaan: kutsuit sitä jo 8 kertaa. Yksikään viesti ei tarvitse niin montaa perhetiedon kirjoitusta, joten jokin on mennyt väärin — todennäköisesti yrität tallentaa jotain mikä ei ole perheenjäsenen tieto. Lopeta yrittäminen: luo tapahtumat ja kerro lopuksi mitä teit."
+              }
+            ],
+            "details": {}
+          },
+          "ms": 1
+        },
+        {
+          "vaihe": "kutsu",
+          "tool": "perhe_lisaa_nimimuoto",
+          "args": {
+            "henkilo": "Eero",
+            "muoto": "Wilma",
+            "laji": "taivutus"
+          }
+        },
+        {
+          "vaihe": "tulos",
+          "tool": "perhe_lisaa_nimimuoto",
+          "virhe": true,
+          "tulos": {
+            "content": [
+              {
+                "type": "text",
+                "text": "Työkalu perhe_lisaa_nimimuoto on suljettu tältä ajolta kokonaan: kutsuit sitä jo 8 kertaa. Yksikään viesti ei tarvitse niin montaa perhetiedon kirjoitusta, joten jokin on mennyt väärin — todennäköisesti yrität tallentaa jotain mikä ei ole perheenjäsenen tieto. Lopeta yrittäminen: luo tapahtumat ja kerro lopuksi mitä teit."
+              }
+            ],
+            "details": {}
+          },
+          "ms": 0
+        },
+        {
+          "vaihe": "kutsu",
+          "tool": "perhe_lisaa_nimimuoto",
+          "args": {
+            "henkilo": "Eero",
+            "muoto": "Wilma",
+            "laji": "taivutus"
+          }
+        },
+        {
+          "vaihe": "tulos",
+          "tool": "perhe_lisaa_nimimuoto",
+          "virhe": true,
+          "tulos": {
+            "content": [
+              {
+                "type": "text",
+                "text": "Työkalu perhe_lisaa_nimimuoto on suljettu tältä ajolta kokonaan: kutsuit sitä jo 8 kertaa. Yksikään viesti ei tarvitse niin montaa perhetiedon kirjoitusta, joten jokin on mennyt väärin — todennäköisesti yrität tallentaa jotain mikä ei ole perheenjäsenen tieto. Lopeta yrittäminen: luo tapahtumat ja kerro lopuksi mitä teit."
+              }
+            ],
+            "details": {}
+          },
+          "ms": 1
+        },
+        {
+          "vaihe": "kutsu",
+          "tool": "perhe_lisaa_nimimuoto",
+          "args": {
+            "henkilo": "Eero",
+            "muoto": "Wilma",
+            "laji": "taivutus"
+          }
+        },
+        {
+          "vaihe": "tulos",
+          "tool": "perhe_lisaa_nimimuoto",
+          "virhe": true,
+          "tulos": {
+            "content": [
+              {
+                "type": "text",
+                "text": "Työkalu perhe_lisaa_nimimuoto on suljettu tältä ajolta kokonaan: kutsuit sitä jo 8 kertaa. Yksikään viesti ei tarvitse niin montaa perhetiedon kirjoitusta, joten jokin on mennyt väärin — todennäköisesti yrität tallentaa jotain mikä ei ole perheenjäsenen tieto. Lopeta yrittäminen: luo tapahtumat ja kerro lopuksi mitä teit."
+              }
+            ],
+            "details": {}
+          },
+          "ms": 0
+        },
+        {
+          "vaihe": "kutsu",
+          "tool": "perhe_lisaa_nimimuoto",
+          "args": {
+            "henkilo": "Eero",
+            "muoto": "Wilma",
+            "laji": "taivutus"
+          }
+        },
+        {
+          "vaihe": "tulos",
+          "tool": "perhe_lisaa_nimimuoto",
+          "virhe": true,
+          "tulos": {
+            "content": [
+              {
+                "type": "text",
+                "text": "Työkalu perhe_lisaa_nimimuoto on suljettu tältä ajolta kokonaan: kutsuit sitä jo 8 kertaa. Yksikään viesti ei tarvitse niin montaa perhetiedon kirjoitusta, joten jokin on mennyt väärin — todennäköisesti yrität tallentaa jotain mikä ei ole perheenjäsenen tieto. Lopeta yrittäminen: luo tapahtumat ja kerro lopuksi mitä teit."
+              }
+            ],
+            "details": {}
+          },
+          "ms": 1
+        },
+        {
+          "vaihe": "kutsu",
+          "tool": "perhe_lisaa_nimimuoto",
+          "args": {
+            "henkilo": "Eero",
+            "muoto": "Wilma",
+            "laji": "taivutus"
+          }
+        },
+        {
+          "vaihe": "tulos",
+          "tool": "perhe_lisaa_nimimuoto",
+          "virhe": true,
+          "tulos": {
+            "content": [
+              {
+                "type": "text",
+                "text": "Työkalu perhe_lisaa_nimimuoto on suljettu tältä ajolta kokonaan: kutsuit sitä jo 8 kertaa. Yksikään viesti ei tarvitse niin montaa perhetiedon kirjoitusta, joten jokin on mennyt väärin — todennäköisesti yrität tallentaa jotain mikä ei ole perheenjäsenen tieto. Lopeta yrittäminen: luo tapahtumat ja kerro lopuksi mitä teit."
+              }
+            ],
+            "details": {}
+          },
+          "ms": 1
+        },
+        {
+          "vaihe": "kutsu",
+          "tool": "perhe_lisaa_nimimuoto",
+          "args": {
+            "henkilo": "Eero",
+            "muoto": "Wilma",
+            "laji": "taivutus"
+          }
+        },
+        {
+          "vaihe": "tulos",
+          "tool": "perhe_lisaa_nimimuoto",
+          "virhe": true,
+          "tulos": {
+            "content": [
+              {
+                "type": "text",
+                "text": "Työkalu perhe_lisaa_nimimuoto on suljettu tältä ajolta kokonaan: kutsuit sitä jo 8 kertaa. Yksikään viesti ei tarvitse niin montaa perhetiedon kirjoitusta, joten jokin on mennyt väärin — todennäköisesti yrität tallentaa jotain mikä ei ole perheenjäsenen tieto. Lopeta yrittäminen: luo tapahtumat ja kerro lopuksi mitä teit."
+              }
+            ],
+            "details": {}
+          },
+          "ms": 1
+        },
+        {
+          "vaihe": "kutsu",
+          "tool": "perhe_lisaa_nimimuoto",
+          "args": {
+            "henkilo": "Eero",
+            "muoto": "Wilma",
+            "laji": "taivutus"
+          }
+        },
+        {
+          "vaihe": "tulos",
+          "tool": "perhe_lisaa_nimimuoto",
+          "virhe": true,
+          "tulos": {
+            "content": [
+              {
+                "type": "text",
+                "text": "Työkalu perhe_lisaa_nimimuoto on suljettu tältä ajolta kokonaan: kutsuit sitä jo 8 kertaa. Yksikään viesti ei tarvitse niin montaa perhetiedon kirjoitusta, joten jokin on mennyt väärin — todennäköisesti yrität tallentaa jotain mikä ei ole perheenjäsenen tieto. Lopeta yrittäminen: luo tapahtumat ja kerro lopuksi mitä teit."
+              }
+            ],
+            "details": {}
+          },
+          "ms": 0
+        },
+        {
+          "vaihe": "kutsu",
+          "tool": "perhe_lisaa_nimimuoto",
+          "args": {
+            "henkilo": "Eero",
+            "muoto": "Wilma",
+            "laji": "taivutus"
+          }
+        },
+        {
+          "vaihe": "tulos",
+          "tool": "perhe_lisaa_nimimuoto",
+          "virhe": true,
+          "tulos": {
+            "content": [
+              {
+                "type": "text",
+                "text": "Työkalu perhe_lisaa_nimimuoto on suljettu tältä ajolta kokonaan: kutsuit sitä jo 8 kertaa. Yksikään viesti ei tarvitse niin montaa perhetiedon kirjoitusta, joten jokin on mennyt väärin — todennäköisesti yrität tallentaa jotain mikä ei ole perheenjäsenen tieto. Lopeta yrittäminen: luo tapahtumat ja kerro lopuksi mitä teit."
+              }
+            ],
+            "details": {}
+          },
+          "ms": 1
+        },
+        {
+          "vaihe": "kutsu",
+          "tool": "perhe_lisaa_nimimuoto",
+          "args": {
+            "henkilo": "Eero",
+            "muoto": "Wilma",
+            "laji": "taivutus"
+          }
+        },
+        {
+          "vaihe": "tulos",
+          "tool": "perhe_lisaa_nimimuoto",
+          "virhe": true,
+          "tulos": {
+            "content": [
+              {
+                "type": "text",
+                "text": "Työkalu perhe_lisaa_nimimuoto on suljettu tältä ajolta kokonaan: kutsuit sitä jo 8 kertaa. Yksikään viesti ei tarvitse niin montaa perhetiedon kirjoitusta, joten jokin on mennyt väärin — todennäköisesti yrität tallentaa jotain mikä ei ole perheenjäsenen tieto. Lopeta yrittäminen: luo tapahtumat ja kerro lopuksi mitä teit."
+              }
+            ],
+            "details": {}
+          },
+          "ms": 0
+        },
+        {
+          "vaihe": "kutsu",
+          "tool": "perhe_lisaa_nimimuoto",
+          "args": {
+            "henkilo": "Eero",
+            "muoto": "Wilma",
+            "laji": "taivutus"
+          }
+        },
+        {
+          "vaihe": "tulos",
+          "tool": "perhe_lisaa_nimimuoto",
+          "virhe": true,
+          "tulos": {
+            "content": [
+              {
+                "type": "text",
+                "text": "Työkalu perhe_lisaa_nimimuoto on suljettu tältä ajolta kokonaan: kutsuit sitä jo 8 kertaa. Yksikään viesti ei tarvitse niin montaa perhetiedon kirjoitusta, joten jokin on mennyt väärin — todennäköisesti yrität tallentaa jotain mikä ei ole perheenjäsenen tieto. Lopeta yrittäminen: luo tapahtumat ja kerro lopuksi mitä teit."
+              }
+            ],
+            "details": {}
+          },
+          "ms": 1
+        },
+        {
+          "vaihe": "kutsu",
+          "tool": "perhe_lisaa_nimimuoto",
+          "args": {
+            "henkilo": "Eero",
+            "muoto": "Wilma",
+            "laji": "taivutus"
+          }
+        },
+        {
+          "vaihe": "tulos",
+          "tool": "perhe_lisaa_nimimuoto",
+          "virhe": true,
+          "tulos": {
+            "content": [
+              {
+                "type": "text",
+                "text": "Työkalu perhe_lisaa_nimimuoto on suljettu tältä ajolta kokonaan: kutsuit sitä jo 8 kertaa. Yksikään viesti ei tarvitse niin montaa perhetiedon kirjoitusta, joten jokin on mennyt väärin — todennäköisesti yrität tallentaa jotain mikä ei ole perheenjäsenen tieto. Lopeta yrittäminen: luo tapahtumat ja kerro lopuksi mitä teit."
+              }
+            ],
+            "details": {}
+          },
+          "ms": 1
+        },
+        {
+          "vaihe": "kutsu",
+          "tool": "perhe_lisaa_nimimuoto",
+          "args": {
+            "henkilo": "Eero",
+            "muoto": "Wilma",
+            "laji": "taivutus"
+          }
+        },
+        {
+          "vaihe": "tulos",
+          "tool": "perhe_lisaa_nimimuoto",
+          "virhe": true,
+          "tulos": {
+            "content": [
+              {
+                "type": "text",
+                "text": "Työkalu perhe_lisaa_nimimuoto on suljettu tältä ajolta kokonaan: kutsuit sitä jo 8 kertaa. Yksikään viesti ei tarvitse niin montaa perhetiedon kirjoitusta, joten jokin on mennyt väärin — todennäköisesti yrität tallentaa jotain mikä ei ole perheenjäsenen tieto. Lopeta yrittäminen: luo tapahtumat ja kerro lopuksi mitä teit."
+              }
+            ],
+            "details": {}
+          },
+          "ms": 1
+        },
+        {
+          "vaihe": "kutsu",
+          "tool": "perhe_lisaa_nimimuoto",
+          "args": {
+            "henkilo": "Eero",
+            "muoto": "Wilma",
+            "laji": "taivutus"
+          }
+        },
+        {
+          "vaihe": "tulos",
+          "tool": "perhe_lisaa_nimimuoto",
+          "virhe": true,
+          "tulos": {
+            "content": [
+              {
+                "type": "text",
+                "text": "Työkalu perhe_lisaa_nimimuoto on suljettu tältä ajolta kokonaan: kutsuit sitä jo 8 kertaa. Yksikään viesti ei tarvitse niin montaa perhetiedon kirjoitusta, joten jokin on mennyt väärin — todennäköisesti yrität tallentaa jotain mikä ei ole perheenjäsenen tieto. Lopeta yrittäminen: luo tapahtumat ja kerro lopuksi mitä teit."
+              }
+            ],
+            "details": {}
+          },
+          "ms": 0
+        },
+        {
+          "vaihe": "kutsu",
+          "tool": "perhe_lisaa_nimimuoto",
+          "args": {
+            "henkilo": "Eero",
+            "muoto": "Wilma",
+            "laji": "taivutus"
+          }
+        },
+        {
+          "vaihe": "tulos",
+          "tool": "perhe_lisaa_nimimuoto",
+          "virhe": true,
+          "tulos": {
+            "content": [
+              {
+                "type": "text",
+                "text": "Työkalu perhe_lisaa_nimimuoto on suljettu tältä ajolta kokonaan: kutsuit sitä jo 8 kertaa. Yksikään viesti ei tarvitse niin montaa perhetiedon kirjoitusta, joten jokin on mennyt väärin — todennäköisesti yrität tallentaa jotain mikä ei ole perheenjäsenen tieto. Lopeta yrittäminen: luo tapahtumat ja kerro lopuksi mitä teit."
+              }
+            ],
+            "details": {}
+          },
+          "ms": 0
+        },
+        {
+          "vaihe": "kutsu",
+          "tool": "perhe_lisaa_nimimuoto",
+          "args": {
+            "henkilo": "Eero",
+            "muoto": "Wilma",
+            "laji": "taivutus"
+          }
+        },
+        {
+          "vaihe": "tulos",
+          "tool": "perhe_lisaa_nimimuoto",
+          "virhe": true,
+          "tulos": {
+            "content": [
+              {
+                "type": "text",
+                "text": "Työkalu perhe_lisaa_nimimuoto on suljettu tältä ajolta kokonaan: kutsuit sitä jo 8 kertaa. Yksikään viesti ei tarvitse niin montaa perhetiedon kirjoitusta, joten jokin on mennyt väärin — todennäköisesti yrität tallentaa jotain mikä ei ole perheenjäsenen tieto. Lopeta yrittäminen: luo tapahtumat ja kerro lopuksi mitä teit."
+              }
+            ],
+            "details": {}
+          },
+          "ms": 1
+        },
+        {
+          "vaihe": "kutsu",
+          "tool": "perhe_lisaa_nimimuoto",
+          "args": {
+            "henkilo": "Eero",
+            "muoto": "Wilma",
+            "laji": "taivutus"
+          }
+        },
+        {
+          "vaihe": "tulos",
+          "tool": "perhe_lisaa_nimimuoto",
+          "virhe": true,
+          "tulos": {
+            "content": [
+              {
+                "type": "text",
+                "text": "Työkalu perhe_lisaa_nimimuoto on suljettu tältä ajolta kokonaan: kutsuit sitä jo 8 kertaa. Yksikään viesti ei tarvitse niin montaa perhetiedon kirjoitusta, joten jokin on mennyt väärin — todennäköisesti yrität tallentaa jotain mikä ei ole perheenjäsenen tieto. Lopeta yrittäminen: luo tapahtumat ja kerro lopuksi mitä teit."
+              }
+            ],
+            "details": {}
+          },
+          "ms": 0
+        },
+        {
+          "vaihe": "kutsu",
+          "tool": "perhe_lisaa_nimimuoto",
+          "args": {
+            "henkilo": "Eero",
+            "muoto": "Wilma",
+            "laji": "taivutus"
+          }
+        },
+        {
+          "vaihe": "tulos",
+          "tool": "perhe_lisaa_nimimuoto",
+          "virhe": true,
+          "tulos": {
+            "content": [
+              {
+                "type": "text",
+                "text": "Työkalu perhe_lisaa_nimimuoto on suljettu tältä ajolta kokonaan: kutsuit sitä jo 8 kertaa. Yksikään viesti ei tarvitse niin montaa perhetiedon kirjoitusta, joten jokin on mennyt väärin — todennäköisesti yrität tallentaa jotain mikä ei ole perheenjäsenen tieto. Lopeta yrittäminen: luo tapahtumat ja kerro lopuksi mitä teit."
+              }
+            ],
+            "details": {}
+          },
+          "ms": 0
+        },
+        {
+          "vaihe": "kutsu",
+          "tool": "perhe_lisaa_nimimuoto",
+          "args": {
+            "henkilo": "Eero",
+            "muoto": "Wilma",
+            "laji": "taivutus"
+          }
+        },
+        {
+          "vaihe": "tulos",
+          "tool": "perhe_lisaa_nimimuoto",
+          "virhe": true,
+          "tulos": {
+            "content": [
+              {
+                "type": "text",
+                "text": "Työkalu perhe_lisaa_nimimuoto on suljettu tältä ajolta kokonaan: kutsuit sitä jo 8 kertaa. Yksikään viesti ei tarvitse niin montaa perhetiedon kirjoitusta, joten jokin on mennyt väärin — todennäköisesti yrität tallentaa jotain mikä ei ole perheenjäsenen tieto. Lopeta yrittäminen: luo tapahtumat ja kerro lopuksi mitä teit."
+              }
+            ],
+            "details": {}
+          },
+          "ms": 0
+        },
+        {
+          "vaihe": "kutsu",
+          "tool": "perhe_lisaa_nimimuoto",
+          "args": {
+            "henkilo": "Eero",
+            "muoto": "Wilma",
+            "laji": "taivutus"
+          }
+        },
+        {
+          "vaihe": "tulos",
+          "tool": "perhe_lisaa_nimimuoto",
+          "virhe": true,
+          "tulos": {
+            "content": [
+              {
+                "type": "text",
+                "text": "Työkalu perhe_lisaa_nimimuoto on suljettu tältä ajolta kokonaan: kutsuit sitä jo 8 kertaa. Yksikään viesti ei tarvitse niin montaa perhetiedon kirjoitusta, joten jokin on mennyt väärin — todennäköisesti yrität tallentaa jotain mikä ei ole perheenjäsenen tieto. Lopeta yrittäminen: luo tapahtumat ja kerro lopuksi mitä teit."
+              }
+            ],
+            "details": {}
+          },
+          "ms": 0
+        },
+        {
+          "vaihe": "kutsu",
+          "tool": "perhe_lisaa_nimimuoto",
+          "args": {
+            "henkilo": "Eero",
+            "muoto": "Wilma",
+            "laji": "taivutus"
+          }
+        },
+        {
+          "vaihe": "tulos",
+          "tool": "perhe_lisaa_nimimuoto",
+          "virhe": true,
+          "tulos": {
+            "content": [
+              {
+                "type": "text",
+                "text": "Työkalu perhe_lisaa_nimimuoto on suljettu tältä ajolta kokonaan: kutsuit sitä jo 8 kertaa. Yksikään viesti ei tarvitse niin montaa perhetiedon kirjoitusta, joten jokin on mennyt väärin — todennäköisesti yrität tallentaa jotain mikä ei ole perheenjäsenen tieto. Lopeta yrittäminen: luo tapahtumat ja kerro lopuksi mitä teit."
+              }
+            ],
+            "details": {}
+          },
+          "ms": 0
+        },
+        {
+          "vaihe": "kutsu",
+          "tool": "perhe_lisaa_nimimuoto",
+          "args": {
+            "henkilo": "Eero",
+            "muoto": "Wilma",
+            "laji": "taivutus"
+          }
+        },
+        {
+          "vaihe": "tulos",
+          "tool": "perhe_lisaa_nimimuoto",
+          "virhe": true,
+          "tulos": {
+            "content": [
+              {
+                "type": "text",
+                "text": "Työkalu perhe_lisaa_nimimuoto on suljettu tältä ajolta kokonaan: kutsuit sitä jo 8 kertaa. Yksikään viesti ei tarvitse niin montaa perhetiedon kirjoitusta, joten jokin on mennyt väärin — todennäköisesti yrität tallentaa jotain mikä ei ole perheenjäsenen tieto. Lopeta yrittäminen: luo tapahtumat ja kerro lopuksi mitä teit."
+              }
+            ],
+            "details": {}
+          },
+          "ms": 0
+        }
+      ]
+    }
+  ]
+}

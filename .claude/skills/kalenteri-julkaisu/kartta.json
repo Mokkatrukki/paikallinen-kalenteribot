@@ -1,0 +1,139 @@
+{
+  "_": "Julkinen puoli pseudonyymikartasta: vain KEKSITYT arvot. Oikea vastaavuus asuu ~/.secrets/kalenteri-pseudonyymit.json:ssa eikä koskaan repossa.",
+  "_kaytto": "Kun lisäät uutta aitoa dataa, käytä näitä nimiä. Uusi henkilö tai paikka → lisää rivi tähän JA salaiseen karttaan samalla kertaa.",
+  "henkilot": [
+    {
+      "nimi": "Aatos",
+      "rooli": "lapsi",
+      "muodot": [
+        "Aatos",
+        "Aatoksen",
+        "Aatosta",
+        "Aatokselle",
+        "Aatokseen",
+        "Aatoksesta",
+        "Aatokselta"
+      ]
+    },
+    {
+      "nimi": "Eero",
+      "rooli": "lapsi",
+      "muodot": [
+        "Eero",
+        "Eeron",
+        "Eerolle",
+        "Eerolla"
+      ]
+    },
+    {
+      "nimi": "Nelli",
+      "rooli": "lapsi",
+      "muodot": [
+        "Nelli",
+        "Nellin",
+        "Nelliä",
+        "Nellille",
+        "Nellillä",
+        "Nelliin",
+        "Nelliltä"
+      ]
+    },
+    {
+      "nimi": "Sanna",
+      "rooli": "aikuinen",
+      "muodot": [
+        "Sanna",
+        "Sannan",
+        "Sannalle",
+        "Sannalla"
+      ]
+    },
+    {
+      "nimi": "Marja",
+      "rooli": "ulkopuolinen aikuinen",
+      "muodot": [
+        "Marja",
+        "Marjan"
+      ]
+    }
+  ],
+  "paikat": [
+    {
+      "nimi": "Havukallio",
+      "laji": "kaupunginosa — koulu ja päiväkoti",
+      "muodot": [
+        "Havukallio",
+        "Havukallion"
+      ]
+    },
+    {
+      "nimi": "Lehtomäki",
+      "laji": "kaupunginosa — harrastuskenttä",
+      "muodot": [
+        "Lehtomäen",
+        "Lehtomäellä"
+      ]
+    },
+    {
+      "nimi": "Niittypuisto",
+      "laji": "harrastuspaikka",
+      "muodot": [
+        "Niittypuisto",
+        "Niittypuistossa"
+      ]
+    },
+    {
+      "nimi": "Rantakylä",
+      "laji": "kaupunginosa — kirjasto",
+      "muodot": [
+        "Rantakylän"
+      ]
+    },
+    {
+      "nimi": "Kuusimaja",
+      "laji": "retkikohde",
+      "muodot": [
+        "Kuusimajalle"
+      ]
+    }
+  ],
+  "muut": [
+    {
+      "arvo": "KPS",
+      "laji": "jalkapalloseura"
+    },
+    {
+      "arvo": "kuuset",
+      "laji": "päiväkotiryhmä"
+    },
+    {
+      "arvo": "vaahterat",
+      "laji": "päiväkotiryhmä"
+    },
+    {
+      "arvo": "omistaja@example.com",
+      "laji": "sähköposti"
+    },
+    {
+      "arvo": "kalenteri@example.com",
+      "laji": "sähköposti (service account)"
+    },
+    {
+      "arvo": "KOHDEKALENTERI_ID@group.calendar.google.com",
+      "laji": "Google-kalenterin ID, placeholder"
+    },
+    {
+      "arvo": "10.0.0.26",
+      "laji": "mallipalvelin (isomankeli) — esimerkkiosoite"
+    },
+    {
+      "arvo": "10.0.0.128",
+      "laji": "vanha botti — esimerkkiosoite"
+    },
+    {
+      "arvo": "/home/kayttaja",
+      "laji": "kotihakemisto dokumenteissa"
+    }
+  ],
+  "_valinta": "Pseudonyymi ei saa olla suomen sanan osajono: 'Onni' osui 'epäonnistuu':aan ja 'Aada' 'kaadaa':an, ja tests/perhe.test.ts:n 'nimiä ei esiinny src/:ssä' -tarkistus muuttui kohinaksi. Uusi nimi tarkistetaan: grep -rniE '<nimi>' src/ scripts/ → 0 osumaa."
+}

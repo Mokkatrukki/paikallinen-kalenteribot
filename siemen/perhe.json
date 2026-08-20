@@ -1,0 +1,51 @@
+{
+  "_": "Siemenperhe (SPEC §R6). Perhe on dataa, ei koodia (VISION §C7) — tätä tiedostoa muokataan, ei lähdekoodia.",
+  "_taivutuksista": "Aliaslista on tarkoituksella lyhyt: §C3 kieltää taivutustaulujen rakentamisen etukäteen, ja §R2 mittasi että 'Nellillä' → Nelli osui ilman niitä. Aliaksia lisätään vasta jos T3b mittaa ne tarpeellisiksi.",
+  "_piirteista": "Piirre RAJAA ehdokasjoukkoa, ei tunnista henkilöä (§R13). Siksi 'Havukallion päiväkoti' on tarkoituksella sama arvo kahdella lapsella — se osoittaa molempiin, ja se on oikea vastaus.",
+  "_arvaukset": "Kaksi piirrettä on PÄÄTELTY, ei todennettu (§B6). (1) päiväkodin nimi 'Havukallion päiväkoti': viesti 37 on tämän perheen päiväkodilta ja koskee Havukallion päiväkotia, ja Eero on Havukallion koulussa = sama alue. (2) joukkue 'KPS' Eerolle: KPS on paikallinen jalkapalloseura, talviliiga pelataan lauantaisin, ja Eeron molemmat harrastuspaikat ovat jalkapallokenttiä. Kumpikin on korjattavissa yhtä riviä muuttamalla — juuri siksi ne ovat datassa eivätkä koodissa.",
+
+  "henkilot": [
+    {
+      "nimi": "Aatos",
+      "rooli": "lapsi",
+      "aliakset": [],
+      "piirteet": [
+        { "laji": "paivakoti", "arvo": "Havukallion päiväkoti" },
+        { "laji": "ryhma", "arvo": "kuuset" }
+      ]
+    },
+    {
+      "nimi": "Eero",
+      "rooli": "lapsi",
+      "aliakset": [],
+      "piirteet": [
+        { "laji": "koulu", "arvo": "Havukallion koulu" },
+        { "laji": "harrastus", "arvo": "Niittypuisto" },
+        { "laji": "harrastus", "arvo": "Lehtomäen koulun kenttä" },
+        { "laji": "joukkue", "arvo": "KPS" }
+      ]
+    },
+    {
+      "nimi": "Nelli",
+      "rooli": "lapsi",
+      "aliakset": [],
+      "piirteet": [
+        { "laji": "paivakoti", "arvo": "Havukallion päiväkoti" },
+        { "laji": "ryhma", "arvo": "vaahterat" }
+      ]
+    },
+    {
+      "nimi": "Sanna",
+      "rooli": "aikuinen",
+      "aliakset": [],
+      "piirteet": []
+    }
+  ],
+
+  "paikat": [
+    { "nimi": "Niittypuisto", "laji": "harrastuspaikka", "aliakset": [] },
+    { "nimi": "Lehtomäen koulun kenttä", "laji": "harrastuspaikka", "aliakset": [] },
+    { "nimi": "Havukallion koulu", "laji": "koulu", "aliakset": [] },
+    { "nimi": "Havukallion päiväkoti", "laji": "paivakoti", "aliakset": [] }
+  ]
+}

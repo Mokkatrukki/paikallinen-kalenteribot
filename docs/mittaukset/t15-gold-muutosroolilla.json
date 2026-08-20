@@ -1,0 +1,373 @@
+{
+  "rooli": "tunnista-tapahtuma",
+  "vertailu": "T3b variantti B: oikein+unclear-oikein 26/28 (§R22)",
+  "tapauksia": 28,
+  "jakauma": {
+    "unclear-oikein": 8,
+    "oikein": 15,
+    "puuttuu": 3,
+    "keksitty": 1,
+    "vaara": 1
+  },
+  "unclear_yhteensa": 2,
+  "unclear_joissa_kysymys": 2,
+  "ok_joissa_otsikko": 26,
+  "ok_yhteensa": 26,
+  "rivit": [
+    {
+      "viesti": 1,
+      "odotettu": [],
+      "saatu": [],
+      "status": "ok",
+      "otsikko": "Uiminen",
+      "kysymys": null,
+      "toiminto": "uusi",
+      "luokka": "unclear-oikein"
+    },
+    {
+      "viesti": 2,
+      "odotettu": [],
+      "saatu": [],
+      "status": "ok",
+      "otsikko": "Uinti",
+      "kysymys": null,
+      "toiminto": "uusi",
+      "luokka": "unclear-oikein"
+    },
+    {
+      "viesti": 6,
+      "odotettu": [
+        "Eero"
+      ],
+      "saatu": [
+        "Eero"
+      ],
+      "status": "ok",
+      "otsikko": "Eeron uintiviikon lukujärjestys",
+      "kysymys": null,
+      "toiminto": "uusi",
+      "luokka": "oikein"
+    },
+    {
+      "viesti": 7,
+      "odotettu": [
+        "Eero"
+      ],
+      "saatu": [
+        "Eero"
+      ],
+      "status": "ok",
+      "otsikko": "Hiihtojakso",
+      "kysymys": null,
+      "toiminto": "uusi",
+      "luokka": "oikein"
+    },
+    {
+      "viesti": 11,
+      "odotettu": [],
+      "saatu": [],
+      "status": "ok",
+      "otsikko": "Kaverit kylään",
+      "kysymys": null,
+      "toiminto": "uusi",
+      "luokka": "unclear-oikein"
+    },
+    {
+      "viesti": 13,
+      "odotettu": [],
+      "saatu": [],
+      "status": "ok",
+      "otsikko": "Kauppatilausten haku",
+      "kysymys": null,
+      "toiminto": "uusi",
+      "luokka": "unclear-oikein"
+    },
+    {
+      "viesti": 14,
+      "odotettu": [],
+      "saatu": [],
+      "status": "ok",
+      "otsikko": "Kauppatilausten haku",
+      "kysymys": null,
+      "toiminto": "uusi",
+      "luokka": "unclear-oikein"
+    },
+    {
+      "viesti": 15,
+      "odotettu": [
+        "Eero"
+      ],
+      "saatu": [],
+      "status": "ok",
+      "otsikko": "A2-kielivalintainfo (Teams)",
+      "kysymys": null,
+      "toiminto": "uusi",
+      "luokka": "puuttuu"
+    },
+    {
+      "viesti": 16,
+      "odotettu": [
+        "Aatos",
+        "Nelli"
+      ],
+      "saatu": [
+        "Aatos",
+        "Nelli"
+      ],
+      "status": "ok",
+      "otsikko": "Päiväkodin yhteinen pihatapahtuma",
+      "kysymys": null,
+      "toiminto": "uusi",
+      "luokka": "oikein"
+    },
+    {
+      "viesti": 17,
+      "odotettu": [
+        "Eero"
+      ],
+      "saatu": [
+        "Eero"
+      ],
+      "status": "ok",
+      "otsikko": "KPS talviliiga",
+      "kysymys": null,
+      "toiminto": "uusi",
+      "luokka": "oikein"
+    },
+    {
+      "viesti": 18,
+      "odotettu": [],
+      "saatu": [],
+      "status": "ok",
+      "otsikko": "Hae herkut",
+      "kysymys": null,
+      "toiminto": "uusi",
+      "luokka": "unclear-oikein"
+    },
+    {
+      "viesti": 19,
+      "odotettu": [
+        "Eero"
+      ],
+      "saatu": [
+        "Eero"
+      ],
+      "status": "ok",
+      "otsikko": "Koulu",
+      "kysymys": null,
+      "toiminto": "uusi",
+      "luokka": "oikein"
+    },
+    {
+      "viesti": 20,
+      "odotettu": [
+        "Eero"
+      ],
+      "saatu": [
+        "Eero"
+      ],
+      "status": "ok",
+      "otsikko": "Hiihtoretki Kuusimajalle",
+      "kysymys": null,
+      "toiminto": "uusi",
+      "luokka": "oikein"
+    },
+    {
+      "viesti": 21,
+      "odotettu": [
+        "Eero"
+      ],
+      "saatu": [
+        "Eero"
+      ],
+      "status": "ok",
+      "otsikko": "Matikan koe",
+      "kysymys": null,
+      "toiminto": "uusi",
+      "luokka": "oikein"
+    },
+    {
+      "viesti": 22,
+      "odotettu": [],
+      "saatu": [],
+      "status": "ok",
+      "otsikko": "Marjan kans palaveri",
+      "kysymys": null,
+      "toiminto": "uusi",
+      "luokka": "unclear-oikein"
+    },
+    {
+      "viesti": 23,
+      "odotettu": [
+        "Sanna"
+      ],
+      "saatu": null,
+      "status": "unclear",
+      "otsikko": null,
+      "kysymys": "Kenen palaveri on kyseessä?",
+      "toiminto": "kysy",
+      "luokka": "puuttuu"
+    },
+    {
+      "viesti": 24,
+      "odotettu": [
+        "Sanna"
+      ],
+      "saatu": null,
+      "status": "unclear",
+      "otsikko": null,
+      "kysymys": "Kenen palaveri on kyseessä ja kuka on Outti?",
+      "toiminto": "kysy",
+      "luokka": "puuttuu"
+    },
+    {
+      "viesti": 25,
+      "odotettu": [],
+      "saatu": [],
+      "status": "ok",
+      "otsikko": "Makkaranpaisto jäällä",
+      "kysymys": null,
+      "toiminto": "uusi",
+      "luokka": "unclear-oikein"
+    },
+    {
+      "viesti": 26,
+      "odotettu": [
+        "Eero"
+      ],
+      "saatu": [
+        "Eero"
+      ],
+      "status": "ok",
+      "otsikko": "Ympin koe",
+      "kysymys": null,
+      "toiminto": "uusi",
+      "luokka": "oikein"
+    },
+    {
+      "viesti": 27,
+      "odotettu": [
+        "Nelli"
+      ],
+      "saatu": [
+        "Nelli"
+      ],
+      "status": "ok",
+      "otsikko": "Vasu",
+      "kysymys": null,
+      "toiminto": "uusi",
+      "luokka": "oikein"
+    },
+    {
+      "viesti": 29,
+      "odotettu": [
+        "Eero"
+      ],
+      "saatu": [
+        "Eero"
+      ],
+      "status": "ok",
+      "otsikko": "Matikan koe",
+      "kysymys": null,
+      "toiminto": "uusi",
+      "luokka": "oikein"
+    },
+    {
+      "viesti": 30,
+      "odotettu": [
+        "Eero"
+      ],
+      "saatu": [
+        "Eero"
+      ],
+      "status": "ok",
+      "otsikko": "Matikan koe (allekkainlaskua)",
+      "kysymys": null,
+      "toiminto": "uusi",
+      "luokka": "oikein"
+    },
+    {
+      "viesti": 31,
+      "odotettu": [],
+      "saatu": [
+        "Eero"
+      ],
+      "status": "ok",
+      "otsikko": "Matikan koe",
+      "kysymys": null,
+      "toiminto": "uusi",
+      "luokka": "keksitty"
+    },
+    {
+      "viesti": 33,
+      "odotettu": [
+        "Eero"
+      ],
+      "saatu": [
+        "Eero"
+      ],
+      "status": "ok",
+      "otsikko": "Kirjan lukemisen aloitus",
+      "kysymys": null,
+      "toiminto": "uusi",
+      "luokka": "oikein"
+    },
+    {
+      "viesti": 34,
+      "odotettu": [
+        "Aatos"
+      ],
+      "saatu": [
+        "Aatos"
+      ],
+      "status": "ok",
+      "otsikko": "Vappunaamiaiset",
+      "kysymys": null,
+      "toiminto": "uusi",
+      "luokka": "oikein"
+    },
+    {
+      "viesti": 35,
+      "odotettu": [
+        "Eero"
+      ],
+      "saatu": [
+        "Eero"
+      ],
+      "status": "ok",
+      "otsikko": "Vappubuffet",
+      "kysymys": null,
+      "toiminto": "uusi",
+      "luokka": "oikein"
+    },
+    {
+      "viesti": 36,
+      "odotettu": [
+        "Eero"
+      ],
+      "saatu": [
+        "Eero"
+      ],
+      "status": "ok",
+      "otsikko": "Niittypuisto",
+      "kysymys": null,
+      "toiminto": "uusi",
+      "luokka": "oikein"
+    },
+    {
+      "viesti": 37,
+      "odotettu": [
+        "Aatos",
+        "Nelli"
+      ],
+      "saatu": [
+        "Sanna"
+      ],
+      "status": "ok",
+      "otsikko": "Kahvihenkilökunnan kahvit",
+      "kysymys": null,
+      "toiminto": "uusi",
+      "luokka": "vaara"
+    }
+  ]
+}

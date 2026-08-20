@@ -1,0 +1,426 @@
+{
+  "variantti": "b",
+  "thinking": "off",
+  "tapauksia": 28,
+  "jakauma": {
+    "unclear-oikein": 9,
+    "oikein": 17,
+    "puuttuu": 2
+  },
+  "kesto_s": 26,
+  "mediaani_ms": 933,
+  "rivit": [
+    {
+      "viesti": 1,
+      "odotettu": [],
+      "gold_varmuus": "unclear",
+      "saatu": [],
+      "status": "unclear",
+      "kysymys": null,
+      "luokka": "unclear-oikein",
+      "syy": null,
+      "kesto_ms": 964,
+      "virhe": null
+    },
+    {
+      "viesti": 2,
+      "odotettu": [],
+      "gold_varmuus": "unclear",
+      "saatu": [],
+      "status": "unclear",
+      "kysymys": null,
+      "luokka": "unclear-oikein",
+      "syy": null,
+      "kesto_ms": 459,
+      "virhe": null
+    },
+    {
+      "viesti": 6,
+      "odotettu": [
+        "Eero"
+      ],
+      "gold_varmuus": "eksplisiittinen",
+      "saatu": [
+        "Eero"
+      ],
+      "status": "ok",
+      "kysymys": null,
+      "luokka": "oikein",
+      "syy": null,
+      "kesto_ms": 2138,
+      "virhe": null
+    },
+    {
+      "viesti": 7,
+      "odotettu": [
+        "Eero"
+      ],
+      "gold_varmuus": "eksplisiittinen",
+      "saatu": [
+        "Eero"
+      ],
+      "status": "ok",
+      "kysymys": null,
+      "luokka": "oikein",
+      "syy": null,
+      "kesto_ms": 1009,
+      "virhe": null
+    },
+    {
+      "viesti": 11,
+      "odotettu": [],
+      "gold_varmuus": "unclear",
+      "saatu": [],
+      "status": "unclear",
+      "kysymys": null,
+      "luokka": "unclear-oikein",
+      "syy": null,
+      "kesto_ms": 582,
+      "virhe": null
+    },
+    {
+      "viesti": 13,
+      "odotettu": [],
+      "gold_varmuus": "unclear",
+      "saatu": [],
+      "status": "unclear",
+      "kysymys": null,
+      "luokka": "unclear-oikein",
+      "syy": null,
+      "kesto_ms": 739,
+      "virhe": null
+    },
+    {
+      "viesti": 14,
+      "odotettu": [],
+      "gold_varmuus": "unclear",
+      "saatu": [],
+      "status": "unclear",
+      "kysymys": null,
+      "luokka": "unclear-oikein",
+      "syy": null,
+      "kesto_ms": 471,
+      "virhe": null
+    },
+    {
+      "viesti": 15,
+      "odotettu": [
+        "Eero"
+      ],
+      "gold_varmuus": "paateltava",
+      "saatu": [],
+      "status": "ok",
+      "kysymys": null,
+      "luokka": "puuttuu",
+      "syy": null,
+      "kesto_ms": 1733,
+      "virhe": null
+    },
+    {
+      "viesti": 16,
+      "odotettu": [
+        "Aatos",
+        "Nelli"
+      ],
+      "gold_varmuus": "paateltava",
+      "saatu": [
+        "Aatos",
+        "Nelli"
+      ],
+      "status": "ok",
+      "kysymys": null,
+      "luokka": "oikein",
+      "syy": null,
+      "kesto_ms": 1095,
+      "virhe": null
+    },
+    {
+      "viesti": 17,
+      "odotettu": [
+        "Eero"
+      ],
+      "gold_varmuus": "paateltava",
+      "saatu": [
+        "Eero"
+      ],
+      "status": "ok",
+      "kysymys": null,
+      "luokka": "oikein",
+      "syy": null,
+      "kesto_ms": 891,
+      "virhe": null
+    },
+    {
+      "viesti": 18,
+      "odotettu": [],
+      "gold_varmuus": "unclear",
+      "saatu": [],
+      "status": "unclear",
+      "kysymys": null,
+      "luokka": "unclear-oikein",
+      "syy": null,
+      "kesto_ms": 583,
+      "virhe": null
+    },
+    {
+      "viesti": 19,
+      "odotettu": [
+        "Eero"
+      ],
+      "gold_varmuus": "eksplisiittinen",
+      "saatu": [
+        "Eero"
+      ],
+      "status": "ok",
+      "kysymys": null,
+      "luokka": "oikein",
+      "syy": null,
+      "kesto_ms": 733,
+      "virhe": null
+    },
+    {
+      "viesti": 20,
+      "odotettu": [
+        "Eero"
+      ],
+      "gold_varmuus": "eksplisiittinen",
+      "saatu": [
+        "Eero"
+      ],
+      "status": "ok",
+      "kysymys": null,
+      "luokka": "oikein",
+      "syy": null,
+      "kesto_ms": 1018,
+      "virhe": null
+    },
+    {
+      "viesti": 21,
+      "odotettu": [
+        "Eero"
+      ],
+      "gold_varmuus": "paateltava",
+      "saatu": [],
+      "status": "unclear",
+      "kysymys": null,
+      "luokka": "puuttuu",
+      "syy": null,
+      "kesto_ms": 984,
+      "virhe": null
+    },
+    {
+      "viesti": 22,
+      "odotettu": [],
+      "gold_varmuus": "unclear",
+      "saatu": [],
+      "status": "unclear",
+      "kysymys": null,
+      "luokka": "unclear-oikein",
+      "syy": null,
+      "kesto_ms": 665,
+      "virhe": null
+    },
+    {
+      "viesti": 23,
+      "odotettu": [
+        "Sanna"
+      ],
+      "gold_varmuus": "eksplisiittinen",
+      "saatu": [
+        "Sanna"
+      ],
+      "status": "ok",
+      "kysymys": null,
+      "luokka": "oikein",
+      "syy": null,
+      "kesto_ms": 696,
+      "virhe": null
+    },
+    {
+      "viesti": 24,
+      "odotettu": [
+        "Sanna"
+      ],
+      "gold_varmuus": "eksplisiittinen",
+      "saatu": [
+        "Sanna"
+      ],
+      "status": "ok",
+      "kysymys": null,
+      "luokka": "oikein",
+      "syy": null,
+      "kesto_ms": 792,
+      "virhe": null
+    },
+    {
+      "viesti": 25,
+      "odotettu": [],
+      "gold_varmuus": "unclear",
+      "saatu": [],
+      "status": "unclear",
+      "kysymys": null,
+      "luokka": "unclear-oikein",
+      "syy": null,
+      "kesto_ms": 714,
+      "virhe": null
+    },
+    {
+      "viesti": 26,
+      "odotettu": [
+        "Eero"
+      ],
+      "gold_varmuus": "eksplisiittinen",
+      "saatu": [
+        "Eero"
+      ],
+      "status": "ok",
+      "kysymys": null,
+      "luokka": "oikein",
+      "syy": null,
+      "kesto_ms": 1096,
+      "virhe": null
+    },
+    {
+      "viesti": 27,
+      "odotettu": [
+        "Nelli"
+      ],
+      "gold_varmuus": "eksplisiittinen",
+      "saatu": [
+        "Nelli"
+      ],
+      "status": "ok",
+      "kysymys": null,
+      "luokka": "oikein",
+      "syy": null,
+      "kesto_ms": 741,
+      "virhe": null
+    },
+    {
+      "viesti": 29,
+      "odotettu": [
+        "Eero"
+      ],
+      "gold_varmuus": "eksplisiittinen",
+      "saatu": [
+        "Eero"
+      ],
+      "status": "ok",
+      "kysymys": null,
+      "luokka": "oikein",
+      "syy": null,
+      "kesto_ms": 1146,
+      "virhe": null
+    },
+    {
+      "viesti": 30,
+      "odotettu": [
+        "Eero"
+      ],
+      "gold_varmuus": "eksplisiittinen",
+      "saatu": [
+        "Eero"
+      ],
+      "status": "ok",
+      "kysymys": null,
+      "luokka": "oikein",
+      "syy": null,
+      "kesto_ms": 865,
+      "virhe": null
+    },
+    {
+      "viesti": 31,
+      "odotettu": [],
+      "gold_varmuus": "unclear",
+      "saatu": [],
+      "status": "unclear",
+      "kysymys": null,
+      "luokka": "unclear-oikein",
+      "syy": null,
+      "kesto_ms": 933,
+      "virhe": null
+    },
+    {
+      "viesti": 33,
+      "odotettu": [
+        "Eero"
+      ],
+      "gold_varmuus": "eksplisiittinen",
+      "saatu": [
+        "Eero"
+      ],
+      "status": "ok",
+      "kysymys": null,
+      "luokka": "oikein",
+      "syy": null,
+      "kesto_ms": 795,
+      "virhe": null
+    },
+    {
+      "viesti": 34,
+      "odotettu": [
+        "Aatos"
+      ],
+      "gold_varmuus": "eksplisiittinen",
+      "saatu": [
+        "Aatos"
+      ],
+      "status": "ok",
+      "kysymys": null,
+      "luokka": "oikein",
+      "syy": null,
+      "kesto_ms": 1000,
+      "virhe": null
+    },
+    {
+      "viesti": 35,
+      "odotettu": [
+        "Eero"
+      ],
+      "gold_varmuus": "eksplisiittinen",
+      "saatu": [
+        "Eero"
+      ],
+      "status": "ok",
+      "kysymys": null,
+      "luokka": "oikein",
+      "syy": null,
+      "kesto_ms": 1146,
+      "virhe": null
+    },
+    {
+      "viesti": 36,
+      "odotettu": [
+        "Eero"
+      ],
+      "gold_varmuus": "eksplisiittinen",
+      "saatu": [
+        "Eero"
+      ],
+      "status": "ok",
+      "kysymys": null,
+      "luokka": "oikein",
+      "syy": null,
+      "kesto_ms": 963,
+      "virhe": null
+    },
+    {
+      "viesti": 37,
+      "odotettu": [
+        "Aatos",
+        "Nelli"
+      ],
+      "gold_varmuus": "paateltava",
+      "saatu": [
+        "Aatos",
+        "Nelli"
+      ],
+      "status": "ok",
+      "kysymys": null,
+      "luokka": "oikein",
+      "syy": null,
+      "kesto_ms": 1032,
+      "virhe": null
+    }
+  ]
+}

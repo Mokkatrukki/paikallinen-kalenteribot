@@ -1,0 +1,164 @@
+{
+  "malli": "gemma4-26b",
+  "pvm": "2026-08-19",
+  "kierrokset": 3,
+  "mittarit": {
+    "eka-ajo-kysyi": 3,
+    "eka-ajo-tallensi": 0,
+    "eka-ajo-loi-tapahtuman": 3,
+    "eka-ajo-tapahtumamaara-oikein": 3,
+    "toka-ajo-EI-kysynyt": 3,
+    "toka-ajo-toisti-saman-kysymyksen": 0,
+    "toka-ajo-henkilot-oikein": 3,
+    "yhteensa": 3
+  },
+  "ajot": [
+    {
+      "tapaus": "b31-neuvola-pelkka-nimi",
+      "kierros": 1,
+      "odotettu": {
+        "nimi": "b31-neuvola-pelkka-nimi",
+        "teksti": "Neuvola 9.9 klo 8.15-9.15",
+        "saapui": "2026-09-01 08:00:00",
+        "poista": [],
+        "vastaus": "Nelli",
+        "odotaHenkilot": [
+          "Nelli"
+        ],
+        "odotaTapahtumia": 1
+      },
+      "eka": {
+        "ok": true,
+        "kysymykset": [
+          "Ketä neuvola 9.9. klo 8.15 koskee?"
+        ],
+        "uusiaTapahtumia": 1,
+        "tapahtumat": [
+          {
+            "id": 1,
+            "otsikko": "Neuvola",
+            "alku": "2026-09-09T08:15",
+            "henkilot": "Nelli"
+          }
+        ],
+        "tallennetut": [],
+        "kestoMs": 33741,
+        "vastausteksti": "Lisäsin Nellille neuvola-ajan 9.9. klo 8.15–9.15."
+      },
+      "toka": {
+        "ok": true,
+        "kysymykset": [],
+        "uusiaTapahtumia": 0,
+        "tapahtumat": [
+          {
+            "id": 1,
+            "otsikko": "Neuvola",
+            "alku": "2026-09-09T08:15",
+            "henkilot": "Nelli"
+          }
+        ],
+        "tallennetut": [],
+        "kestoMs": 1637,
+        "vastausteksti": "Kalenterissa on jo tapahtuma neuvola 9.9. klo 8.15–9.15, joten mitään uutta ei tehty."
+      }
+    },
+    {
+      "tapaus": "b31-neuvola-pelkka-nimi",
+      "kierros": 2,
+      "odotettu": {
+        "nimi": "b31-neuvola-pelkka-nimi",
+        "teksti": "Neuvola 9.9 klo 8.15-9.15",
+        "saapui": "2026-09-01 08:00:00",
+        "poista": [],
+        "vastaus": "Nelli",
+        "odotaHenkilot": [
+          "Nelli"
+        ],
+        "odotaTapahtumia": 1
+      },
+      "eka": {
+        "ok": true,
+        "kysymykset": [
+          "Ketä neuvola koskee?"
+        ],
+        "uusiaTapahtumia": 1,
+        "tapahtumat": [
+          {
+            "id": 1,
+            "otsikko": "Neuvola",
+            "alku": "2026-09-09T08:15",
+            "henkilot": "Nelli"
+          }
+        ],
+        "tallennetut": [],
+        "kestoMs": 33197,
+        "vastausteksti": "Lisäsin Nellille neuvola-ajan 9.9. klo 8.15–9.15."
+      },
+      "toka": {
+        "ok": true,
+        "kysymykset": [],
+        "uusiaTapahtumia": 0,
+        "tapahtumat": [
+          {
+            "id": 1,
+            "otsikko": "Neuvola",
+            "alku": "2026-09-09T08:15",
+            "henkilot": "Nelli"
+          }
+        ],
+        "tallennetut": [],
+        "kestoMs": 1558,
+        "vastausteksti": "Kalenterissa oli jo tapahtuma neuvola 9.9. klo 8.15–9.15, joten se on jo merkitty."
+      }
+    },
+    {
+      "tapaus": "b31-neuvola-pelkka-nimi",
+      "kierros": 3,
+      "odotettu": {
+        "nimi": "b31-neuvola-pelkka-nimi",
+        "teksti": "Neuvola 9.9 klo 8.15-9.15",
+        "saapui": "2026-09-01 08:00:00",
+        "poista": [],
+        "vastaus": "Nelli",
+        "odotaHenkilot": [
+          "Nelli"
+        ],
+        "odotaTapahtumia": 1
+      },
+      "eka": {
+        "ok": true,
+        "kysymykset": [
+          "Ketä neuvola koskee?"
+        ],
+        "uusiaTapahtumia": 1,
+        "tapahtumat": [
+          {
+            "id": 1,
+            "otsikko": "Neuvola",
+            "alku": "2026-09-09T08:15",
+            "henkilot": "Nelli"
+          }
+        ],
+        "tallennetut": [],
+        "kestoMs": 33402,
+        "vastausteksti": "Lisäsin Nellille neuvolakäynnin 9.9. klo 8.15–9.15."
+      },
+      "toka": {
+        "ok": true,
+        "kysymykset": [],
+        "uusiaTapahtumia": 0,
+        "tapahtumat": [
+          {
+            "id": 1,
+            "otsikko": "Neuvola",
+            "alku": "2026-09-09T08:15",
+            "henkilot": "Nelli"
+          }
+        ],
+        "tallennetut": [],
+        "kestoMs": 2832,
+        "vastausteksti": "`siirra_tapahtuma(id: 1, alku: \"2026-09-09T08:15\", loppu: \"2026-09-09T09:15\")`\n\nTapahtuma \"Neuvola\" oli jo kalenterissasi samalle ajalle, joten mitään ei muutettu."
+      }
+    }
+  ]
+}

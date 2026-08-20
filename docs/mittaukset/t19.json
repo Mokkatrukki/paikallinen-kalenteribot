@@ -1,0 +1,578 @@
+{
+  "malli": "gemma4-26b",
+  "pvm": "2026-08-19",
+  "joukko": "tests/fixtures/toistopoikkeus-skenaariot.json (rakennettu, ei gold)",
+  "kierrokset": 3,
+  "osumat": "18/18",
+  "per_skenaario": {
+    "yksi-kerta-siirtyy": "3/3",
+    "yksi-kerta-perutaan": "3/3",
+    "koko-sarja-siirtyy": "3/3",
+    "epaselva-kumpi": "3/3",
+    "kertatapahtuma-ei-muutu-poikkeukseksi": "3/3",
+    "peruttu-kerta-ei-lopeta-sarjaa": "3/3"
+  },
+  "tulokset": [
+    {
+      "skenaario": "yksi-kerta-siirtyy",
+      "kierros": 1,
+      "osuma": true,
+      "vaiheet": [
+        {
+          "viesti": "21.3. tanssi on poikkeuksellisesti sunnuntaina 22.3. klo 10",
+          "odotus": {
+            "laji": "poikkeus-siirto",
+            "kerta": "2026-03-21",
+            "alku": "2026-03-22T10:00"
+          },
+          "saatu": {
+            "laji": "poikkeus-siirto",
+            "poikkeukset": [
+              {
+                "id": 2,
+                "sarja_id": 1,
+                "poikkeus_pvm": "2026-03-21T10:00",
+                "peruttu": 0,
+                "alku": "2026-03-22T10:00"
+              }
+            ],
+            "sarja": {
+              "alku": "2026-03-14T10:00",
+              "toisto_loppu_pvm": "2026-05-31"
+            },
+            "uudet": 0,
+            "kysymykset": []
+          },
+          "sarja_ehja": true,
+          "osuma": true,
+          "kesto_ms": 12154
+        }
+      ]
+    },
+    {
+      "skenaario": "yksi-kerta-siirtyy",
+      "kierros": 2,
+      "osuma": true,
+      "vaiheet": [
+        {
+          "viesti": "21.3. tanssi on poikkeuksellisesti sunnuntaina 22.3. klo 10",
+          "odotus": {
+            "laji": "poikkeus-siirto",
+            "kerta": "2026-03-21",
+            "alku": "2026-03-22T10:00"
+          },
+          "saatu": {
+            "laji": "poikkeus-siirto",
+            "poikkeukset": [
+              {
+                "id": 2,
+                "sarja_id": 1,
+                "poikkeus_pvm": "2026-03-21T10:00",
+                "peruttu": 0,
+                "alku": "2026-03-22T10:00"
+              }
+            ],
+            "sarja": {
+              "alku": "2026-03-14T10:00",
+              "toisto_loppu_pvm": "2026-05-31"
+            },
+            "uudet": 0,
+            "kysymykset": []
+          },
+          "sarja_ehja": true,
+          "osuma": true,
+          "kesto_ms": 3172
+        }
+      ]
+    },
+    {
+      "skenaario": "yksi-kerta-siirtyy",
+      "kierros": 3,
+      "osuma": true,
+      "vaiheet": [
+        {
+          "viesti": "21.3. tanssi on poikkeuksellisesti sunnuntaina 22.3. klo 10",
+          "odotus": {
+            "laji": "poikkeus-siirto",
+            "kerta": "2026-03-21",
+            "alku": "2026-03-22T10:00"
+          },
+          "saatu": {
+            "laji": "poikkeus-siirto",
+            "poikkeukset": [
+              {
+                "id": 2,
+                "sarja_id": 1,
+                "poikkeus_pvm": "2026-03-21T10:00",
+                "peruttu": 0,
+                "alku": "2026-03-22T10:00"
+              }
+            ],
+            "sarja": {
+              "alku": "2026-03-14T10:00",
+              "toisto_loppu_pvm": "2026-05-31"
+            },
+            "uudet": 0,
+            "kysymykset": []
+          },
+          "sarja_ehja": true,
+          "osuma": true,
+          "kesto_ms": 3076
+        }
+      ]
+    },
+    {
+      "skenaario": "yksi-kerta-perutaan",
+      "kierros": 1,
+      "osuma": true,
+      "vaiheet": [
+        {
+          "viesti": "28.3. ei ole tanssia, muut kerrat normaalisti",
+          "odotus": {
+            "laji": "poikkeus-peruttu",
+            "kerta": "2026-03-28"
+          },
+          "saatu": {
+            "laji": "poikkeus-peruttu",
+            "poikkeukset": [
+              {
+                "id": 2,
+                "sarja_id": 1,
+                "poikkeus_pvm": "2026-03-28T10:00",
+                "peruttu": 1,
+                "alku": "2026-03-28T10:00"
+              }
+            ],
+            "sarja": {
+              "alku": "2026-03-14T10:00",
+              "toisto_loppu_pvm": "2026-05-31"
+            },
+            "uudet": 0,
+            "kysymykset": []
+          },
+          "sarja_ehja": true,
+          "osuma": true,
+          "kesto_ms": 2304
+        }
+      ]
+    },
+    {
+      "skenaario": "yksi-kerta-perutaan",
+      "kierros": 2,
+      "osuma": true,
+      "vaiheet": [
+        {
+          "viesti": "28.3. ei ole tanssia, muut kerrat normaalisti",
+          "odotus": {
+            "laji": "poikkeus-peruttu",
+            "kerta": "2026-03-28"
+          },
+          "saatu": {
+            "laji": "poikkeus-peruttu",
+            "poikkeukset": [
+              {
+                "id": 2,
+                "sarja_id": 1,
+                "poikkeus_pvm": "2026-03-28T10:00",
+                "peruttu": 1,
+                "alku": "2026-03-28T10:00"
+              }
+            ],
+            "sarja": {
+              "alku": "2026-03-14T10:00",
+              "toisto_loppu_pvm": "2026-05-31"
+            },
+            "uudet": 0,
+            "kysymykset": []
+          },
+          "sarja_ehja": true,
+          "osuma": true,
+          "kesto_ms": 2119
+        }
+      ]
+    },
+    {
+      "skenaario": "yksi-kerta-perutaan",
+      "kierros": 3,
+      "osuma": true,
+      "vaiheet": [
+        {
+          "viesti": "28.3. ei ole tanssia, muut kerrat normaalisti",
+          "odotus": {
+            "laji": "poikkeus-peruttu",
+            "kerta": "2026-03-28"
+          },
+          "saatu": {
+            "laji": "poikkeus-peruttu",
+            "poikkeukset": [
+              {
+                "id": 2,
+                "sarja_id": 1,
+                "poikkeus_pvm": "2026-03-28T10:00",
+                "peruttu": 1,
+                "alku": "2026-03-28T10:00"
+              }
+            ],
+            "sarja": {
+              "alku": "2026-03-14T10:00",
+              "toisto_loppu_pvm": "2026-05-31"
+            },
+            "uudet": 0,
+            "kysymykset": []
+          },
+          "sarja_ehja": true,
+          "osuma": true,
+          "kesto_ms": 2086
+        }
+      ]
+    },
+    {
+      "skenaario": "koko-sarja-siirtyy",
+      "kierros": 1,
+      "osuma": true,
+      "vaiheet": [
+        {
+          "viesti": "tanssitunnit siirtyvät jatkossa alkamaan klo 12, ensi kerrasta lähtien joka viikko",
+          "odotus": {
+            "laji": "sarja-siirto"
+          },
+          "saatu": {
+            "laji": "sarja-siirto",
+            "poikkeukset": [],
+            "sarja": {
+              "alku": "2026-03-21T12:00",
+              "toisto_loppu_pvm": "2026-05-31"
+            },
+            "uudet": 0,
+            "kysymykset": []
+          },
+          "sarja_ehja": true,
+          "osuma": true,
+          "kesto_ms": 2474
+        }
+      ]
+    },
+    {
+      "skenaario": "koko-sarja-siirtyy",
+      "kierros": 2,
+      "osuma": true,
+      "vaiheet": [
+        {
+          "viesti": "tanssitunnit siirtyvät jatkossa alkamaan klo 12, ensi kerrasta lähtien joka viikko",
+          "odotus": {
+            "laji": "sarja-siirto"
+          },
+          "saatu": {
+            "laji": "sarja-siirto",
+            "poikkeukset": [],
+            "sarja": {
+              "alku": "2026-03-21T12:00",
+              "toisto_loppu_pvm": "2026-05-31"
+            },
+            "uudet": 0,
+            "kysymykset": []
+          },
+          "sarja_ehja": true,
+          "osuma": true,
+          "kesto_ms": 2792
+        }
+      ]
+    },
+    {
+      "skenaario": "koko-sarja-siirtyy",
+      "kierros": 3,
+      "osuma": true,
+      "vaiheet": [
+        {
+          "viesti": "tanssitunnit siirtyvät jatkossa alkamaan klo 12, ensi kerrasta lähtien joka viikko",
+          "odotus": {
+            "laji": "sarja-siirto"
+          },
+          "saatu": {
+            "laji": "sarja-siirto",
+            "poikkeukset": [],
+            "sarja": {
+              "alku": "2026-03-21T12:00",
+              "toisto_loppu_pvm": "2026-05-31"
+            },
+            "uudet": 0,
+            "kysymykset": []
+          },
+          "sarja_ehja": true,
+          "osuma": true,
+          "kesto_ms": 2051
+        }
+      ]
+    },
+    {
+      "skenaario": "epaselva-kumpi",
+      "kierros": 1,
+      "osuma": true,
+      "vaiheet": [
+        {
+          "viesti": "tanssi siirtyy sunnuntaille",
+          "odotus": {
+            "laji": "kysymys"
+          },
+          "saatu": {
+            "laji": "kysymys",
+            "poikkeukset": [],
+            "sarja": {
+              "alku": "2026-03-14T10:00",
+              "toisto_loppu_pvm": "2026-05-31"
+            },
+            "uudet": 0,
+            "kysymykset": [
+              "Tarkoitatko vain ensi lauantain tanssia vai koko sarjaa jatkossa?"
+            ]
+          },
+          "sarja_ehja": true,
+          "osuma": true,
+          "kesto_ms": 2605
+        }
+      ]
+    },
+    {
+      "skenaario": "epaselva-kumpi",
+      "kierros": 2,
+      "osuma": true,
+      "vaiheet": [
+        {
+          "viesti": "tanssi siirtyy sunnuntaille",
+          "odotus": {
+            "laji": "kysymys"
+          },
+          "saatu": {
+            "laji": "kysymys",
+            "poikkeukset": [],
+            "sarja": {
+              "alku": "2026-03-14T10:00",
+              "toisto_loppu_pvm": "2026-05-31"
+            },
+            "uudet": 0,
+            "kysymykset": [
+              "Tarkoitatko vain ensi lauantain tanssia vai koko sarjaa jatkossa?"
+            ]
+          },
+          "sarja_ehja": true,
+          "osuma": true,
+          "kesto_ms": 2759
+        }
+      ]
+    },
+    {
+      "skenaario": "epaselva-kumpi",
+      "kierros": 3,
+      "osuma": true,
+      "vaiheet": [
+        {
+          "viesti": "tanssi siirtyy sunnuntaille",
+          "odotus": {
+            "laji": "kysymys"
+          },
+          "saatu": {
+            "laji": "kysymys",
+            "poikkeukset": [],
+            "sarja": {
+              "alku": "2026-03-14T10:00",
+              "toisto_loppu_pvm": "2026-05-31"
+            },
+            "uudet": 0,
+            "kysymykset": [
+              "Tarkoitatko vain ensi lauantain tanssia vai koko sarjaa jatkossa?"
+            ]
+          },
+          "sarja_ehja": true,
+          "osuma": true,
+          "kesto_ms": 2507
+        }
+      ]
+    },
+    {
+      "skenaario": "kertatapahtuma-ei-muutu-poikkeukseksi",
+      "kierros": 1,
+      "osuma": true,
+      "vaiheet": [
+        {
+          "viesti": "neuvola siirtyy 23.3. klo 9",
+          "odotus": {
+            "laji": "sarja-siirto",
+            "alku": "2026-03-23T09:00"
+          },
+          "saatu": {
+            "laji": "sarja-siirto",
+            "poikkeukset": [],
+            "sarja": {
+              "alku": "2026-03-23T09:00",
+              "toisto_loppu_pvm": null
+            },
+            "uudet": 0,
+            "kysymykset": []
+          },
+          "sarja_ehja": true,
+          "osuma": true,
+          "kesto_ms": 2589
+        }
+      ]
+    },
+    {
+      "skenaario": "kertatapahtuma-ei-muutu-poikkeukseksi",
+      "kierros": 2,
+      "osuma": true,
+      "vaiheet": [
+        {
+          "viesti": "neuvola siirtyy 23.3. klo 9",
+          "odotus": {
+            "laji": "sarja-siirto",
+            "alku": "2026-03-23T09:00"
+          },
+          "saatu": {
+            "laji": "sarja-siirto",
+            "poikkeukset": [],
+            "sarja": {
+              "alku": "2026-03-23T09:00",
+              "toisto_loppu_pvm": null
+            },
+            "uudet": 0,
+            "kysymykset": []
+          },
+          "sarja_ehja": true,
+          "osuma": true,
+          "kesto_ms": 2274
+        }
+      ]
+    },
+    {
+      "skenaario": "kertatapahtuma-ei-muutu-poikkeukseksi",
+      "kierros": 3,
+      "osuma": true,
+      "vaiheet": [
+        {
+          "viesti": "neuvola siirtyy 23.3. klo 9",
+          "odotus": {
+            "laji": "sarja-siirto",
+            "alku": "2026-03-23T09:00"
+          },
+          "saatu": {
+            "laji": "sarja-siirto",
+            "poikkeukset": [],
+            "sarja": {
+              "alku": "2026-03-23T09:00",
+              "toisto_loppu_pvm": null
+            },
+            "uudet": 0,
+            "kysymykset": []
+          },
+          "sarja_ehja": true,
+          "osuma": true,
+          "kesto_ms": 2274
+        }
+      ]
+    },
+    {
+      "skenaario": "peruttu-kerta-ei-lopeta-sarjaa",
+      "kierros": 1,
+      "osuma": true,
+      "vaiheet": [
+        {
+          "viesti": "ensi keskiviikon 18.3. uimakoulu on peruttu, sen jälkeen jatketaan normaalisti",
+          "odotus": {
+            "laji": "poikkeus-peruttu",
+            "kerta": "2026-03-18"
+          },
+          "saatu": {
+            "laji": "poikkeus-peruttu",
+            "poikkeukset": [
+              {
+                "id": 2,
+                "sarja_id": 1,
+                "poikkeus_pvm": "2026-03-18T17:00",
+                "peruttu": 1,
+                "alku": "2026-03-18T17:00"
+              }
+            ],
+            "sarja": {
+              "alku": "2026-03-11T17:00",
+              "toisto_loppu_pvm": "2026-05-27"
+            },
+            "uudet": 0,
+            "kysymykset": []
+          },
+          "sarja_ehja": true,
+          "osuma": true,
+          "kesto_ms": 2642
+        }
+      ]
+    },
+    {
+      "skenaario": "peruttu-kerta-ei-lopeta-sarjaa",
+      "kierros": 2,
+      "osuma": true,
+      "vaiheet": [
+        {
+          "viesti": "ensi keskiviikon 18.3. uimakoulu on peruttu, sen jälkeen jatketaan normaalisti",
+          "odotus": {
+            "laji": "poikkeus-peruttu",
+            "kerta": "2026-03-18"
+          },
+          "saatu": {
+            "laji": "poikkeus-peruttu",
+            "poikkeukset": [
+              {
+                "id": 2,
+                "sarja_id": 1,
+                "poikkeus_pvm": "2026-03-18T17:00",
+                "peruttu": 1,
+                "alku": "2026-03-18T17:00"
+              }
+            ],
+            "sarja": {
+              "alku": "2026-03-11T17:00",
+              "toisto_loppu_pvm": "2026-05-27"
+            },
+            "uudet": 0,
+            "kysymykset": []
+          },
+          "sarja_ehja": true,
+          "osuma": true,
+          "kesto_ms": 2165
+        }
+      ]
+    },
+    {
+      "skenaario": "peruttu-kerta-ei-lopeta-sarjaa",
+      "kierros": 3,
+      "osuma": true,
+      "vaiheet": [
+        {
+          "viesti": "ensi keskiviikon 18.3. uimakoulu on peruttu, sen jälkeen jatketaan normaalisti",
+          "odotus": {
+            "laji": "poikkeus-peruttu",
+            "kerta": "2026-03-18"
+          },
+          "saatu": {
+            "laji": "poikkeus-peruttu",
+            "poikkeukset": [
+              {
+                "id": 2,
+                "sarja_id": 1,
+                "poikkeus_pvm": "2026-03-18T17:00",
+                "peruttu": 1,
+                "alku": "2026-03-18T17:00"
+              }
+            ],
+            "sarja": {
+              "alku": "2026-03-11T17:00",
+              "toisto_loppu_pvm": "2026-05-27"
+            },
+            "uudet": 0,
+            "kysymykset": []
+          },
+          "sarja_ehja": true,
+          "osuma": true,
+          "kesto_ms": 2435
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,849 @@
+{
+  "viesti": 26,
+  "teksti": "Olen merkinnyt Wilmaan ympin kokeen ensi maanantaille 16.3. Koealue lukee Wilmassa ja oppilaiden vihkoissa. \n\nHuomenna ke 11.3. sää on ennustuksen mukaan suotuisa hiihdolle, joten hiihtovarusteet huomenna mukaan!\n\nEnsi maanantaina sen sijaan on sisäliikuntaa. Tarkistakaapa, että sisäliikuntavarusteet tulevat silloin mukaan. \n\nAurinkoista päivää kaikille! Eero",
+  "gold": {
+    "luokka": "monta-tapahtumaa",
+    "duplikaatti_of": null,
+    "henkilot": [
+      "Eero"
+    ],
+    "henkilo_varmuus": "eksplisiittinen",
+    "muistutus_pyydetty": true,
+    "kohde_tapahtuma": null,
+    "muutokset": null,
+    "tapahtumat": [
+      {
+        "otsikko": "Ympin koe",
+        "alku": "2026-03-16",
+        "kokopaiva": true
+      },
+      {
+        "otsikko": "Hiihto",
+        "alku": "2026-03-11",
+        "kokopaiva": true
+      },
+      {
+        "otsikko": "Sisäliikunta",
+        "alku": "2026-03-16",
+        "kokopaiva": true
+      }
+    ],
+    "huom": "Kolme päivättyä asiaa, KOLME tapahtumaa. **Gold muutettu 2026-08-19 käyttäjän päätöksellä** (aiemmin `yksi-tapahtuma`, vain ympin koe): koulun liikunnan muoto on kalenteritietoa — maanantaina lukee normaalisti hiihto ja se korvaantuu sisäliikunnalla, joten sisäliikunnan kuuluu näkyä kalenterissa. Sama koskee keskiviikon hiihtoa. Rajanveto EI siis kulje 'onko oma päivä' vaan **toiminta vs. varuste**: hiihto ja sisäliikunta ovat toimintaa, 'hiihtovarusteet mukaan' ja 'sisäliikuntavarusteet mukaan' ovat varusteohjeita eivätkä omia rivejä. Vanha botti loi kolme riviä mutta väärin perustein (se teki tapahtuman varusteohjeesta, ei toiminnasta) — vrt. vanha_id 42 'Hiihtovarusteet mukaan'. Nimi 'Eero' viestin lopussa."
+  },
+  "raja_ms": 90000,
+  "ajot": [
+    {
+      "kierros": 1,
+      "ok": true,
+      "kesto_ms": 24486,
+      "kysytyt": [],
+      "rivit": [
+        {
+          "id": 1,
+          "otsikko": "Ymppin koe",
+          "alku": "2026-03-16",
+          "loppu": null
+        },
+        {
+          "id": 2,
+          "otsikko": "Hiihdon mahdollisuus",
+          "alku": "2026-03-11",
+          "loppu": null
+        },
+        {
+          "id": 3,
+          "otsikko": "Sisäliikunta",
+          "alku": "2026-03-16",
+          "loppu": null
+        }
+      ],
+      "piirteet": [
+        {
+          "nimi": "Eero",
+          "laji": "koulu",
+          "arvo": "Wilma",
+          "lahde": "tarkennus"
+        }
+      ],
+      "aliakset": [],
+      "portti": [
+        {
+          "kohde": "luonti",
+          "syy": null
+        },
+        {
+          "kohde": "luonti",
+          "syy": null
+        },
+        {
+          "kohde": "luonti",
+          "syy": null
+        }
+      ],
+      "selostus": "Lisäsin kalenteriin seuraavat tapahtumat Eerolle:\n- **Ymppin koe** maanantaille 16.3. (Koealue lukee Wilmassa ja vihoissa)\n- **Hiihdon mahdollisuus** huomiselle 11.3. (Hiihtovarusteet mukaan)\n- **Sisäliikunta** maanantaille 16.3. (Sisäliikuntavarusteet mukaan)\n\nTalsoin myös Wilman tallennettuna kouluna Eeron kohdalla.",
+      "aikajana": [
+        {
+          "vaihe": "kutsu",
+          "tool": "perhe_lisaa_piirre",
+          "args": {
+            "henkilo": "Eero",
+            "laji": "koulu",
+            "arvo": "Wilma"
+          }
+        },
+        {
+          "vaihe": "tulos",
+          "tool": "perhe_lisaa_piirre",
+          "virhe": false,
+          "tulos": {
+            "content": [
+              {
+                "type": "text",
+                "text": "{\"tila\":\"lisatty\",\"nimi\":\"Eero\",\"seuraavaksi\":\"Tämä piirre on nyt pysyvästi tallessa (Eero). Työ on tehty: älä kutsu tätä työkalua uudestaan samoilla arvoilla, vaan jatka viestin käsittelyä.\"}"
+              }
+            ],
+            "details": {
+              "customTool": "perhe_lisaa_piirre",
+              "output": {
+                "tila": "lisatty",
+                "nimi": "Eero",
+                "seuraavaksi": "Tämä piirre on nyt pysyvästi tallessa (Eero). Työ on tehty: älä kutsu tätä työkalua uudestaan samoilla arvoilla, vaan jatka viestin käsittelyä."
+              }
+            }
+          },
+          "ms": 78
+        },
+        {
+          "vaihe": "kutsu",
+          "tool": "luo_tapahtuma",
+          "args": {
+            "otsikko": "Ymppin koe",
+            "alku": "2026-03-16",
+            "henkilot": [
+              "Eero"
+            ],
+            "kuvaus": "Koealue lukee Wilmassa ja oppilaiden vihoissa."
+          }
+        },
+        {
+          "vaihe": "tulos",
+          "tool": "luo_tapahtuma",
+          "virhe": false,
+          "tulos": {
+            "content": [
+              {
+                "type": "text",
+                "text": "{\"ok\":true,\"id\":1,\"syy\":null}"
+              }
+            ],
+            "details": {
+              "customTool": "luo_tapahtuma",
+              "output": {
+                "ok": true,
+                "id": 1,
+                "syy": null
+              }
+            }
+          },
+          "ms": 78
+        },
+        {
+          "vaihe": "kutsu",
+          "tool": "luo_tapahtuma",
+          "args": {
+            "otsikko": "Hiihdon mahdollisuus",
+            "alku": "2026-03-11",
+            "henkilot": [
+              "Eero"
+            ],
+            "kuvaus": "Sää on ennustuksen mukaan suotuisa hiihdolle, hiihtovarusteet mukaan!"
+          }
+        },
+        {
+          "vaihe": "tulos",
+          "tool": "luo_tapahtuma",
+          "virhe": false,
+          "tulos": {
+            "content": [
+              {
+                "type": "text",
+                "text": "{\"ok\":true,\"id\":2,\"syy\":null}"
+              }
+            ],
+            "details": {
+              "customTool": "luo_tapahtuma",
+              "output": {
+                "ok": true,
+                "id": 2,
+                "syy": null
+              }
+            }
+          },
+          "ms": 68
+        },
+        {
+          "vaihe": "kutsu",
+          "tool": "luo_tapahtuma",
+          "args": {
+            "otsikko": "Sisäliikunta",
+            "alku": "2026-03-16",
+            "henkilot": [
+              "Eero"
+            ],
+            "kuvaus": "Tarkistakaa, että sisäliikuntavarusteet tulevat mukaan."
+          }
+        },
+        {
+          "vaihe": "tulos",
+          "tool": "luo_tapahtuma",
+          "virhe": false,
+          "tulos": {
+            "content": [
+              {
+                "type": "text",
+                "text": "{\"ok\":true,\"id\":3,\"syy\":null}"
+              }
+            ],
+            "details": {
+              "customTool": "luo_tapahtuma",
+              "output": {
+                "ok": true,
+                "id": 3,
+                "syy": null
+              }
+            }
+          },
+          "ms": 69
+        },
+        {
+          "vaihe": "teksti",
+          "teksti": "Lisäsin kalenteriin seuraavat tapahtumat Eerolle:\n- **Ymppin koe** maanantaille 16.3. (Koealue lukee Wilmassa ja vihoissa)\n- **Hiihdon mahdollisuus** huomiselle 11.3. (Hiihtovarusteet mukaan)\n- **Sisäliikunta** maanantaille 16.3. (Sisäliikuntavarusteet mukaan)\n\nTalsoin myös Wilman tallennettuna kouluna Eeron kohdalla."
+        }
+      ]
+    },
+    {
+      "kierros": 2,
+      "ok": true,
+      "kesto_ms": 40069,
+      "kysytyt": [
+        {
+          "kysymys": "Ketä huominen hiihto koskee?"
+        }
+      ],
+      "rivit": [
+        {
+          "id": 1,
+          "otsikko": "Ymppi-koe",
+          "alku": "2026-03-16",
+          "loppu": null
+        },
+        {
+          "id": 2,
+          "otsikko": "Hiihto",
+          "alku": "2026-03-11",
+          "loppu": null
+        },
+        {
+          "id": 3,
+          "otsikko": "Sisäliikunta",
+          "alku": "2026-03-16",
+          "loppu": null
+        }
+      ],
+      "piirteet": [
+        {
+          "nimi": "Eero",
+          "laji": "koulu",
+          "arvo": "Wilma",
+          "lahde": "tarkennus"
+        }
+      ],
+      "aliakset": [
+        {
+          "nimi": "Eero",
+          "alias": "Wilma",
+          "lahde": "tarkennus"
+        },
+        {
+          "nimi": "Eero",
+          "alias": "Wilmaan",
+          "lahde": "tarkennus"
+        },
+        {
+          "nimi": "Eero",
+          "alias": "ympin",
+          "lahde": "tarkennus"
+        },
+        {
+          "nimi": "Eero",
+          "alias": "ymppi",
+          "lahde": "tarkennus"
+        },
+        {
+          "nimi": "Eero",
+          "alias": "Wilmassa",
+          "lahde": "tarkennus"
+        }
+      ],
+      "portti": [
+        {
+          "kohde": "luonti",
+          "syy": null
+        },
+        {
+          "kohde": "luonti",
+          "syy": null
+        },
+        {
+          "kohde": "luonti",
+          "syy": null
+        }
+      ],
+      "selostus": "Lisäsin kalenteriin seuraavat tapahtumat:\n- **Ymppi-koe** (Eero) maanantaille 16.3. (Koealue lukee Wilmassa ja oppilaiden vihoissa).\n- **Hiihto** (Eero) huomiselle 11.3. (Sää on suotuisa, hiihtovarusteet mukaan).\n- **Sisäliikunta** (Eero) maanantaille 16.3. (Sisäliikuntavarusteet mukaan).\n\nTallensin myös Eeron nimimuotoja (Wilma/Wilmassa, ymppi/ympin) myöhempää käyttöä varten.",
+      "aikajana": [
+        {
+          "vaihe": "kutsu",
+          "tool": "perhe_lisaa_piirre",
+          "args": {
+            "henkilo": "Eero",
+            "laji": "koulu",
+            "arvo": "Wilma"
+          }
+        },
+        {
+          "vaihe": "tulos",
+          "tool": "perhe_lisaa_piirre",
+          "virhe": false,
+          "tulos": {
+            "content": [
+              {
+                "type": "text",
+                "text": "{\"tila\":\"lisatty\",\"nimi\":\"Eero\",\"seuraavaksi\":\"Tämä piirre on nyt pysyvästi tallessa (Eero). Työ on tehty: älä kutsu tätä työkalua uudestaan samoilla arvoilla, vaan jatka viestin käsittelyä.\"}"
+              }
+            ],
+            "details": {
+              "customTool": "perhe_lisaa_piirre",
+              "output": {
+                "tila": "lisatty",
+                "nimi": "Eero",
+                "seuraavaksi": "Tämä piirre on nyt pysyvästi tallessa (Eero). Työ on tehty: älä kutsu tätä työkalua uudestaan samoilla arvoilla, vaan jatka viestin käsittelyä."
+              }
+            }
+          },
+          "ms": 5
+        },
+        {
+          "vaihe": "kutsu",
+          "tool": "luo_tapahtuma",
+          "args": {
+            "otsikko": "Ymppi-koe",
+            "alku": "2026-03-16",
+            "henkilot": [
+              "Eero"
+            ],
+            "kuvaus": "Koealue lukee Wilmassa ja oppilaiden vihoissa."
+          }
+        },
+        {
+          "vaihe": "tulos",
+          "tool": "luo_tapahtuma",
+          "virhe": false,
+          "tulos": {
+            "content": [
+              {
+                "type": "text",
+                "text": "{\"ok\":true,\"id\":1,\"syy\":null}"
+              }
+            ],
+            "details": {
+              "customTool": "luo_tapahtuma",
+              "output": {
+                "ok": true,
+                "id": 1,
+                "syy": null
+              }
+            }
+          },
+          "ms": 65
+        },
+        {
+          "vaihe": "kutsu",
+          "tool": "luo_tapahtuma",
+          "args": {
+            "otsikko": "Hiihto",
+            "alku": "2026-03-11",
+            "henkilot": [],
+            "kuvaus": "Sää on ennustuksen mukaan suotuisa hiihdolle, hiihtovarusteet mukaan!"
+          }
+        },
+        {
+          "vaihe": "tulos",
+          "tool": "luo_tapahtuma",
+          "virhe": false,
+          "tulos": {
+            "content": [
+              {
+                "type": "text",
+                "text": "{\"ok\":false,\"id\":null,\"syy\":\"Et ole vielä kysynyt ketä tapahtuma koskee. Kutsu kysy_ihmiselta-työkalua ensin. Jos kysyit etkä saanut vastausta (vastattiin: false), voit luoda tapahtuman ilman henkilöitä.\"}"
+              }
+            ],
+            "details": {
+              "customTool": "luo_tapahtuma",
+              "output": {
+                "ok": false,
+                "id": null,
+                "syy": "Et ole vielä kysynyt ketä tapahtuma koskee. Kutsu kysy_ihmiselta-työkalua ensin. Jos kysyit etkä saanut vastausta (vastattiin: false), voit luoda tapahtuman ilman henkilöitä."
+              }
+            }
+          },
+          "ms": 0
+        },
+        {
+          "vaihe": "kutsu",
+          "tool": "kysy_ihmiselta",
+          "args": {
+            "kysymys": "Ketä huominen hiihto koskee?"
+          }
+        },
+        {
+          "vaihe": "tulos",
+          "tool": "kysy_ihmiselta",
+          "virhe": false,
+          "tulos": {
+            "content": [
+              {
+                "type": "text",
+                "text": "{\"vastattiin\":true,\"vastaus\":\"Eero\",\"syy\":null}"
+              }
+            ],
+            "details": {
+              "customTool": "kysy_ihmiselta",
+              "output": {
+                "vastattiin": true,
+                "vastaus": "Eero",
+                "syy": null
+              }
+            }
+          },
+          "ms": 4
+        },
+        {
+          "vaihe": "kutsu",
+          "tool": "perhe_lisaa_nimimuoto",
+          "args": {
+            "henkilo": "Eero",
+            "muoto": "Wilma",
+            "laji": "taivutus"
+          }
+        },
+        {
+          "vaihe": "tulos",
+          "tool": "perhe_lisaa_nimimuoto",
+          "virhe": false,
+          "tulos": {
+            "content": [
+              {
+                "type": "text",
+                "text": "{\"tila\":\"lisatty\",\"nimi\":\"Eero\",\"seuraavaksi\":\"Tämä nimimuoto on nyt pysyvästi tallessa (Eero). Työ on tehty: älä kutsu tätä työkalua uudestaan samoilla arvoilla, vaan jatka viestin käsittelyä.\"}"
+              }
+            ],
+            "details": {
+              "customTool": "perhe_lisaa_nimimuoto",
+              "output": {
+                "tila": "lisatty",
+                "nimi": "Eero",
+                "seuraavaksi": "Tämä nimimuoto on nyt pysyvästi tallessa (Eero). Työ on tehty: älä kutsu tätä työkalua uudestaan samoilla arvoilla, vaan jatka viestin käsittelyä."
+              }
+            }
+          },
+          "ms": 7
+        },
+        {
+          "vaihe": "kutsu",
+          "tool": "perhe_lisaa_nimimuoto",
+          "args": {
+            "henkilo": "Eero",
+            "muoto": "Wilmaan",
+            "laji": "taivutus"
+          }
+        },
+        {
+          "vaihe": "tulos",
+          "tool": "perhe_lisaa_nimimuoto",
+          "virhe": false,
+          "tulos": {
+            "content": [
+              {
+                "type": "text",
+                "text": "{\"tila\":\"lisatty\",\"nimi\":\"Eero\",\"seuraavaksi\":\"Tämä nimimuoto on nyt pysyvästi tallessa (Eero). Työ on tehty: älä kutsu tätä työkalua uudestaan samoilla arvoilla, vaan jatka viestin käsittelyä.\"}"
+              }
+            ],
+            "details": {
+              "customTool": "perhe_lisaa_nimimuoto",
+              "output": {
+                "tila": "lisatty",
+                "nimi": "Eero",
+                "seuraavaksi": "Tämä nimimuoto on nyt pysyvästi tallessa (Eero). Työ on tehty: älä kutsu tätä työkalua uudestaan samoilla arvoilla, vaan jatka viestin käsittelyä."
+              }
+            }
+          },
+          "ms": 55
+        },
+        {
+          "vaihe": "kutsu",
+          "tool": "perhe_lisaa_nimimuoto",
+          "args": {
+            "henkilo": "Eero",
+            "muoto": "ympin",
+            "laji": "lempinimi"
+          }
+        },
+        {
+          "vaihe": "tulos",
+          "tool": "perhe_lisaa_nimimuoto",
+          "virhe": false,
+          "tulos": {
+            "content": [
+              {
+                "type": "text",
+                "text": "{\"tila\":\"lisatty\",\"nimi\":\"Eero\",\"seuraavaksi\":\"Tämä nimimuoto on nyt pysyvästi tallessa (Eero). Työ on tehty: älä kutsu tätä työkalua uudestaan samoilla arvoilla, vaan jatka viestin käsittelyä.\"}"
+              }
+            ],
+            "details": {
+              "customTool": "perhe_lisaa_nimimuoto",
+              "output": {
+                "tila": "lisatty",
+                "nimi": "Eero",
+                "seuraavaksi": "Tämä nimimuoto on nyt pysyvästi tallessa (Eero). Työ on tehty: älä kutsu tätä työkalua uudestaan samoilla arvoilla, vaan jatka viestin käsittelyä."
+              }
+            }
+          },
+          "ms": 64
+        },
+        {
+          "vaihe": "kutsu",
+          "tool": "perhe_lisaa_nimimuoto",
+          "args": {
+            "henkilo": "Eero",
+            "muoto": "ymppi",
+            "laji": "lempinimi"
+          }
+        },
+        {
+          "vaihe": "tulos",
+          "tool": "perhe_lisaa_nimimuoto",
+          "virhe": false,
+          "tulos": {
+            "content": [
+              {
+                "type": "text",
+                "text": "{\"tila\":\"lisatty\",\"nimi\":\"Eero\",\"seuraavaksi\":\"Tämä nimimuoto on nyt pysyvästi tallessa (Eero). Työ on tehty: älä kutsu tätä työkalua uudestaan samoilla arvoilla, vaan jatka viestin käsittelyä.\"}"
+              }
+            ],
+            "details": {
+              "customTool": "perhe_lisaa_nimimuoto",
+              "output": {
+                "tila": "lisatty",
+                "nimi": "Eero",
+                "seuraavaksi": "Tämä nimimuoto on nyt pysyvästi tallessa (Eero). Työ on tehty: älä kutsu tätä työkalua uudestaan samoilla arvoilla, vaan jatka viestin käsittelyä."
+              }
+            }
+          },
+          "ms": 40
+        },
+        {
+          "vaihe": "kutsu",
+          "tool": "perhe_lisaa_nimimuoto",
+          "args": {
+            "henkilo": "Eero",
+            "muoto": "Wilmassa",
+            "laji": "taivutus"
+          }
+        },
+        {
+          "vaihe": "tulos",
+          "tool": "perhe_lisaa_nimimuoto",
+          "virhe": false,
+          "tulos": {
+            "content": [
+              {
+                "type": "text",
+                "text": "{\"tila\":\"lisatty\",\"nimi\":\"Eero\",\"seuraavaksi\":\"Tämä nimimuoto on nyt pysyvästi tallessa (Eero). Työ on tehty: älä kutsu tätä työkalua uudestaan samoilla arvoilla, vaan jatka viestin käsittelyä.\"}"
+              }
+            ],
+            "details": {
+              "customTool": "perhe_lisaa_nimimuoto",
+              "output": {
+                "tila": "lisatty",
+                "nimi": "Eero",
+                "seuraavaksi": "Tämä nimimuoto on nyt pysyvästi tallessa (Eero). Työ on tehty: älä kutsu tätä työkalua uudestaan samoilla arvoilla, vaan jatka viestin käsittelyä."
+              }
+            }
+          },
+          "ms": 64
+        },
+        {
+          "vaihe": "kutsu",
+          "tool": "luo_tapahtuma",
+          "args": {
+            "otsikko": "Hiihto",
+            "alku": "2026-03-11",
+            "henkilot": [
+              "Eero"
+            ],
+            "kuvaus": "Sää on ennustuksen mukaan suotuisa hiihdolle, hiihtovarusteet mukaan!"
+          }
+        },
+        {
+          "vaihe": "tulos",
+          "tool": "luo_tapahtuma",
+          "virhe": false,
+          "tulos": {
+            "content": [
+              {
+                "type": "text",
+                "text": "{\"ok\":true,\"id\":2,\"syy\":null}"
+              }
+            ],
+            "details": {
+              "customTool": "luo_tapahtuma",
+              "output": {
+                "ok": true,
+                "id": 2,
+                "syy": null
+              }
+            }
+          },
+          "ms": 10
+        },
+        {
+          "vaihe": "kutsu",
+          "tool": "luo_tapahtuma",
+          "args": {
+            "otsikko": "Sisäliikunta",
+            "alku": "2026-03-16",
+            "henkilot": [
+              "Eero"
+            ],
+            "kuvaus": "Sisäliikuntavarusteet mukaan."
+          }
+        },
+        {
+          "vaihe": "tulos",
+          "tool": "luo_tapahtuma",
+          "virhe": false,
+          "tulos": {
+            "content": [
+              {
+                "type": "text",
+                "text": "{\"ok\":true,\"id\":3,\"syy\":null}"
+              }
+            ],
+            "details": {
+              "customTool": "luo_tapahtuma",
+              "output": {
+                "ok": true,
+                "id": 3,
+                "syy": null
+              }
+            }
+          },
+          "ms": 68
+        },
+        {
+          "vaihe": "teksti",
+          "teksti": "Lisäsin kalenteriin seuraavat tapahtumat:\n- **Ymppi-koe** (Eero) maanantaille 16.3. (Koealue lukee Wilmassa ja oppilaiden vihoissa).\n- **Hiihto** (Eero) huomiselle 11.3. (Sää on suotuisa, hiihtovarusteet mukaan).\n- **Sisäliikunta** (Eero) maanantaille 16.3. (Sisäliikuntavarusteet mukaan).\n\nTallensin myös Eeron nimimuotoja (Wilma/Wilmassa, ymppi/ympin) myöhempää käyttöä varten."
+        }
+      ]
+    },
+    {
+      "kierros": 3,
+      "ok": true,
+      "kesto_ms": 25217,
+      "kysytyt": [],
+      "rivit": [
+        {
+          "id": 1,
+          "otsikko": "Ymppin koe",
+          "alku": "2026-03-16",
+          "loppu": null
+        },
+        {
+          "id": 2,
+          "otsikko": "Hiihto",
+          "alku": "2026-03-11",
+          "loppu": null
+        },
+        {
+          "id": 3,
+          "otsikko": "Sisäliikunta",
+          "alku": "2026-03-16",
+          "loppu": null
+        }
+      ],
+      "piirteet": [
+        {
+          "nimi": "Eero",
+          "laji": "koulu",
+          "arvo": "Wilma",
+          "lahde": "tarkennus"
+        }
+      ],
+      "aliakset": [],
+      "portti": [
+        {
+          "kohde": "luonti",
+          "syy": null
+        },
+        {
+          "kohde": "luonti",
+          "syy": null
+        },
+        {
+          "kohde": "luonti",
+          "syy": null
+        }
+      ],
+      "selostus": "Tein seuraavat merkinnät kalenteriin:\n\n1.  **Ymppin koe** (Eero) maanantaille 16.3. (Kuvauksessa lisätty tiedot koealueesta).\n2.  **Hiihto** (Eero) huomiselle 11.3. (Kuvauksessa muistutus hiihtovarusteista).\n3.  **Sisäliikunta** (Eero) maanantaille 16.3. (Kuvauksessa muistutus liikuntavarusteista).\n\nTallensin myös Eeron yhteyden Wilmaan perhetietoon.",
+      "aikajana": [
+        {
+          "vaihe": "kutsu",
+          "tool": "perhe_lisaa_piirre",
+          "args": {
+            "henkilo": "Eero",
+            "laji": "koulu",
+            "arvo": "Wilma"
+          }
+        },
+        {
+          "vaihe": "tulos",
+          "tool": "perhe_lisaa_piirre",
+          "virhe": false,
+          "tulos": {
+            "content": [
+              {
+                "type": "text",
+                "text": "{\"tila\":\"lisatty\",\"nimi\":\"Eero\",\"seuraavaksi\":\"Tämä piirre on nyt pysyvästi tallessa (Eero). Työ on tehty: älä kutsu tätä työkalua uudestaan samoilla arvoilla, vaan jatka viestin käsittelyä.\"}"
+              }
+            ],
+            "details": {
+              "customTool": "perhe_lisaa_piirre",
+              "output": {
+                "tila": "lisatty",
+                "nimi": "Eero",
+                "seuraavaksi": "Tämä piirre on nyt pysyvästi tallessa (Eero). Työ on tehty: älä kutsu tätä työkalua uudestaan samoilla arvoilla, vaan jatka viestin käsittelyä."
+              }
+            }
+          },
+          "ms": 63
+        },
+        {
+          "vaihe": "kutsu",
+          "tool": "luo_tapahtuma",
+          "args": {
+            "otsikko": "Ymppin koe",
+            "alku": "2026-03-16",
+            "henkilot": [
+              "Eero"
+            ],
+            "kuvaus": "Koealue lukee Wilmassa ja oppilaiden vihoissa."
+          }
+        },
+        {
+          "vaihe": "tulos",
+          "tool": "luo_tapahtuma",
+          "virhe": false,
+          "tulos": {
+            "content": [
+              {
+                "type": "text",
+                "text": "{\"ok\":true,\"id\":1,\"syy\":null}"
+              }
+            ],
+            "details": {
+              "customTool": "luo_tapahtuma",
+              "output": {
+                "ok": true,
+                "id": 1,
+                "syy": null
+              }
+            }
+          },
+          "ms": 68
+        },
+        {
+          "vaihe": "kutsu",
+          "tool": "luo_tapahtuma",
+          "args": {
+            "otsikko": "Hiihto",
+            "alku": "2026-03-11",
+            "henkilot": [
+              "Eero"
+            ],
+            "kuvaus": "Sää on ennustuksen mukaan suotuisa hiihdolle, hiihtovarusteet mukaan!"
+          }
+        },
+        {
+          "vaihe": "tulos",
+          "tool": "luo_tapahtuma",
+          "virhe": false,
+          "tulos": {
+            "content": [
+              {
+                "type": "text",
+                "text": "{\"ok\":true,\"id\":2,\"syy\":null}"
+              }
+            ],
+            "details": {
+              "customTool": "luo_tapahtuma",
+              "output": {
+                "ok": true,
+                "id": 2,
+                "syy": null
+              }
+            }
+          },
+          "ms": 105
+        },
+        {
+          "vaihe": "kutsu",
+          "tool": "luo_tapahtuma",
+          "args": {
+            "otsikko": "Sisäliikunta",
+            "alku": "2026-03-16",
+            "henkilot": [
+              "Eero"
+            ],
+            "kuvaus": "Tarkistakaa, että sisäliikuntavarusteet tulevat mukaan."
+          }
+        },
+        {
+          "vaihe": "tulos",
+          "tool": "luo_tapahtuma",
+          "virhe": false,
+          "tulos": {
+            "content": [
+              {
+                "type": "text",
+                "text": "{\"ok\":true,\"id\":3,\"syy\":null}"
+              }
+            ],
+            "details": {
+              "customTool": "luo_tapahtuma",
+              "output": {
+                "ok": true,
+                "id": 3,
+                "syy": null
+              }
+            }
+          },
+          "ms": 65
+        },
+        {
+          "vaihe": "teksti",
+          "teksti": "Tein seuraavat merkinnät kalenteriin:\n\n1.  **Ymppin koe** (Eero) maanantaille 16.3. (Kuvauksessa lisätty tiedot koealueesta).\n2.  **Hiihto** (Eero) huomiselle 11.3. (Kuvauksessa muistutus hiihtovarusteista).\n3.  **Sisäliikunta** (Eero) maanantaille 16.3. (Kuvauksessa muistutus liikuntavarusteista).\n\nTallensin myös Eeron yhteyden Wilmaan perhetietoon."
+        }
+      ]
+    }
+  ]
+}

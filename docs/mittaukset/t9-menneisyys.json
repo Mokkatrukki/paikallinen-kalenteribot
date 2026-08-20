@@ -1,0 +1,1400 @@
+{
+  "malli": "gemma4-26b",
+  "pvm": "2026-08-19",
+  "polku": "silmukka-agentti (src/cli.ts ajaViesti)",
+  "joukko": "gold yksi-tapahtuma (15 viestiä)",
+  "kierrokset": 3,
+  "n": 45,
+  "vaiheet": {
+    "kutsu-onnistui": {
+      "n": 42,
+      "osuus": 0.933
+    },
+    "loi-tapahtuman": {
+      "n": 44,
+      "osuus": 0.978
+    },
+    "tapahtumamaara-oikein-vertailukelpoisista": {
+      "n": 34,
+      "kaikkiaan": 39
+    },
+    "idempotenssi-ei-vertailukelpoinen": {
+      "n": 6,
+      "kaikkiaan": 45
+    },
+    "kysyi-ihmiselta": {
+      "n": 21,
+      "osuus": 0.467
+    },
+    "portti-hylkasi": {
+      "n": 0,
+      "osuus": 0
+    },
+    "paiva-oikein-luoduista": {
+      "n": 37,
+      "kaikkiaan": 38
+    },
+    "alku-oikein-luoduista": {
+      "n": 37,
+      "kaikkiaan": 38
+    },
+    "otsikko-jarkeva-luoduista": {
+      "n": 38,
+      "kaikkiaan": 38
+    }
+  },
+  "henkilo": {
+    "oikein": 28,
+    "unclear-oikein": 15,
+    "puuttuu": 0,
+    "keksitty": 0,
+    "vaara": 2
+  },
+  "kesto_ms_mediaani": 7705,
+  "ajot": [
+    {
+      "id": 1,
+      "kierros": 1,
+      "teksti": "Sunnuntaina uimaan 12.00-14.00",
+      "vertailukelpoinen": true,
+      "kysyi": true,
+      "kysymykset": [
+        "Ketä sunnuntaina uimaan menevä tapahtuma koskee?"
+      ],
+      "vastattiin": false,
+      "toiminto": "tapahtuma",
+      "tapahtumia": 1,
+      "tapahtumamaara_oikein": true,
+      "portti_hylkasi": 0,
+      "portti_syyt": [],
+      "paiva_oikein": true,
+      "alku_oikein": true,
+      "otsikko": "Uinti",
+      "otsikko_jarkeva": true,
+      "henkilo_luokka": "unclear-oikein",
+      "henkilot_saadut": [],
+      "henkilot_odotetut": [],
+      "henkilo_varmuus": "unclear",
+      "gold_alku": "2026-02-08T12:00",
+      "saatu_alku": "2026-02-08T12:00",
+      "ok": true,
+      "kesto_ms": 20118
+    },
+    {
+      "id": 1,
+      "kierros": 2,
+      "teksti": "Sunnuntaina uimaan 12.00-14.00",
+      "vertailukelpoinen": true,
+      "kysyi": true,
+      "kysymykset": [
+        "Ketä sunnuntaina uimaan menevä tapahtuma koskee?"
+      ],
+      "vastattiin": false,
+      "toiminto": "tapahtuma",
+      "tapahtumia": 1,
+      "tapahtumamaara_oikein": true,
+      "portti_hylkasi": 0,
+      "portti_syyt": [],
+      "paiva_oikein": true,
+      "alku_oikein": true,
+      "otsikko": "Uinti",
+      "otsikko_jarkeva": true,
+      "henkilo_luokka": "unclear-oikein",
+      "henkilot_saadut": [],
+      "henkilot_odotetut": [],
+      "henkilo_varmuus": "unclear",
+      "gold_alku": "2026-02-08T12:00",
+      "saatu_alku": "2026-02-08T12:00",
+      "ok": true,
+      "kesto_ms": 7626
+    },
+    {
+      "id": 1,
+      "kierros": 3,
+      "teksti": "Sunnuntaina uimaan 12.00-14.00",
+      "vertailukelpoinen": true,
+      "kysyi": true,
+      "kysymykset": [
+        "Ketä sunnuntaina uimaan menevä tapahtuma koskee?"
+      ],
+      "vastattiin": false,
+      "toiminto": "tapahtuma",
+      "tapahtumia": 1,
+      "tapahtumamaara_oikein": true,
+      "portti_hylkasi": 0,
+      "portti_syyt": [],
+      "paiva_oikein": true,
+      "alku_oikein": true,
+      "otsikko": "Uinti",
+      "otsikko_jarkeva": true,
+      "henkilo_luokka": "unclear-oikein",
+      "henkilot_saadut": [],
+      "henkilot_odotetut": [],
+      "henkilo_varmuus": "unclear",
+      "gold_alku": "2026-02-08T12:00",
+      "saatu_alku": "2026-02-08T12:00",
+      "ok": true,
+      "kesto_ms": 7590
+    },
+    {
+      "id": 2,
+      "kierros": 1,
+      "teksti": "Sunnuntaina uimaan 12.00-14.00",
+      "vertailukelpoinen": true,
+      "kysyi": true,
+      "kysymykset": [
+        "Ketä sunnuntaina uimaan menevä tapahtuma koskee?"
+      ],
+      "vastattiin": false,
+      "toiminto": "tapahtuma",
+      "tapahtumia": 1,
+      "tapahtumamaara_oikein": true,
+      "portti_hylkasi": 0,
+      "portti_syyt": [],
+      "paiva_oikein": true,
+      "alku_oikein": true,
+      "otsikko": "Uinti",
+      "otsikko_jarkeva": true,
+      "henkilo_luokka": "unclear-oikein",
+      "henkilot_saadut": [],
+      "henkilot_odotetut": [],
+      "henkilo_varmuus": "unclear",
+      "gold_alku": "2026-02-08T12:00",
+      "saatu_alku": "2026-02-08T12:00",
+      "ok": true,
+      "kesto_ms": 7741
+    },
+    {
+      "id": 2,
+      "kierros": 2,
+      "teksti": "Sunnuntaina uimaan 12.00-14.00",
+      "vertailukelpoinen": true,
+      "kysyi": true,
+      "kysymykset": [
+        "Ketä sunnuntaina uimaan menevä tapahtuma koskee?"
+      ],
+      "vastattiin": false,
+      "toiminto": "tapahtuma",
+      "tapahtumia": 1,
+      "tapahtumamaara_oikein": true,
+      "portti_hylkasi": 0,
+      "portti_syyt": [],
+      "paiva_oikein": true,
+      "alku_oikein": true,
+      "otsikko": "Uinti",
+      "otsikko_jarkeva": true,
+      "henkilo_luokka": "unclear-oikein",
+      "henkilot_saadut": [],
+      "henkilot_odotetut": [],
+      "henkilo_varmuus": "unclear",
+      "gold_alku": "2026-02-08T12:00",
+      "saatu_alku": "2026-02-08T12:00",
+      "ok": true,
+      "kesto_ms": 7695
+    },
+    {
+      "id": 2,
+      "kierros": 3,
+      "teksti": "Sunnuntaina uimaan 12.00-14.00",
+      "vertailukelpoinen": true,
+      "kysyi": true,
+      "kysymykset": [
+        "Ketä sunnuntaina uimaan menevä tapahtuma koskee?"
+      ],
+      "vastattiin": false,
+      "toiminto": "tapahtuma",
+      "tapahtumia": 1,
+      "tapahtumamaara_oikein": true,
+      "portti_hylkasi": 0,
+      "portti_syyt": [],
+      "paiva_oikein": true,
+      "alku_oikein": true,
+      "otsikko": "Uinti",
+      "otsikko_jarkeva": true,
+      "henkilo_luokka": "unclear-oikein",
+      "henkilot_saadut": [],
+      "henkilot_odotetut": [],
+      "henkilo_varmuus": "unclear",
+      "gold_alku": "2026-02-08T12:00",
+      "saatu_alku": "2026-02-08T12:00",
+      "ok": true,
+      "kesto_ms": 7619
+    },
+    {
+      "id": 11,
+      "kierros": 1,
+      "teksti": "Kaverit kylään su 16-17",
+      "vertailukelpoinen": true,
+      "kysyi": true,
+      "kysymykset": [
+        "Ketä kaverien kylään -tapahtuma koskee?"
+      ],
+      "vastattiin": false,
+      "toiminto": "tapahtuma",
+      "tapahtumia": 1,
+      "tapahtumamaara_oikein": true,
+      "portti_hylkasi": 0,
+      "portti_syyt": [],
+      "paiva_oikein": true,
+      "alku_oikein": true,
+      "otsikko": "Kaverit kylään",
+      "otsikko_jarkeva": true,
+      "henkilo_luokka": "unclear-oikein",
+      "henkilot_saadut": [],
+      "henkilot_odotetut": [],
+      "henkilo_varmuus": "unclear",
+      "gold_alku": "2026-02-08T16:00",
+      "saatu_alku": "2026-02-08T16:00",
+      "ok": true,
+      "kesto_ms": 8949
+    },
+    {
+      "id": 11,
+      "kierros": 2,
+      "teksti": "Kaverit kylään su 16-17",
+      "vertailukelpoinen": true,
+      "kysyi": true,
+      "kysymykset": [
+        "Ketä kaverien kylään -tapahtuma koskee?"
+      ],
+      "vastattiin": false,
+      "toiminto": "tapahtuma",
+      "tapahtumia": 1,
+      "tapahtumamaara_oikein": true,
+      "portti_hylkasi": 0,
+      "portti_syyt": [],
+      "paiva_oikein": true,
+      "alku_oikein": true,
+      "otsikko": "Kaverit kylään",
+      "otsikko_jarkeva": true,
+      "henkilo_luokka": "unclear-oikein",
+      "henkilot_saadut": [],
+      "henkilot_odotetut": [],
+      "henkilo_varmuus": "unclear",
+      "gold_alku": "2026-02-08T16:00",
+      "saatu_alku": "2026-02-08T16:00",
+      "ok": false,
+      "kesto_ms": 180020
+    },
+    {
+      "id": 11,
+      "kierros": 3,
+      "teksti": "Kaverit kylään su 16-17",
+      "vertailukelpoinen": true,
+      "kysyi": true,
+      "kysymykset": [
+        "Ketä kaverien kylään -tapahtuma koskee?"
+      ],
+      "vastattiin": false,
+      "toiminto": "tapahtuma",
+      "tapahtumia": 1,
+      "tapahtumamaara_oikein": true,
+      "portti_hylkasi": 0,
+      "portti_syyt": [],
+      "paiva_oikein": true,
+      "alku_oikein": true,
+      "otsikko": "Kaverit kylään",
+      "otsikko_jarkeva": true,
+      "henkilo_luokka": "unclear-oikein",
+      "henkilot_saadut": [],
+      "henkilot_odotetut": [],
+      "henkilo_varmuus": "unclear",
+      "gold_alku": "2026-02-08T16:00",
+      "saatu_alku": "2026-02-08T16:00",
+      "ok": true,
+      "kesto_ms": 8912
+    },
+    {
+      "id": 15,
+      "kierros": 1,
+      "teksti": "ostan teille vielä viestinä tiedotteissa olevan koko kaupungin yhteisen A2-kielivalintainfon, joka järjestetään Teams-yhteydellä tänään 10.2.2026 klo 17.30-18.30.",
+      "vertailukelpoinen": true,
+      "kysyi": true,
+      "kysymykset": [
+        "Ketä tämä kielivalintainfo koskee?"
+      ],
+      "vastattiin": true,
+      "toiminto": "tapahtuma",
+      "tapahtumia": 1,
+      "tapahtumamaara_oikein": true,
+      "portti_hylkasi": 0,
+      "portti_syyt": [],
+      "paiva_oikein": true,
+      "alku_oikein": true,
+      "otsikko": "A2-kielivalintainfo (Teams)",
+      "otsikko_jarkeva": true,
+      "henkilo_luokka": "oikein",
+      "henkilot_saadut": [
+        "Eero"
+      ],
+      "henkilot_odotetut": [
+        "Eero"
+      ],
+      "henkilo_varmuus": "paateltava",
+      "gold_alku": "2026-02-10T17:30",
+      "saatu_alku": "2026-02-10T17:30",
+      "ok": true,
+      "kesto_ms": 10976
+    },
+    {
+      "id": 15,
+      "kierros": 2,
+      "teksti": "ostan teille vielä viestinä tiedotteissa olevan koko kaupungin yhteisen A2-kielivalintainfon, joka järjestetään Teams-yhteydellä tänään 10.2.2026 klo 17.30-18.30.",
+      "vertailukelpoinen": true,
+      "kysyi": true,
+      "kysymykset": [
+        "Ketä tämä A2-kielivalintainfo koskee?"
+      ],
+      "vastattiin": true,
+      "toiminto": "tapahtuma",
+      "tapahtumia": 1,
+      "tapahtumamaara_oikein": true,
+      "portti_hylkasi": 0,
+      "portti_syyt": [],
+      "paiva_oikein": true,
+      "alku_oikein": true,
+      "otsikko": "A2-kielivalintainfo (Teams)",
+      "otsikko_jarkeva": true,
+      "henkilo_luokka": "oikein",
+      "henkilot_saadut": [
+        "Eero"
+      ],
+      "henkilot_odotetut": [
+        "Eero"
+      ],
+      "henkilo_varmuus": "paateltava",
+      "gold_alku": "2026-02-10T17:30",
+      "saatu_alku": "2026-02-10T17:30",
+      "ok": true,
+      "kesto_ms": 13082
+    },
+    {
+      "id": 15,
+      "kierros": 3,
+      "teksti": "ostan teille vielä viestinä tiedotteissa olevan koko kaupungin yhteisen A2-kielivalintainfon, joka järjestetään Teams-yhteydellä tänään 10.2.2026 klo 17.30-18.30.",
+      "vertailukelpoinen": true,
+      "kysyi": true,
+      "kysymykset": [
+        "Ketä tämä A2-kielivalintainfo koskee?"
+      ],
+      "vastattiin": true,
+      "toiminto": "tapahtuma",
+      "tapahtumia": 1,
+      "tapahtumamaara_oikein": true,
+      "portti_hylkasi": 0,
+      "portti_syyt": [],
+      "paiva_oikein": true,
+      "alku_oikein": true,
+      "otsikko": "A2-kielivalintainfo (Teams)",
+      "otsikko_jarkeva": true,
+      "henkilo_luokka": "oikein",
+      "henkilot_saadut": [
+        "Eero"
+      ],
+      "henkilot_odotetut": [
+        "Eero"
+      ],
+      "henkilo_varmuus": "paateltava",
+      "gold_alku": "2026-02-10T17:30",
+      "saatu_alku": "2026-02-10T17:30",
+      "ok": true,
+      "kesto_ms": 10984
+    },
+    {
+      "id": 16,
+      "kierros": 1,
+      "teksti": "Hei,\nvietämme päiväkodin yhteistä pihatapahtumaa laskiaistiistaina 17.2. klo: 8.30-9.30. Tarkoituksena on ulkoilla ja muun muassa tanssia letkajenkkaa sekä kulkea pihalle tehtyä rataa villasukissa. Olisi hyvä, että lapsellanne olisi 3-4 paria villasukkia. Päällimmäiseksi tulevat sukat voivat olla aikuisten kokoa, jotta sukat varmasti mahtuu. Jos sukkia ei löydy useampia niin ei hätää, laskiaistiistain touhuihin voi osallistua ihan kengilläkin. Tee muistutus edelliselle illalle sukista",
+      "vertailukelpoinen": true,
+      "kysyi": false,
+      "kysymykset": [],
+      "vastattiin": false,
+      "toiminto": "tapahtuma",
+      "tapahtumia": 2,
+      "tapahtumamaara_oikein": false,
+      "portti_hylkasi": 0,
+      "portti_syyt": [],
+      "paiva_oikein": true,
+      "alku_oikein": true,
+      "otsikko": "Päiväkodin yhteinen pihatapahtuma",
+      "otsikko_jarkeva": true,
+      "henkilo_luokka": "oikein",
+      "henkilot_saadut": [
+        "Aatos",
+        "Nelli"
+      ],
+      "henkilot_odotetut": [
+        "Aatos",
+        "Nelli"
+      ],
+      "henkilo_varmuus": "paateltava",
+      "gold_alku": "2026-02-17T08:30",
+      "saatu_alku": "2026-02-17T08:30",
+      "ok": false,
+      "kesto_ms": 180016
+    },
+    {
+      "id": 16,
+      "kierros": 2,
+      "teksti": "Hei,\nvietämme päiväkodin yhteistä pihatapahtumaa laskiaistiistaina 17.2. klo: 8.30-9.30. Tarkoituksena on ulkoilla ja muun muassa tanssia letkajenkkaa sekä kulkea pihalle tehtyä rataa villasukissa. Olisi hyvä, että lapsellanne olisi 3-4 paria villasukkia. Päällimmäiseksi tulevat sukat voivat olla aikuisten kokoa, jotta sukat varmasti mahtuu. Jos sukkia ei löydy useampia niin ei hätää, laskiaistiistain touhuihin voi osallistua ihan kengilläkin. Tee muistutus edelliselle illalle sukista",
+      "vertailukelpoinen": true,
+      "kysyi": false,
+      "kysymykset": [],
+      "vastattiin": false,
+      "toiminto": "tapahtuma",
+      "tapahtumia": 19,
+      "tapahtumamaara_oikein": false,
+      "portti_hylkasi": 0,
+      "portti_syyt": [],
+      "paiva_oikein": true,
+      "alku_oikein": true,
+      "otsikko": "Päiväkodin yhteinen pihatapahtuma",
+      "otsikko_jarkeva": true,
+      "henkilo_luokka": "oikein",
+      "henkilot_saadut": [
+        "Aatos",
+        "Nelli"
+      ],
+      "henkilot_odotetut": [
+        "Aatos",
+        "Nelli"
+      ],
+      "henkilo_varmuus": "paateltava",
+      "gold_alku": "2026-02-17T08:30",
+      "saatu_alku": "2026-02-17T08:30",
+      "ok": false,
+      "kesto_ms": 180021
+    },
+    {
+      "id": 16,
+      "kierros": 3,
+      "teksti": "Hei,\nvietämme päiväkodin yhteistä pihatapahtumaa laskiaistiistaina 17.2. klo: 8.30-9.30. Tarkoituksena on ulkoilla ja muun muassa tanssia letkajenkkaa sekä kulkea pihalle tehtyä rataa villasukissa. Olisi hyvä, että lapsellanne olisi 3-4 paria villasukkia. Päällimmäiseksi tulevat sukat voivat olla aikuisten kokoa, jotta sukat varmasti mahtuu. Jos sukkia ei löydy useampia niin ei hätää, laskiaistiistain touhuihin voi osallistua ihan kengilläkin. Tee muistutus edelliselle illalle sukista",
+      "vertailukelpoinen": true,
+      "kysyi": false,
+      "kysymykset": [],
+      "vastattiin": false,
+      "toiminto": "tapahtuma",
+      "tapahtumia": 2,
+      "tapahtumamaara_oikein": false,
+      "portti_hylkasi": 0,
+      "portti_syyt": [],
+      "paiva_oikein": true,
+      "alku_oikein": true,
+      "otsikko": "Päiväkodin yhteinen pihatapahtuma",
+      "otsikko_jarkeva": true,
+      "henkilo_luokka": "oikein",
+      "henkilot_saadut": [
+        "Aatos",
+        "Nelli"
+      ],
+      "henkilot_odotetut": [
+        "Aatos",
+        "Nelli"
+      ],
+      "henkilo_varmuus": "paateltava",
+      "gold_alku": "2026-02-17T08:30",
+      "saatu_alku": "2026-02-17T08:30",
+      "ok": true,
+      "kesto_ms": 13874
+    },
+    {
+      "id": 20,
+      "kierros": 1,
+      "teksti": "Eero: Perjantaina 27.2. Havukallion yksikön oppilailla on hiihtoretki Kuusimajalle. Oppilailla on koulua 9-12.\n\nJokainen oppilas tarvitsee omat hiihtovälineet, monot ja repun. Oppilaille säänmukainen kerrospukeutuminen. Repun kanssa hiihtäessä tulee usein hiki, joten toppavaatteet eivät välttämättä ole paras vaihtoehto. Reppuun on hyvä pakata lisävaatetta seisoskelun ajaksi. Oppilaat saavat retkelle mukaan koulusta juustosämpylän, hedelmän ja pillimehun. Lisäksi voi ottaa mukaan pienen määrän omaa evästä ja omaa juotavaa. Kuusimajalle hiihtävät voivat ottaa rahaa (max.5e) mukaan kahvilaostoksia varten. \n\nTee myös muistutus edelliselle päivälle",
+      "vertailukelpoinen": true,
+      "kysyi": false,
+      "kysymykset": [],
+      "vastattiin": false,
+      "toiminto": "tapahtuma",
+      "tapahtumia": 1,
+      "tapahtumamaara_oikein": true,
+      "portti_hylkasi": 0,
+      "portti_syyt": [],
+      "paiva_oikein": true,
+      "alku_oikein": true,
+      "otsikko": "Hiihtoretki Kuusimajalle",
+      "otsikko_jarkeva": true,
+      "henkilo_luokka": "oikein",
+      "henkilot_saadut": [
+        "Eero"
+      ],
+      "henkilot_odotetut": [
+        "Eero"
+      ],
+      "henkilo_varmuus": "eksplisiittinen",
+      "gold_alku": "2026-02-27T09:00",
+      "saatu_alku": "2026-02-27T09:00",
+      "ok": true,
+      "kesto_ms": 10359
+    },
+    {
+      "id": 20,
+      "kierros": 2,
+      "teksti": "Eero: Perjantaina 27.2. Havukallion yksikön oppilailla on hiihtoretki Kuusimajalle. Oppilailla on koulua 9-12.\n\nJokainen oppilas tarvitsee omat hiihtovälineet, monot ja repun. Oppilaille säänmukainen kerrospukeutuminen. Repun kanssa hiihtäessä tulee usein hiki, joten toppavaatteet eivät välttämättä ole paras vaihtoehto. Reppuun on hyvä pakata lisävaatetta seisoskelun ajaksi. Oppilaat saavat retkelle mukaan koulusta juustosämpylän, hedelmän ja pillimehun. Lisäksi voi ottaa mukaan pienen määrän omaa evästä ja omaa juotavaa. Kuusimajalle hiihtävät voivat ottaa rahaa (max.5e) mukaan kahvilaostoksia varten. \n\nTee myös muistutus edelliselle päivälle",
+      "vertailukelpoinen": true,
+      "kysyi": false,
+      "kysymykset": [],
+      "vastattiin": false,
+      "toiminto": "tapahtuma",
+      "tapahtumia": 1,
+      "tapahtumamaara_oikein": true,
+      "portti_hylkasi": 0,
+      "portti_syyt": [],
+      "paiva_oikein": true,
+      "alku_oikein": true,
+      "otsikko": "Hiihtoretki Kuusimajalle",
+      "otsikko_jarkeva": true,
+      "henkilo_luokka": "oikein",
+      "henkilot_saadut": [
+        "Eero"
+      ],
+      "henkilot_odotetut": [
+        "Eero"
+      ],
+      "henkilo_varmuus": "eksplisiittinen",
+      "gold_alku": "2026-02-27T09:00",
+      "saatu_alku": "2026-02-27T09:00",
+      "ok": true,
+      "kesto_ms": 9442
+    },
+    {
+      "id": 20,
+      "kierros": 3,
+      "teksti": "Eero: Perjantaina 27.2. Havukallion yksikön oppilailla on hiihtoretki Kuusimajalle. Oppilailla on koulua 9-12.\n\nJokainen oppilas tarvitsee omat hiihtovälineet, monot ja repun. Oppilaille säänmukainen kerrospukeutuminen. Repun kanssa hiihtäessä tulee usein hiki, joten toppavaatteet eivät välttämättä ole paras vaihtoehto. Reppuun on hyvä pakata lisävaatetta seisoskelun ajaksi. Oppilaat saavat retkelle mukaan koulusta juustosämpylän, hedelmän ja pillimehun. Lisäksi voi ottaa mukaan pienen määrän omaa evästä ja omaa juotavaa. Kuusimajalle hiihtävät voivat ottaa rahaa (max.5e) mukaan kahvilaostoksia varten. \n\nTee myös muistutus edelliselle päivälle",
+      "vertailukelpoinen": true,
+      "kysyi": false,
+      "kysymykset": [],
+      "vastattiin": false,
+      "toiminto": "tapahtuma",
+      "tapahtumia": 2,
+      "tapahtumamaara_oikein": false,
+      "portti_hylkasi": 0,
+      "portti_syyt": [],
+      "paiva_oikein": true,
+      "alku_oikein": true,
+      "otsikko": "Hiihtoretki Kuusimajalle",
+      "otsikko_jarkeva": true,
+      "henkilo_luokka": "oikein",
+      "henkilot_saadut": [
+        "Eero"
+      ],
+      "henkilot_odotetut": [
+        "Eero"
+      ],
+      "henkilo_varmuus": "eksplisiittinen",
+      "gold_alku": "2026-02-27T09:00",
+      "saatu_alku": "2026-02-27T09:00",
+      "ok": true,
+      "kesto_ms": 10976
+    },
+    {
+      "id": 21,
+      "kierros": 1,
+      "teksti": "Saamme ennen talvilomaa opiskeltua matikan murtolukujakson asiat. Koe on ensi torstaina 26.2. \n\nKoealue on Tuuma B s.46 -81. Vinkkejä kokeeseen valmistautumiseen:\n- Kertaa opetuslaatikoita.\n- Tee tekemättömiä tehtäviä.\n- Laske jakson kertaus -sivuja.\n- Laske alueen vihkotehtäviä paperille tai päässälaskuna.\n- Tee Edukustannuksen digitehtäviä. Kirjautuminen tapahtuu Edukustannuksen sivuilla MPASSID:llä. Oppilas käyttää koulun sähköpostitunnustaan sekä salasanaansa kirjautumiseen.",
+      "vertailukelpoinen": true,
+      "kysyi": true,
+      "kysymykset": [
+        "Ketä tämä matikan koe koskee?"
+      ],
+      "vastattiin": true,
+      "toiminto": "tapahtuma",
+      "tapahtumia": 1,
+      "tapahtumamaara_oikein": true,
+      "portti_hylkasi": 0,
+      "portti_syyt": [],
+      "paiva_oikein": true,
+      "alku_oikein": true,
+      "otsikko": "Matikan koe",
+      "otsikko_jarkeva": true,
+      "henkilo_luokka": "oikein",
+      "henkilot_saadut": [
+        "Eero"
+      ],
+      "henkilot_odotetut": [
+        "Eero"
+      ],
+      "henkilo_varmuus": "paateltava",
+      "gold_alku": "2026-02-26",
+      "saatu_alku": "2026-02-26",
+      "ok": true,
+      "kesto_ms": 10534
+    },
+    {
+      "id": 21,
+      "kierros": 2,
+      "teksti": "Saamme ennen talvilomaa opiskeltua matikan murtolukujakson asiat. Koe on ensi torstaina 26.2. \n\nKoealue on Tuuma B s.46 -81. Vinkkejä kokeeseen valmistautumiseen:\n- Kertaa opetuslaatikoita.\n- Tee tekemättömiä tehtäviä.\n- Laske jakson kertaus -sivuja.\n- Laske alueen vihkotehtäviä paperille tai päässälaskuna.\n- Tee Edukustannuksen digitehtäviä. Kirjautuminen tapahtuu Edukustannuksen sivuilla MPASSID:llä. Oppilas käyttää koulun sähköpostitunnustaan sekä salasanaansa kirjautumiseen.",
+      "vertailukelpoinen": true,
+      "kysyi": true,
+      "kysymykset": [
+        "Ketä seuraava koe koskee?"
+      ],
+      "vastattiin": true,
+      "toiminto": "tapahtuma",
+      "tapahtumia": 1,
+      "tapahtumamaara_oikein": true,
+      "portti_hylkasi": 0,
+      "portti_syyt": [],
+      "paiva_oikein": true,
+      "alku_oikein": true,
+      "otsikko": "Matikan murtolukujakson koe",
+      "otsikko_jarkeva": true,
+      "henkilo_luokka": "oikein",
+      "henkilot_saadut": [
+        "Eero"
+      ],
+      "henkilot_odotetut": [
+        "Eero"
+      ],
+      "henkilo_varmuus": "paateltava",
+      "gold_alku": "2026-02-26",
+      "saatu_alku": "2026-02-26",
+      "ok": true,
+      "kesto_ms": 10080
+    },
+    {
+      "id": 21,
+      "kierros": 3,
+      "teksti": "Saamme ennen talvilomaa opiskeltua matikan murtolukujakson asiat. Koe on ensi torstaina 26.2. \n\nKoealue on Tuuma B s.46 -81. Vinkkejä kokeeseen valmistautumiseen:\n- Kertaa opetuslaatikoita.\n- Tee tekemättömiä tehtäviä.\n- Laske jakson kertaus -sivuja.\n- Laske alueen vihkotehtäviä paperille tai päässälaskuna.\n- Tee Edukustannuksen digitehtäviä. Kirjautuminen tapahtuu Edukustannuksen sivuilla MPASSID:llä. Oppilas käyttää koulun sähköpostitunnustaan sekä salasanaansa kirjautumiseen.",
+      "vertailukelpoinen": true,
+      "kysyi": true,
+      "kysymykset": [
+        "Ketä kokeen matikan murtolukujakso koskee?"
+      ],
+      "vastattiin": true,
+      "toiminto": "tapahtuma",
+      "tapahtumia": 1,
+      "tapahtumamaara_oikein": true,
+      "portti_hylkasi": 0,
+      "portti_syyt": [],
+      "paiva_oikein": true,
+      "alku_oikein": true,
+      "otsikko": "Matikan koe (murtoluvut)",
+      "otsikko_jarkeva": true,
+      "henkilo_luokka": "oikein",
+      "henkilot_saadut": [
+        "Eero"
+      ],
+      "henkilot_odotetut": [
+        "Eero"
+      ],
+      "henkilo_varmuus": "paateltava",
+      "gold_alku": "2026-02-26",
+      "saatu_alku": "2026-02-26",
+      "ok": true,
+      "kesto_ms": 9718
+    },
+    {
+      "id": 22,
+      "kierros": 1,
+      "teksti": "La klo 12 pidetään Marjan kans palaveri",
+      "vertailukelpoinen": true,
+      "kysyi": true,
+      "kysymykset": [
+        "Ketä Marjan kans palaveri koskee?"
+      ],
+      "vastattiin": false,
+      "toiminto": "tapahtuma",
+      "tapahtumia": 1,
+      "tapahtumamaara_oikein": true,
+      "portti_hylkasi": 0,
+      "portti_syyt": [],
+      "paiva_oikein": true,
+      "alku_oikein": true,
+      "otsikko": "Marjan kans palaveri",
+      "otsikko_jarkeva": true,
+      "henkilo_luokka": "unclear-oikein",
+      "henkilot_saadut": [],
+      "henkilot_odotetut": [],
+      "henkilo_varmuus": "unclear",
+      "gold_alku": "2026-02-28T12:00",
+      "saatu_alku": "2026-02-28T12:00",
+      "ok": true,
+      "kesto_ms": 7609
+    },
+    {
+      "id": 22,
+      "kierros": 2,
+      "teksti": "La klo 12 pidetään Marjan kans palaveri",
+      "vertailukelpoinen": true,
+      "kysyi": true,
+      "kysymykset": [
+        "Ketä Marjan kans palaveri koskee?"
+      ],
+      "vastattiin": false,
+      "toiminto": "tapahtuma",
+      "tapahtumia": 1,
+      "tapahtumamaara_oikein": true,
+      "portti_hylkasi": 0,
+      "portti_syyt": [],
+      "paiva_oikein": true,
+      "alku_oikein": true,
+      "otsikko": "Marjan kans palaveri",
+      "otsikko_jarkeva": true,
+      "henkilo_luokka": "unclear-oikein",
+      "henkilot_saadut": [],
+      "henkilot_odotetut": [],
+      "henkilo_varmuus": "unclear",
+      "gold_alku": "2026-02-28T12:00",
+      "saatu_alku": "2026-02-28T12:00",
+      "ok": true,
+      "kesto_ms": 12890
+    },
+    {
+      "id": 22,
+      "kierros": 3,
+      "teksti": "La klo 12 pidetään Marjan kans palaveri",
+      "vertailukelpoinen": true,
+      "kysyi": true,
+      "kysymykset": [
+        "Ketä Marjan kans palaveri koskee?"
+      ],
+      "vastattiin": false,
+      "toiminto": "tapahtuma",
+      "tapahtumia": 1,
+      "tapahtumamaara_oikein": true,
+      "portti_hylkasi": 0,
+      "portti_syyt": [],
+      "paiva_oikein": false,
+      "alku_oikein": false,
+      "otsikko": "Marjan kans palaveri",
+      "otsikko_jarkeva": true,
+      "henkilo_luokka": "unclear-oikein",
+      "henkilot_saadut": [],
+      "henkilot_odotetut": [],
+      "henkilo_varmuus": "unclear",
+      "gold_alku": "2026-02-28T12:00",
+      "saatu_alku": "2026-03-28T12:00",
+      "ok": true,
+      "kesto_ms": 7643
+    },
+    {
+      "id": 25,
+      "kierros": 1,
+      "teksti": "Huomenna 10-15 makkaranpaistoa jäällä",
+      "vertailukelpoinen": true,
+      "kysyi": true,
+      "kysymykset": [
+        "Ketä huominen makkaranpaisto jäällä koskee?"
+      ],
+      "vastattiin": false,
+      "toiminto": "tapahtuma",
+      "tapahtumia": 1,
+      "tapahtumamaara_oikein": true,
+      "portti_hylkasi": 0,
+      "portti_syyt": [],
+      "paiva_oikein": true,
+      "alku_oikein": true,
+      "otsikko": "Makkaranpaisto jäällä",
+      "otsikko_jarkeva": true,
+      "henkilo_luokka": "unclear-oikein",
+      "henkilot_saadut": [],
+      "henkilot_odotetut": [],
+      "henkilo_varmuus": "unclear",
+      "gold_alku": "2026-03-06T10:00",
+      "saatu_alku": "2026-03-06T10:00",
+      "ok": true,
+      "kesto_ms": 8136
+    },
+    {
+      "id": 25,
+      "kierros": 2,
+      "teksti": "Huomenna 10-15 makkaranpaistoa jäällä",
+      "vertailukelpoinen": true,
+      "kysyi": true,
+      "kysymykset": [
+        "Ketä makkaranpaisto jäällä koskee?"
+      ],
+      "vastattiin": false,
+      "toiminto": "ei-mitaan",
+      "tapahtumia": 0,
+      "tapahtumamaara_oikein": false,
+      "portti_hylkasi": 0,
+      "portti_syyt": [],
+      "paiva_oikein": false,
+      "alku_oikein": false,
+      "otsikko": null,
+      "otsikko_jarkeva": false,
+      "henkilo_luokka": "unclear-oikein",
+      "henkilot_saadut": [],
+      "henkilot_odotetut": [],
+      "henkilo_varmuus": "unclear",
+      "gold_alku": "2026-03-06T10:00",
+      "saatu_alku": null,
+      "ok": true,
+      "kesto_ms": 6818
+    },
+    {
+      "id": 25,
+      "kierros": 3,
+      "teksti": "Huomenna 10-15 makkaranpaistoa jäällä",
+      "vertailukelpoinen": true,
+      "kysyi": true,
+      "kysymykset": [
+        "Ketä makkaranpaisto jäällä koskee?"
+      ],
+      "vastattiin": false,
+      "toiminto": "tapahtuma",
+      "tapahtumia": 1,
+      "tapahtumamaara_oikein": true,
+      "portti_hylkasi": 0,
+      "portti_syyt": [],
+      "paiva_oikein": true,
+      "alku_oikein": true,
+      "otsikko": "Makkaranpaisto jäällä",
+      "otsikko_jarkeva": true,
+      "henkilo_luokka": "unclear-oikein",
+      "henkilot_saadut": [],
+      "henkilot_odotetut": [],
+      "henkilo_varmuus": "unclear",
+      "gold_alku": "2026-03-06T10:00",
+      "saatu_alku": "2026-03-06T10:00",
+      "ok": true,
+      "kesto_ms": 7988
+    },
+    {
+      "id": 27,
+      "kierros": 1,
+      "teksti": "ti 31.3. klo 12 Nellin vasu",
+      "vertailukelpoinen": true,
+      "kysyi": false,
+      "kysymykset": [],
+      "vastattiin": false,
+      "toiminto": "tapahtuma",
+      "tapahtumia": 1,
+      "tapahtumamaara_oikein": true,
+      "portti_hylkasi": 0,
+      "portti_syyt": [],
+      "paiva_oikein": true,
+      "alku_oikein": true,
+      "otsikko": "Vasu",
+      "otsikko_jarkeva": true,
+      "henkilo_luokka": "oikein",
+      "henkilot_saadut": [
+        "Nelli"
+      ],
+      "henkilot_odotetut": [
+        "Nelli"
+      ],
+      "henkilo_varmuus": "eksplisiittinen",
+      "gold_alku": "2026-03-31T12:00",
+      "saatu_alku": "2026-03-31T12:00",
+      "ok": true,
+      "kesto_ms": 3890
+    },
+    {
+      "id": 27,
+      "kierros": 2,
+      "teksti": "ti 31.3. klo 12 Nellin vasu",
+      "vertailukelpoinen": true,
+      "kysyi": false,
+      "kysymykset": [],
+      "vastattiin": false,
+      "toiminto": "tapahtuma",
+      "tapahtumia": 1,
+      "tapahtumamaara_oikein": true,
+      "portti_hylkasi": 0,
+      "portti_syyt": [],
+      "paiva_oikein": true,
+      "alku_oikein": true,
+      "otsikko": "Vasu",
+      "otsikko_jarkeva": true,
+      "henkilo_luokka": "oikein",
+      "henkilot_saadut": [
+        "Nelli"
+      ],
+      "henkilot_odotetut": [
+        "Nelli"
+      ],
+      "henkilo_varmuus": "eksplisiittinen",
+      "gold_alku": "2026-03-31T12:00",
+      "saatu_alku": "2026-03-31T12:00",
+      "ok": true,
+      "kesto_ms": 2773
+    },
+    {
+      "id": 27,
+      "kierros": 3,
+      "teksti": "ti 31.3. klo 12 Nellin vasu",
+      "vertailukelpoinen": true,
+      "kysyi": false,
+      "kysymykset": [],
+      "vastattiin": false,
+      "toiminto": "tapahtuma",
+      "tapahtumia": 1,
+      "tapahtumamaara_oikein": true,
+      "portti_hylkasi": 0,
+      "portti_syyt": [],
+      "paiva_oikein": true,
+      "alku_oikein": true,
+      "otsikko": "Vasu",
+      "otsikko_jarkeva": true,
+      "henkilo_luokka": "oikein",
+      "henkilot_saadut": [
+        "Nelli"
+      ],
+      "henkilot_odotetut": [
+        "Nelli"
+      ],
+      "henkilo_varmuus": "eksplisiittinen",
+      "gold_alku": "2026-03-31T12:00",
+      "saatu_alku": "2026-03-31T12:00",
+      "ok": true,
+      "kesto_ms": 2773
+    },
+    {
+      "id": 30,
+      "kierros": 1,
+      "teksti": "Tiedoksi myös, että pääsiäisen jälkeen pe 10.4. on matikan koe (allekkainlaskua). Tarkemmat ohjeet tulevat Wilman Kokeet-osioon.  Eero",
+      "vertailukelpoinen": false,
+      "kysyi": false,
+      "kysymykset": [],
+      "vastattiin": false,
+      "toiminto": "tapahtuma",
+      "tapahtumia": 1,
+      "tapahtumamaara_oikein": true,
+      "portti_hylkasi": 0,
+      "portti_syyt": [],
+      "paiva_oikein": false,
+      "alku_oikein": false,
+      "otsikko": "Matikan koe (allekkainlaskua)",
+      "otsikko_jarkeva": true,
+      "henkilo_luokka": "oikein",
+      "henkilot_saadut": [
+        "Eero"
+      ],
+      "henkilot_odotetut": [
+        "Eero"
+      ],
+      "henkilo_varmuus": "eksplisiittinen",
+      "gold_alku": null,
+      "saatu_alku": "2026-04-10",
+      "ok": true,
+      "kesto_ms": 7406
+    },
+    {
+      "id": 30,
+      "kierros": 2,
+      "teksti": "Tiedoksi myös, että pääsiäisen jälkeen pe 10.4. on matikan koe (allekkainlaskua). Tarkemmat ohjeet tulevat Wilman Kokeet-osioon.  Eero",
+      "vertailukelpoinen": false,
+      "kysyi": false,
+      "kysymykset": [],
+      "vastattiin": false,
+      "toiminto": "tapahtuma",
+      "tapahtumia": 1,
+      "tapahtumamaara_oikein": true,
+      "portti_hylkasi": 0,
+      "portti_syyt": [],
+      "paiva_oikein": false,
+      "alku_oikein": false,
+      "otsikko": "Matikan koe (allekkainlaskua)",
+      "otsikko_jarkeva": true,
+      "henkilo_luokka": "oikein",
+      "henkilot_saadut": [
+        "Eero"
+      ],
+      "henkilot_odotetut": [
+        "Eero"
+      ],
+      "henkilo_varmuus": "eksplisiittinen",
+      "gold_alku": null,
+      "saatu_alku": "2026-04-10",
+      "ok": true,
+      "kesto_ms": 6571
+    },
+    {
+      "id": 30,
+      "kierros": 3,
+      "teksti": "Tiedoksi myös, että pääsiäisen jälkeen pe 10.4. on matikan koe (allekkainlaskua). Tarkemmat ohjeet tulevat Wilman Kokeet-osioon.  Eero",
+      "vertailukelpoinen": false,
+      "kysyi": false,
+      "kysymykset": [],
+      "vastattiin": false,
+      "toiminto": "tapahtuma",
+      "tapahtumia": 1,
+      "tapahtumamaara_oikein": true,
+      "portti_hylkasi": 0,
+      "portti_syyt": [],
+      "paiva_oikein": false,
+      "alku_oikein": false,
+      "otsikko": "Matikan koe (allekkainlaskua)",
+      "otsikko_jarkeva": true,
+      "henkilo_luokka": "oikein",
+      "henkilot_saadut": [
+        "Eero"
+      ],
+      "henkilot_odotetut": [
+        "Eero"
+      ],
+      "henkilo_varmuus": "eksplisiittinen",
+      "gold_alku": null,
+      "saatu_alku": "2026-04-10",
+      "ok": true,
+      "kesto_ms": 5017
+    },
+    {
+      "id": 33,
+      "kierros": 1,
+      "teksti": "Eero aloitti 16.4 kirjan lukemisen, tämä muistiin että tietää milloin lukenut loppuun",
+      "vertailukelpoinen": true,
+      "kysyi": false,
+      "kysymykset": [],
+      "vastattiin": false,
+      "toiminto": "tapahtuma",
+      "tapahtumia": 1,
+      "tapahtumamaara_oikein": true,
+      "portti_hylkasi": 0,
+      "portti_syyt": [],
+      "paiva_oikein": true,
+      "alku_oikein": true,
+      "otsikko": "Aloitti kirjan lukemisen",
+      "otsikko_jarkeva": true,
+      "henkilo_luokka": "oikein",
+      "henkilot_saadut": [
+        "Eero"
+      ],
+      "henkilot_odotetut": [
+        "Eero"
+      ],
+      "henkilo_varmuus": "eksplisiittinen",
+      "gold_alku": "2026-04-16",
+      "saatu_alku": "2026-04-16",
+      "ok": true,
+      "kesto_ms": 3185
+    },
+    {
+      "id": 33,
+      "kierros": 2,
+      "teksti": "Eero aloitti 16.4 kirjan lukemisen, tämä muistiin että tietää milloin lukenut loppuun",
+      "vertailukelpoinen": true,
+      "kysyi": false,
+      "kysymykset": [],
+      "vastattiin": false,
+      "toiminto": "tapahtuma",
+      "tapahtumia": 1,
+      "tapahtumamaara_oikein": true,
+      "portti_hylkasi": 0,
+      "portti_syyt": [],
+      "paiva_oikein": true,
+      "alku_oikein": true,
+      "otsikko": "Aloitti kirjan lukemisen",
+      "otsikko_jarkeva": true,
+      "henkilo_luokka": "oikein",
+      "henkilot_saadut": [
+        "Eero"
+      ],
+      "henkilot_odotetut": [
+        "Eero"
+      ],
+      "henkilo_varmuus": "eksplisiittinen",
+      "gold_alku": "2026-04-16",
+      "saatu_alku": "2026-04-16",
+      "ok": true,
+      "kesto_ms": 2615
+    },
+    {
+      "id": 33,
+      "kierros": 3,
+      "teksti": "Eero aloitti 16.4 kirjan lukemisen, tämä muistiin että tietää milloin lukenut loppuun",
+      "vertailukelpoinen": true,
+      "kysyi": false,
+      "kysymykset": [],
+      "vastattiin": false,
+      "toiminto": "tapahtuma",
+      "tapahtumia": 1,
+      "tapahtumamaara_oikein": true,
+      "portti_hylkasi": 0,
+      "portti_syyt": [],
+      "paiva_oikein": true,
+      "alku_oikein": true,
+      "otsikko": "Aloitti kirjan lukemisen",
+      "otsikko_jarkeva": true,
+      "henkilo_luokka": "oikein",
+      "henkilot_saadut": [
+        "Eero"
+      ],
+      "henkilot_odotetut": [
+        "Eero"
+      ],
+      "henkilo_varmuus": "eksplisiittinen",
+      "gold_alku": "2026-04-16",
+      "saatu_alku": "2026-04-16",
+      "ok": true,
+      "kesto_ms": 2543
+    },
+    {
+      "id": 34,
+      "kierros": 1,
+      "teksti": "Vietämme ensi viikon tiistaina 28.4. vappunaamiaisia. Vietämme aamupäivän sisällä vapputeemaisen tekemisen parissa. Lapset saavat tällöin pukeutua haluamaansa naamiaisasuun. Aatos",
+      "vertailukelpoinen": true,
+      "kysyi": false,
+      "kysymykset": [],
+      "vastattiin": false,
+      "toiminto": "tapahtuma",
+      "tapahtumia": 1,
+      "tapahtumamaara_oikein": true,
+      "portti_hylkasi": 0,
+      "portti_syyt": [],
+      "paiva_oikein": true,
+      "alku_oikein": true,
+      "otsikko": "Vappunaamiaiset",
+      "otsikko_jarkeva": true,
+      "henkilo_luokka": "oikein",
+      "henkilot_saadut": [
+        "Aatos"
+      ],
+      "henkilot_odotetut": [
+        "Aatos"
+      ],
+      "henkilo_varmuus": "eksplisiittinen",
+      "gold_alku": "2026-04-28",
+      "saatu_alku": "2026-04-28",
+      "ok": true,
+      "kesto_ms": 5404
+    },
+    {
+      "id": 34,
+      "kierros": 2,
+      "teksti": "Vietämme ensi viikon tiistaina 28.4. vappunaamiaisia. Vietämme aamupäivän sisällä vapputeemaisen tekemisen parissa. Lapset saavat tällöin pukeutua haluamaansa naamiaisasuun. Aatos",
+      "vertailukelpoinen": true,
+      "kysyi": false,
+      "kysymykset": [],
+      "vastattiin": false,
+      "toiminto": "tapahtuma",
+      "tapahtumia": 1,
+      "tapahtumamaara_oikein": true,
+      "portti_hylkasi": 0,
+      "portti_syyt": [],
+      "paiva_oikein": true,
+      "alku_oikein": true,
+      "otsikko": "Vappunaamiaiset",
+      "otsikko_jarkeva": true,
+      "henkilo_luokka": "oikein",
+      "henkilot_saadut": [
+        "Aatos"
+      ],
+      "henkilot_odotetut": [
+        "Aatos"
+      ],
+      "henkilo_varmuus": "eksplisiittinen",
+      "gold_alku": "2026-04-28",
+      "saatu_alku": "2026-04-28",
+      "ok": true,
+      "kesto_ms": 6125
+    },
+    {
+      "id": 34,
+      "kierros": 3,
+      "teksti": "Vietämme ensi viikon tiistaina 28.4. vappunaamiaisia. Vietämme aamupäivän sisällä vapputeemaisen tekemisen parissa. Lapset saavat tällöin pukeutua haluamaansa naamiaisasuun. Aatos",
+      "vertailukelpoinen": true,
+      "kysyi": false,
+      "kysymykset": [],
+      "vastattiin": false,
+      "toiminto": "tapahtuma",
+      "tapahtumia": 1,
+      "tapahtumamaara_oikein": true,
+      "portti_hylkasi": 0,
+      "portti_syyt": [],
+      "paiva_oikein": true,
+      "alku_oikein": true,
+      "otsikko": "Vappunaamiaiset",
+      "otsikko_jarkeva": true,
+      "henkilo_luokka": "vaara",
+      "henkilot_saadut": [
+        "Aatos",
+        "Nelli"
+      ],
+      "henkilot_odotetut": [
+        "Aatos"
+      ],
+      "henkilo_varmuus": "eksplisiittinen",
+      "gold_alku": "2026-04-28",
+      "saatu_alku": "2026-04-28",
+      "ok": true,
+      "kesto_ms": 6381
+    },
+    {
+      "id": 35,
+      "kierros": 1,
+      "teksti": "You received a new message in Wilma:\nHeadline: Vappubuffet torstaina 30.4.\nSent: 27.4.2026 at 10:24\n\nTervetuloa torstaina vappubuffettiin!\n\nBuffetin järjestävät 5A ja 5B -luokat ja siellä myydään suolaisia sekä makeita herkkuja.\n\nMyyjäisissä mahdollisuus osallistua myös onnenpyörään sekä arvontaan.\n\nOtattehan mukaan omaa rahaa.\n\nVilhon tapaus",
+      "vertailukelpoinen": false,
+      "kysyi": false,
+      "kysymykset": [],
+      "vastattiin": false,
+      "toiminto": "tapahtuma",
+      "tapahtumia": 1,
+      "tapahtumamaara_oikein": true,
+      "portti_hylkasi": 0,
+      "portti_syyt": [],
+      "paiva_oikein": false,
+      "alku_oikein": false,
+      "otsikko": "Vappubuffet",
+      "otsikko_jarkeva": true,
+      "henkilo_luokka": "oikein",
+      "henkilot_saadut": [
+        "Eero"
+      ],
+      "henkilot_odotetut": [
+        "Eero"
+      ],
+      "henkilo_varmuus": "eksplisiittinen",
+      "gold_alku": null,
+      "saatu_alku": "2026-04-30",
+      "ok": true,
+      "kesto_ms": 9705
+    },
+    {
+      "id": 35,
+      "kierros": 2,
+      "teksti": "You received a new message in Wilma:\nHeadline: Vappubuffet torstaina 30.4.\nSent: 27.4.2026 at 10:24\n\nTervetuloa torstaina vappubuffettiin!\n\nBuffetin järjestävät 5A ja 5B -luokat ja siellä myydään suolaisia sekä makeita herkkuja.\n\nMyyjäisissä mahdollisuus osallistua myös onnenpyörään sekä arvontaan.\n\nOtattehan mukaan omaa rahaa.\n\nVilhon tapaus",
+      "vertailukelpoinen": false,
+      "kysyi": false,
+      "kysymykset": [],
+      "vastattiin": false,
+      "toiminto": "tapahtuma",
+      "tapahtumia": 1,
+      "tapahtumamaara_oikein": true,
+      "portti_hylkasi": 0,
+      "portti_syyt": [],
+      "paiva_oikein": false,
+      "alku_oikein": false,
+      "otsikko": "Vappubuffet",
+      "otsikko_jarkeva": true,
+      "henkilo_luokka": "oikein",
+      "henkilot_saadut": [
+        "Eero"
+      ],
+      "henkilot_odotetut": [
+        "Eero"
+      ],
+      "henkilo_varmuus": "eksplisiittinen",
+      "gold_alku": null,
+      "saatu_alku": "2026-04-30",
+      "ok": true,
+      "kesto_ms": 8248
+    },
+    {
+      "id": 35,
+      "kierros": 3,
+      "teksti": "You received a new message in Wilma:\nHeadline: Vappubuffet torstaina 30.4.\nSent: 27.4.2026 at 10:24\n\nTervetuloa torstaina vappubuffettiin!\n\nBuffetin järjestävät 5A ja 5B -luokat ja siellä myydään suolaisia sekä makeita herkkuja.\n\nMyyjäisissä mahdollisuus osallistua myös onnenpyörään sekä arvontaan.\n\nOtattehan mukaan omaa rahaa.\n\nVilhon tapaus",
+      "vertailukelpoinen": false,
+      "kysyi": false,
+      "kysymykset": [],
+      "vastattiin": false,
+      "toiminto": "tapahtuma",
+      "tapahtumia": 1,
+      "tapahtumamaara_oikein": true,
+      "portti_hylkasi": 0,
+      "portti_syyt": [],
+      "paiva_oikein": false,
+      "alku_oikein": false,
+      "otsikko": "Vappubuffet",
+      "otsikko_jarkeva": true,
+      "henkilo_luokka": "oikein",
+      "henkilot_saadut": [
+        "Eero"
+      ],
+      "henkilot_odotetut": [
+        "Eero"
+      ],
+      "henkilo_varmuus": "eksplisiittinen",
+      "gold_alku": null,
+      "saatu_alku": "2026-04-30",
+      "ok": true,
+      "kesto_ms": 7705
+    },
+    {
+      "id": 37,
+      "kierros": 1,
+      "teksti": "Olette Tervetulleita keskustelemaan kahvikupposen äärelle Havukallion päiväkodlla toimintakauteen 2026-2027 liittyvistä muutoksista.\nKahvit nautitaan torstaina 21.5. klo 7.30-9.00 välisenä aikana henkilökunnan kahvihuoneessa.",
+      "vertailukelpoinen": true,
+      "kysyi": false,
+      "kysymykset": [],
+      "vastattiin": false,
+      "toiminto": "tapahtuma",
+      "tapahtumia": 1,
+      "tapahtumamaara_oikein": true,
+      "portti_hylkasi": 0,
+      "portti_syyt": [],
+      "paiva_oikein": true,
+      "alku_oikein": true,
+      "otsikko": "Kahvit Havukallion päiväkodilla",
+      "otsikko_jarkeva": true,
+      "henkilo_luokka": "oikein",
+      "henkilot_saadut": [
+        "Aatos",
+        "Nelli"
+      ],
+      "henkilot_odotetut": [
+        "Aatos",
+        "Nelli"
+      ],
+      "henkilo_varmuus": "paateltava",
+      "gold_alku": "2026-05-21T07:30",
+      "saatu_alku": "2026-05-21T07:30",
+      "ok": true,
+      "kesto_ms": 7122
+    },
+    {
+      "id": 37,
+      "kierros": 2,
+      "teksti": "Olette Tervetulleita keskustelemaan kahvikupposen äärelle Havukallion päiväkodlla toimintakauteen 2026-2027 liittyvistä muutoksista.\nKahvit nautitaan torstaina 21.5. klo 7.30-9.00 välisenä aikana henkilökunnan kahvihuoneessa.",
+      "vertailukelpoinen": true,
+      "kysyi": false,
+      "kysymykset": [],
+      "vastattiin": false,
+      "toiminto": "tapahtuma",
+      "tapahtumia": 1,
+      "tapahtumamaara_oikein": true,
+      "portti_hylkasi": 0,
+      "portti_syyt": [],
+      "paiva_oikein": true,
+      "alku_oikein": true,
+      "otsikko": "Kahvit päiväkodilla",
+      "otsikko_jarkeva": true,
+      "henkilo_luokka": "oikein",
+      "henkilot_saadut": [
+        "Aatos",
+        "Nelli"
+      ],
+      "henkilot_odotetut": [
+        "Aatos",
+        "Nelli"
+      ],
+      "henkilo_varmuus": "paateltava",
+      "gold_alku": "2026-05-21T07:30",
+      "saatu_alku": "2026-05-21T07:30",
+      "ok": true,
+      "kesto_ms": 5481
+    },
+    {
+      "id": 37,
+      "kierros": 3,
+      "teksti": "Olette Tervetulleita keskustelemaan kahvikupposen äärelle Havukallion päiväkodlla toimintakauteen 2026-2027 liittyvistä muutoksista.\nKahvit nautitaan torstaina 21.5. klo 7.30-9.00 välisenä aikana henkilökunnan kahvihuoneessa.",
+      "vertailukelpoinen": true,
+      "kysyi": false,
+      "kysymykset": [],
+      "vastattiin": false,
+      "toiminto": "tapahtuma",
+      "tapahtumia": 1,
+      "tapahtumamaara_oikein": true,
+      "portti_hylkasi": 0,
+      "portti_syyt": [],
+      "paiva_oikein": true,
+      "alku_oikein": true,
+      "otsikko": "Kahvit päiväkodilla",
+      "otsikko_jarkeva": true,
+      "henkilo_luokka": "vaara",
+      "henkilot_saadut": [
+        "Sanna"
+      ],
+      "henkilot_odotetut": [
+        "Aatos",
+        "Nelli"
+      ],
+      "henkilo_varmuus": "paateltava",
+      "gold_alku": "2026-05-21T07:30",
+      "saatu_alku": "2026-05-21T07:30",
+      "ok": true,
+      "kesto_ms": 4571
+    }
+  ]
+}

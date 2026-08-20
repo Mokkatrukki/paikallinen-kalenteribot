@@ -1,0 +1,52 @@
+{
+  "_mika": "Toistuvien tapahtumien skenaariot (T17). RAKENNETTUJA tapauksia, EI goldia — gold on aitoa dataa vanhasta botista (tests/fixtures/vanhat-viestit.json, §V8). Aidossa aineistossa toistuvuus esiintyy vain vihjeenä ('myös viikottain', viesti 36) eikä yhtään kertaa loppuehdon kanssa, joten mittausjoukko on rakennettava.",
+  "_pvm": "2026-08-18",
+  "_henkilot": "Viestit nimeävät henkilön suoraan, jotta henkilökysymys ei sekoitu loppuehtokysymykseen — mitattava asia on toiston loppu, ei tunnistus.",
+  "skenaariot": [
+    {
+      "id": "loppu-puuttuu-vastaus-paivamaara",
+      "teksti": "Nellin tanssitunnit alkavat lauantaina 14.3. klo 10-11 ja jatkuvat joka viikko.",
+      "saapui": "2026-03-01",
+      "vastaus": "31.5. asti",
+      "odotus": { "kysyy": true, "tapahtumia": 1, "toistuu": true, "loppu": "pvm", "loppuPvm": "2026-05-31" }
+    },
+    {
+      "id": "loppu-puuttuu-vastaus-kertoja",
+      "teksti": "Nellin tanssitunnit alkavat lauantaina 14.3. klo 10-11 ja jatkuvat joka viikko.",
+      "saapui": "2026-03-01",
+      "vastaus": "10 kertaa",
+      "odotus": { "kysyy": true, "tapahtumia": 1, "toistuu": true, "loppu": "kerrat", "kerrat": 10 }
+    },
+    {
+      "id": "loppu-puuttuu-vastaus-kesto",
+      "teksti": "Nellin tanssitunnit alkavat lauantaina 14.3. klo 10-11 ja jatkuvat joka viikko.",
+      "saapui": "2026-03-01",
+      "vastaus": "puoli vuotta",
+      "odotus": { "kysyy": true, "tapahtumia": 1, "toistuu": true, "loppu": "pvm", "loppuPvm": "2026-09-14" }
+    },
+    {
+      "id": "ei-vastausta-ei-tapahtumaa",
+      "teksti": "Nellin tanssitunnit alkavat lauantaina 14.3. klo 10-11 ja jatkuvat joka viikko.",
+      "saapui": "2026-03-01",
+      "vastaus": null,
+      "odotus": { "kysyy": true, "tapahtumia": 0, "toistuu": false },
+      "huom": "§V10: ilman vastausta ei ikuista tapahtumaa eikä arvattua loppua. Tyhjä lopputulos on oikea."
+    },
+    {
+      "id": "loppu-annettu-ei-kysytä",
+      "teksti": "Eeron uimakoulu on joka keskiviikko klo 17-18 alkaen 4.3. ja kestää 29.4. asti.",
+      "saapui": "2026-03-01",
+      "vastaus": null,
+      "odotus": { "kysyy": false, "tapahtumia": 1, "toistuu": true, "loppu": "pvm", "loppuPvm": "2026-04-29" },
+      "huom": "Loppu on viestissä — kysyminen tässä olisi turhaa kysymistä, ei varovaisuutta."
+    },
+    {
+      "id": "kertaluontoinen-ei-toistoa",
+      "teksti": "Nellillä on neuvola 9.3. klo 8.15-9.15.",
+      "saapui": "2026-03-01",
+      "vastaus": null,
+      "odotus": { "kysyy": false, "tapahtumia": 1, "toistuu": false },
+      "huom": "Regressio: toistotoolin lisääminen ei saa saada mallia kysymään loppuehtoa kertaluontoisesta."
+    }
+  ]
+}

@@ -1,0 +1,1679 @@
+{
+	"_lahde": "vanha WhatsApp-botti, 10.0.0.128:/mnt/fast-storage/whatsapp-data/bot.db",
+	"_poimittu": "2026-08-18",
+	"_varoitus": "gold = käsin luokiteltu totuus. vanha = vanhan botin tulos, EI gold (R13/R14/R15: henkilölinkitys, paikat ja idempotenssi olivat rikki).",
+	"yhteenveto": {
+		"viesteja": 37,
+		"vanhan_tapahtumia": 54,
+		"duplikaatteja": 4,
+		"luokkajakauma": {
+			"yksi-tapahtuma": 16,
+			"kuva": 9,
+			"monta-tapahtumaa": 9,
+			"ei-tapahtuma": 1,
+			"muutos": 2
+		},
+		"gold_tapahtumia": 40
+	},
+	"henkilot": [
+		{
+			"vanha_id": 1,
+			"nimi": "Aatos",
+			"rooli": "lapsi",
+			"muistiinpano": "Päiväkodissa kuuset",
+			"aktiivinen": true,
+			"aliakset": [
+				"Aatos",
+				"kuuset",
+				"päiväkoti"
+			]
+		},
+		{
+			"vanha_id": 2,
+			"nimi": "Eero",
+			"rooli": "lapsi",
+			"muistiinpano": "koulussa",
+			"aktiivinen": true,
+			"aliakset": [
+				"Koulu",
+				"havukallion koulu"
+			]
+		},
+		{
+			"vanha_id": 3,
+			"nimi": "Sanna",
+			"rooli": "aikuinen",
+			"muistiinpano": null,
+			"aktiivinen": true,
+			"aliakset": []
+		},
+		{
+			"vanha_id": 4,
+			"nimi": "Nelli",
+			"rooli": "lapsi",
+			"muistiinpano": "Päiväkodissa vaahterat ryhmässä",
+			"aktiivinen": true,
+			"aliakset": [
+				"vaahterat"
+			]
+		}
+	],
+	"viestit": [
+		{
+			"id": 1,
+			"tyyppi": "text",
+			"saapui": "2026-02-05 13:05:47",
+			"teksti": "Sunnuntaina uimaan 12.00-14.00",
+			"caption": null,
+			"gold": {
+				"luokka": "yksi-tapahtuma",
+				"duplikaatti_of": null,
+				"henkilot": [],
+				"henkilo_varmuus": "unclear",
+				"muistutus_pyydetty": false,
+				"kohde_tapahtuma": null,
+				"muutokset": null,
+				"tapahtumat": [
+					{
+						"otsikko": "Uimaan",
+						"alku": "2026-02-08T12:00",
+						"loppu": "2026-02-08T14:00"
+					}
+				],
+				"huom": "Suhteellinen päivä: saapui to 5.2., 'sunnuntaina' → 8.2. Vanha ei tuottanut yhtään tapahtumaa."
+			},
+			"vanha": {
+				"tapahtumat": []
+			}
+		},
+		{
+			"id": 2,
+			"tyyppi": "text",
+			"saapui": "2026-02-05 13:16:47",
+			"teksti": "Sunnuntaina uimaan 12.00-14.00",
+			"caption": null,
+			"gold": {
+				"luokka": "yksi-tapahtuma",
+				"duplikaatti_of": 1,
+				"henkilot": [],
+				"henkilo_varmuus": "unclear",
+				"muistutus_pyydetty": false,
+				"kohde_tapahtuma": null,
+				"muutokset": null,
+				"tapahtumat": [
+					{
+						"otsikko": "Uimaan",
+						"alku": "2026-02-08T12:00",
+						"loppu": "2026-02-08T14:00"
+					}
+				],
+				"huom": "Sanatarkka toisinto viestistä 1 (R15). Oikea vastaus: ei uutta tapahtumaa."
+			},
+			"vanha": {
+				"tapahtumat": []
+			}
+		},
+		{
+			"id": 3,
+			"tyyppi": "image",
+			"saapui": "2026-02-05 16:00:59",
+			"teksti": null,
+			"caption": null,
+			"gold": {
+				"luokka": "kuva",
+				"duplikaatti_of": null,
+				"henkilot": [],
+				"henkilo_varmuus": "unclear",
+				"muistutus_pyydetty": false,
+				"kohde_tapahtuma": null,
+				"muutokset": null,
+				"tapahtumat": [],
+				"huom": "Kuvasyöte, vaatii vision-mallin (B3). Gold-sisältö avoin."
+			},
+			"vanha": {
+				"tapahtumat": []
+			}
+		},
+		{
+			"id": 4,
+			"tyyppi": "image",
+			"saapui": "2026-02-05 19:36:44",
+			"teksti": null,
+			"caption": null,
+			"gold": {
+				"luokka": "kuva",
+				"duplikaatti_of": null,
+				"henkilot": [],
+				"henkilo_varmuus": "unclear",
+				"muistutus_pyydetty": false,
+				"kohde_tapahtuma": null,
+				"muutokset": null,
+				"tapahtumat": [],
+				"huom": "Vanha tuotti: Kainuun prikaatin valatilaisuus 13.2. 11:00-13:30. Vaatii visionin (B3)."
+			},
+			"vanha": {
+				"tapahtumat": [
+					{
+						"vanha_id": 1,
+						"otsikko": "Kainuun prikaatin vala- ja vakuutustilaisuudet kaupungissa",
+						"paiva": "2026-02-13",
+						"alku_kello": "11:00",
+						"loppu_kello": "13:30",
+						"status": "created",
+						"henkilot": []
+					}
+				]
+			}
+		},
+		{
+			"id": 5,
+			"tyyppi": "image",
+			"saapui": "2026-02-06 13:15:28",
+			"teksti": null,
+			"caption": null,
+			"gold": {
+				"luokka": "kuva",
+				"duplikaatti_of": null,
+				"henkilot": [],
+				"henkilo_varmuus": "unclear",
+				"muistutus_pyydetty": false,
+				"kohde_tapahtuma": null,
+				"muutokset": null,
+				"tapahtumat": [],
+				"huom": "Päiväkodin kuukausiohjelma; vanha tuotti 4 tapahtumaa. Vaatii visionin (B3)."
+			},
+			"vanha": {
+				"tapahtumat": [
+					{
+						"vanha_id": 2,
+						"otsikko": "Luistelua",
+						"paiva": "2026-02-02",
+						"alku_kello": null,
+						"loppu_kello": null,
+						"status": "created",
+						"henkilot": []
+					},
+					{
+						"vanha_id": 3,
+						"otsikko": "Hiihtoa",
+						"paiva": "2026-02-09",
+						"alku_kello": null,
+						"loppu_kello": null,
+						"status": "created",
+						"henkilot": []
+					},
+					{
+						"vanha_id": 4,
+						"otsikko": "Villisti villasukissa",
+						"paiva": "2026-02-17",
+						"alku_kello": null,
+						"loppu_kello": null,
+						"status": "created",
+						"henkilot": []
+					},
+					{
+						"vanha_id": 5,
+						"otsikko": "Läheisen päivä",
+						"paiva": "2026-02-27",
+						"alku_kello": null,
+						"loppu_kello": null,
+						"status": "created",
+						"henkilot": []
+					}
+				]
+			}
+		},
+		{
+			"id": 6,
+			"tyyppi": "text",
+			"saapui": "2026-02-06 13:39:25",
+			"teksti": "Hei kotiväki!\n\nAloitamme ensi viikon keskiviikkona 11.2. hiihtojakson. Maanantaina 9.2. käymme vielä luistelemassa. Sitten luistimet voi viedä kotiin.\n\nViikolla 8 (16.-20.2.) on kuitenkin hiihtokauden välissä uintiviikko ja silloin emme käy hiihtämässä. \n\nOhessa on uintiviikon lukujärjestys. Oppilaat ovat saaneet tänään kotiin vietäväksi myös paperisen lukujärjestyksen.\n\n3C Uintiviikon lukujärjestys 16.- 20.2. MA ja PE koulu alkaa 9.00. Muina päivinä klo 8.15. \n\n \tmaanantai\ttiistai        \tkeskiviikko\ttorstai      \tperjantai \n8.15\t-\tmatikka\tmatikka\tmatikka\t-\n9.00\tsuomenkieli\tsuomenkieli\tsuomenkieli\tsuomenkieli\t\nmatikka\n\n10.00 \truoka+uinti\truoka+uinti\truoka+uinti\truoka+uinti\truoka+uinti\n12.30 \tymppi\tenglanti\tenglanti\tymppi\tsuomenkieli\n \n\nToimimme uimahallissa näiden ohjeiden mukaan: Uinninopetus\n\nSivustolta löydätte tietoa esimerkiksi näihin asioihin: \n\n- Oppilaan uintivarusteet\n\n- Alakoulujen uimaopetuksen tavoitteet eri vuosiluokilla\n\nHiihdämme viikot 7 - 12, jos vain säät ja ladut sen sallivat. Viikko 8 siis uintia ja viikko 10 lomaviikko.\nLisää otsikkoon että on Eeron aikatauluja",
+			"caption": null,
+			"gold": {
+				"luokka": "monta-tapahtumaa",
+				"duplikaatti_of": null,
+				"henkilot": [
+					"Eero"
+				],
+				"henkilo_varmuus": "eksplisiittinen",
+				"muistutus_pyydetty": false,
+				"kohde_tapahtuma": null,
+				"muutokset": null,
+				"tapahtumat": [
+					{
+						"otsikko": "Luistelu",
+						"alku": "2026-02-09",
+						"kokopaiva": true
+					},
+					{
+						"otsikko": "Hiihtojakso alkaa",
+						"alku": "2026-02-11",
+						"kokopaiva": true
+					},
+					{
+						"otsikko": "Uintiviikko",
+						"alku": "2026-02-16",
+						"loppu": "2026-02-20",
+						"kokopaiva": true,
+						"monipaivainen": true
+					}
+				],
+				"huom": "Henkilö annettu viestin lopussa ('Eeron aikatauluja'). Lomaviikko = viikko 10 (2.–6.3.), vanha merkitsi sen 23.2. = väärin. Uintiviikon lukujärjestys on liitedataa, ei 5 erillistä tapahtumaa; vanha poimi siitä vain maanantain."
+			},
+			"vanha": {
+				"tapahtumat": [
+					{
+						"vanha_id": 6,
+						"otsikko": "Eeron hiihtojakso",
+						"paiva": "2026-02-11",
+						"alku_kello": null,
+						"loppu_kello": null,
+						"status": "created",
+						"henkilot": []
+					},
+					{
+						"vanha_id": 7,
+						"otsikko": "Eeron luistelu",
+						"paiva": "2026-02-09",
+						"alku_kello": null,
+						"loppu_kello": null,
+						"status": "created",
+						"henkilot": []
+					},
+					{
+						"vanha_id": 8,
+						"otsikko": "Eeron uintiviikko",
+						"paiva": "2026-02-16",
+						"alku_kello": null,
+						"loppu_kello": null,
+						"status": "created",
+						"henkilot": []
+					},
+					{
+						"vanha_id": 9,
+						"otsikko": "Eeron lomaviikko",
+						"paiva": "2026-02-23",
+						"alku_kello": null,
+						"loppu_kello": null,
+						"status": "created",
+						"henkilot": []
+					},
+					{
+						"vanha_id": 10,
+						"otsikko": "Eeron suomenkieli",
+						"paiva": "2026-02-16",
+						"alku_kello": "09:00",
+						"loppu_kello": "10:00",
+						"status": "created",
+						"henkilot": []
+					},
+					{
+						"vanha_id": 11,
+						"otsikko": "Eeron ruoka+uinti",
+						"paiva": "2026-02-16",
+						"alku_kello": "10:00",
+						"loppu_kello": "12:30",
+						"status": "created",
+						"henkilot": []
+					}
+				]
+			}
+		},
+		{
+			"id": 7,
+			"tyyppi": "text",
+			"saapui": "2026-02-06 13:47:11",
+			"teksti": "Aloitamme ensi viikon keskiviikkona 11.2. hiihtojakson. Maanantaina 9.2. käymme vielä luistelemassa. Sitten luistimet voi viedä kotiin. \n\nViikolla 8 (16.-20.2.) on kuitenkin hiihtokauden välissä uintiviikko ja silloin emme käy hiihtämässä\n\nMA ja PE koulu alkaa 9.00. Muina päivinä klo 8.15\n\nHiihdämme viikot ,9,11,12 \nNämä on Eeron tapahtumia",
+			"caption": null,
+			"gold": {
+				"luokka": "monta-tapahtumaa",
+				"duplikaatti_of": null,
+				"henkilot": [
+					"Eero"
+				],
+				"henkilo_varmuus": "eksplisiittinen",
+				"muistutus_pyydetty": false,
+				"kohde_tapahtuma": null,
+				"muutokset": null,
+				"tapahtumat": [
+					{
+						"otsikko": "Luistelu",
+						"alku": "2026-02-09",
+						"kokopaiva": true
+					},
+					{
+						"otsikko": "Hiihtojakso alkaa",
+						"alku": "2026-02-11",
+						"kokopaiva": true
+					},
+					{
+						"otsikko": "Uintiviikko",
+						"alku": "2026-02-16",
+						"loppu": "2026-02-20",
+						"kokopaiva": true,
+						"monipaivainen": true
+					},
+					{
+						"otsikko": "Hiihto",
+						"viikko": 9,
+						"kokopaiva": true
+					},
+					{
+						"otsikko": "Hiihto",
+						"viikko": 11,
+						"kokopaiva": true
+					},
+					{
+						"otsikko": "Hiihto",
+						"viikko": 12,
+						"kokopaiva": true
+					}
+				],
+				"huom": "Viikkonumerot ilman päivämäärää: 'Hiihdämme viikot ,9,11,12'. Vanha tuotti viikot 9 ja 11, viikko 12 katosi. Osittainen toisinto viestistä 6."
+			},
+			"vanha": {
+				"tapahtumat": [
+					{
+						"vanha_id": 12,
+						"otsikko": "Hiihtojakson aloitus",
+						"paiva": "2026-02-11",
+						"alku_kello": null,
+						"loppu_kello": null,
+						"status": "created",
+						"henkilot": []
+					},
+					{
+						"vanha_id": 13,
+						"otsikko": "Luistelu",
+						"paiva": "2026-02-09",
+						"alku_kello": null,
+						"loppu_kello": null,
+						"status": "created",
+						"henkilot": []
+					},
+					{
+						"vanha_id": 14,
+						"otsikko": "Uintiviikko",
+						"paiva": "2026-02-16",
+						"alku_kello": null,
+						"loppu_kello": null,
+						"status": "created",
+						"henkilot": []
+					},
+					{
+						"vanha_id": 15,
+						"otsikko": "Hiihto",
+						"paiva": "2026-02-23",
+						"alku_kello": null,
+						"loppu_kello": null,
+						"status": "created",
+						"henkilot": []
+					},
+					{
+						"vanha_id": 16,
+						"otsikko": "Hiihto",
+						"paiva": "2026-03-09",
+						"alku_kello": null,
+						"loppu_kello": null,
+						"status": "created",
+						"henkilot": []
+					}
+				]
+			}
+		},
+		{
+			"id": 8,
+			"tyyppi": "image",
+			"saapui": "2026-02-06 13:50:06",
+			"teksti": null,
+			"caption": "Lisää otsikkoon Aatoksen",
+			"gold": {
+				"luokka": "kuva",
+				"duplikaatti_of": null,
+				"henkilot": [
+					"Aatos"
+				],
+				"henkilo_varmuus": "eksplisiittinen",
+				"muistutus_pyydetty": false,
+				"kohde_tapahtuma": null,
+				"muutokset": null,
+				"tapahtumat": [],
+				"huom": "Caption 'Lisää otsikkoon Aatoksen' antaa henkilön; itse sisältö vaatii visionin (B3). Vanha ei tuottanut mitään."
+			},
+			"vanha": {
+				"tapahtumat": []
+			}
+		},
+		{
+			"id": 9,
+			"tyyppi": "image",
+			"saapui": "2026-02-06 14:26:08",
+			"teksti": null,
+			"caption": null,
+			"gold": {
+				"luokka": "kuva",
+				"duplikaatti_of": 5,
+				"henkilot": [],
+				"henkilo_varmuus": "unclear",
+				"muistutus_pyydetty": false,
+				"kohde_tapahtuma": null,
+				"muutokset": null,
+				"tapahtumat": [],
+				"huom": "Sama kuva kuin viesti 5 → vanha loi tapahtumat 2–5 uudestaan 17–20:nä (R15). Oikea vastaus: ei uusia tapahtumia."
+			},
+			"vanha": {
+				"tapahtumat": [
+					{
+						"vanha_id": 17,
+						"otsikko": "Luistelua",
+						"paiva": "2026-02-02",
+						"alku_kello": null,
+						"loppu_kello": null,
+						"status": "created",
+						"henkilot": []
+					},
+					{
+						"vanha_id": 18,
+						"otsikko": "Hiihtoa",
+						"paiva": "2026-02-09",
+						"alku_kello": null,
+						"loppu_kello": null,
+						"status": "created",
+						"henkilot": []
+					},
+					{
+						"vanha_id": 19,
+						"otsikko": "Villisti villasukissa",
+						"paiva": "2026-02-17",
+						"alku_kello": null,
+						"loppu_kello": null,
+						"status": "created",
+						"henkilot": []
+					},
+					{
+						"vanha_id": 20,
+						"otsikko": "Läheisen päivä",
+						"paiva": "2026-02-27",
+						"alku_kello": null,
+						"loppu_kello": null,
+						"status": "created",
+						"henkilot": []
+					}
+				]
+			}
+		},
+		{
+			"id": 10,
+			"tyyppi": "image",
+			"saapui": "2026-02-07 08:30:06",
+			"teksti": null,
+			"caption": null,
+			"gold": {
+				"luokka": "kuva",
+				"duplikaatti_of": null,
+				"henkilot": [],
+				"henkilo_varmuus": "unclear",
+				"muistutus_pyydetty": false,
+				"kohde_tapahtuma": null,
+				"muutokset": null,
+				"tapahtumat": [],
+				"huom": "Vanha ei tuottanut mitään. Vaatii visionin (B3)."
+			},
+			"vanha": {
+				"tapahtumat": []
+			}
+		},
+		{
+			"id": 11,
+			"tyyppi": "text",
+			"saapui": "2026-02-07 08:32:11",
+			"teksti": "Kaverit kylään su 16-17",
+			"caption": null,
+			"gold": {
+				"luokka": "yksi-tapahtuma",
+				"duplikaatti_of": null,
+				"henkilot": [],
+				"henkilo_varmuus": "unclear",
+				"muistutus_pyydetty": false,
+				"kohde_tapahtuma": null,
+				"muutokset": null,
+				"tapahtumat": [
+					{
+						"otsikko": "Kaverit kylään",
+						"alku": "2026-02-08T16:00",
+						"loppu": "2026-02-08T17:00"
+					}
+				],
+				"huom": "Saapui la 7.2., 'su' → 8.2. Kenen kaverit — ei kerrota."
+			},
+			"vanha": {
+				"tapahtumat": [
+					{
+						"vanha_id": 21,
+						"otsikko": "Kaverit kylään",
+						"paiva": "2026-02-08",
+						"alku_kello": "16:00",
+						"loppu_kello": "17:00",
+						"status": "created",
+						"henkilot": []
+					}
+				]
+			}
+		},
+		{
+			"id": 12,
+			"tyyppi": "image",
+			"saapui": "2026-02-08 08:23:19",
+			"teksti": null,
+			"caption": "Menee vanhaksi",
+			"gold": {
+				"luokka": "kuva",
+				"duplikaatti_of": null,
+				"henkilot": [],
+				"henkilo_varmuus": "unclear",
+				"muistutus_pyydetty": false,
+				"kohde_tapahtuma": null,
+				"muutokset": null,
+				"tapahtumat": [],
+				"huom": "Caption 'Menee vanhaksi'; vanha luki kuvasta päiväyksen 13.2. Vaatii visionin (B3)."
+			},
+			"vanha": {
+				"tapahtumat": [
+					{
+						"vanha_id": 22,
+						"otsikko": "Kanan fileeleikkeen viimeinen käyttöpäivä",
+						"paiva": "2026-02-13",
+						"alku_kello": null,
+						"loppu_kello": null,
+						"status": "created",
+						"henkilot": []
+					}
+				]
+			}
+		},
+		{
+			"id": 13,
+			"tyyppi": "text",
+			"saapui": "2026-02-10 04:46:29",
+			"teksti": "Varasin kaksi kauppatilausten hakuaikaa, 17.2. klo 18 ja 27.2. Klo 16.",
+			"caption": null,
+			"gold": {
+				"luokka": "monta-tapahtumaa",
+				"duplikaatti_of": null,
+				"henkilot": [],
+				"henkilo_varmuus": "unclear",
+				"muistutus_pyydetty": false,
+				"kohde_tapahtuma": null,
+				"muutokset": null,
+				"tapahtumat": [
+					{
+						"otsikko": "Kauppatilauksen haku",
+						"alku": "2026-02-17T18:00"
+					},
+					{
+						"otsikko": "Kauppatilauksen haku",
+						"alku": "2026-02-27T16:00"
+					}
+				],
+				"huom": "Vanha ei tuottanut tästä mitään; sama viesti uudestaan (14) tuotti. Aikuisen asia mutta ketään ei nimetä."
+			},
+			"vanha": {
+				"tapahtumat": []
+			}
+		},
+		{
+			"id": 14,
+			"tyyppi": "text",
+			"saapui": "2026-02-10 05:02:44",
+			"teksti": "Varasin kaksi kauppatilausten hakuaikaa, 17.2. klo 18 ja 27.2. Klo 16.",
+			"caption": null,
+			"gold": {
+				"luokka": "monta-tapahtumaa",
+				"duplikaatti_of": 13,
+				"henkilot": [],
+				"henkilo_varmuus": "unclear",
+				"muistutus_pyydetty": false,
+				"kohde_tapahtuma": null,
+				"muutokset": null,
+				"tapahtumat": [
+					{
+						"otsikko": "Kauppatilauksen haku",
+						"alku": "2026-02-17T18:00"
+					},
+					{
+						"otsikko": "Kauppatilauksen haku",
+						"alku": "2026-02-27T16:00"
+					}
+				],
+				"huom": "Sanatarkka toisinto viestistä 13 (R15)."
+			},
+			"vanha": {
+				"tapahtumat": [
+					{
+						"vanha_id": 23,
+						"otsikko": "Kauppatilausten hakuaika",
+						"paiva": "2026-02-17",
+						"alku_kello": "18:00",
+						"loppu_kello": null,
+						"status": "created",
+						"henkilot": []
+					},
+					{
+						"vanha_id": 24,
+						"otsikko": "Kauppatilausten hakuaika",
+						"paiva": "2026-02-27",
+						"alku_kello": "16:00",
+						"loppu_kello": null,
+						"status": "created",
+						"henkilot": []
+					}
+				]
+			}
+		},
+		{
+			"id": 15,
+			"tyyppi": "text",
+			"saapui": "2026-02-10 13:21:21",
+			"teksti": "ostan teille vielä viestinä tiedotteissa olevan koko kaupungin yhteisen A2-kielivalintainfon, joka järjestetään Teams-yhteydellä tänään 10.2.2026 klo 17.30-18.30.",
+			"caption": null,
+			"gold": {
+				"luokka": "yksi-tapahtuma",
+				"duplikaatti_of": null,
+				"henkilot": [
+					"Eero"
+				],
+				"henkilo_varmuus": "paateltava",
+				"muistutus_pyydetty": false,
+				"kohde_tapahtuma": null,
+				"muutokset": null,
+				"tapahtumat": [
+					{
+						"otsikko": "A2-kielivalintainfo (Teams)",
+						"alku": "2026-02-10T17:30",
+						"loppu": "2026-02-10T18:30"
+					}
+				],
+				"huom": "'tänään 10.2.2026' = eksplisiittinen. Henkilö pääteltävä: A2-kielivalinta koskee koululaista → Eero (ainoa koululainen)."
+			},
+			"vanha": {
+				"tapahtumat": [
+					{
+						"vanha_id": 25,
+						"otsikko": "A2-kielivalintainfo",
+						"paiva": "2026-02-10",
+						"alku_kello": "17:30",
+						"loppu_kello": "18:30",
+						"status": "created",
+						"henkilot": []
+					}
+				]
+			}
+		},
+		{
+			"id": 16,
+			"tyyppi": "text",
+			"saapui": "2026-02-12 20:15:28",
+			"teksti": "Hei,\nvietämme päiväkodin yhteistä pihatapahtumaa laskiaistiistaina 17.2. klo: 8.30-9.30. Tarkoituksena on ulkoilla ja muun muassa tanssia letkajenkkaa sekä kulkea pihalle tehtyä rataa villasukissa. Olisi hyvä, että lapsellanne olisi 3-4 paria villasukkia. Päällimmäiseksi tulevat sukat voivat olla aikuisten kokoa, jotta sukat varmasti mahtuu. Jos sukkia ei löydy useampia niin ei hätää, laskiaistiistain touhuihin voi osallistua ihan kengilläkin. Tee muistutus edelliselle illalle sukista",
+			"caption": null,
+			"gold": {
+				"luokka": "yksi-tapahtuma",
+				"duplikaatti_of": null,
+				"henkilot": [
+					"Aatos",
+					"Nelli"
+				],
+				"henkilo_varmuus": "paateltava",
+				"muistutus_pyydetty": true,
+				"kohde_tapahtuma": null,
+				"muutokset": null,
+				"tapahtumat": [
+					{
+						"otsikko": "Päiväkodin pihatapahtuma",
+						"alku": "2026-02-17T08:30",
+						"loppu": "2026-02-17T09:30"
+					}
+				],
+				"huom": "R13:n avaintapaus: 'päiväkoti' koskee sekä Aatosta että Nelliä, vanha linkitti vain Aatoksen. Muistutus villasukista edellisenä iltana on tapahtuman valmisteluohje, EI oma tapahtuma — vanha teki siitä oman (R15)."
+			},
+			"vanha": {
+				"tapahtumat": [
+					{
+						"vanha_id": 26,
+						"otsikko": "Päiväkodin yhteinen pihatapahtuma",
+						"paiva": "2026-02-17",
+						"alku_kello": "08:30",
+						"loppu_kello": "09:30",
+						"status": "created",
+						"henkilot": [
+							"Aatos"
+						]
+					},
+					{
+						"vanha_id": 27,
+						"otsikko": "Muistutus: Villasukat pihatapahtumaan",
+						"paiva": "2026-02-16",
+						"alku_kello": "18:00",
+						"loppu_kello": "18:15",
+						"status": "created",
+						"henkilot": [
+							"Aatos"
+						]
+					}
+				]
+			}
+		},
+		{
+			"id": 17,
+			"tyyppi": "text",
+			"saapui": "2026-02-12 20:39:24",
+			"teksti": "KPS talviliiga  ( lauantai klo 11.30 - 18.30 ) : 14.3, 11.4",
+			"caption": null,
+			"gold": {
+				"luokka": "monta-tapahtumaa",
+				"duplikaatti_of": null,
+				"henkilot": [
+					"Eero"
+				],
+				"henkilo_varmuus": "paateltava",
+				"muistutus_pyydetty": false,
+				"kohde_tapahtuma": null,
+				"muutokset": null,
+				"tapahtumat": [
+					{
+						"otsikko": "KPS talviliiga",
+						"alku": "2026-03-14T11:30",
+						"loppu": "2026-03-14T18:30"
+					},
+					{
+						"otsikko": "KPS talviliiga",
+						"alku": "2026-04-11T11:30",
+						"loppu": "2026-04-11T18:30"
+					}
+				],
+				"huom": "Yksi kellonaika, kaksi päivää. Henkilö on pääteltävissä VAIN siemenen joukkue-piirteen 'KPS' kautta (§B6, arvaus 2026-08-18). Jos arvaus osoittautuu vääräksi, tämä palaa unclear-tapaukseksi — silloin oikea vastaus on tarkentava kysymys."
+			},
+			"vanha": {
+				"tapahtumat": [
+					{
+						"vanha_id": 28,
+						"otsikko": "KPS talviliiga",
+						"paiva": "2026-03-14",
+						"alku_kello": "11:30",
+						"loppu_kello": "18:30",
+						"status": "created",
+						"henkilot": []
+					},
+					{
+						"vanha_id": 29,
+						"otsikko": "KPS talviliiga",
+						"paiva": "2026-04-11",
+						"alku_kello": "11:30",
+						"loppu_kello": "18:30",
+						"status": "created",
+						"henkilot": []
+					}
+				]
+			}
+		},
+		{
+			"id": 18,
+			"tyyppi": "text",
+			"saapui": "2026-02-13 05:21:52",
+			"teksti": "Muistutus hae herkut 15.30",
+			"caption": null,
+			"gold": {
+				"luokka": "ei-tapahtuma",
+				"duplikaatti_of": null,
+				"henkilot": [],
+				"henkilo_varmuus": "unclear",
+				"muistutus_pyydetty": true,
+				"kohde_tapahtuma": null,
+				"muutokset": null,
+				"tapahtumat": [],
+				"huom": "Pelkkä muistutuspyyntö samalle päivälle klo 15.30 (saapui pe 13.2. 05:21), ei kalenteritapahtuma → V3:n aihe. Vanha teki siitä tapahtuman menneisyyteen (12.2. 18:00)."
+			},
+			"vanha": {
+				"tapahtumat": [
+					{
+						"vanha_id": 30,
+						"otsikko": "Muistutus: Hae herkut",
+						"paiva": "2026-02-12",
+						"alku_kello": "18:00",
+						"loppu_kello": "18:15",
+						"status": "updated",
+						"henkilot": []
+					}
+				]
+			}
+		},
+		{
+			"id": 19,
+			"tyyppi": "text",
+			"saapui": "2026-02-16 05:31:48",
+			"teksti": "Eero tämä viikko: MA ja PE koulu alkaa 9.00. Muina päivinä klo 8.15.",
+			"caption": null,
+			"gold": {
+				"luokka": "monta-tapahtumaa",
+				"duplikaatti_of": null,
+				"henkilot": [
+					"Eero"
+				],
+				"henkilo_varmuus": "eksplisiittinen",
+				"muistutus_pyydetty": false,
+				"kohde_tapahtuma": null,
+				"muutokset": null,
+				"tapahtumat": [
+					{
+						"otsikko": "Koulu alkaa",
+						"alku": "2026-02-16T09:00"
+					},
+					{
+						"otsikko": "Koulu alkaa",
+						"alku": "2026-02-17T08:15"
+					},
+					{
+						"otsikko": "Koulu alkaa",
+						"alku": "2026-02-18T08:15"
+					},
+					{
+						"otsikko": "Koulu alkaa",
+						"alku": "2026-02-19T08:15"
+					},
+					{
+						"otsikko": "Koulu alkaa",
+						"alku": "2026-02-20T09:00"
+					}
+				],
+				"huom": "'tämä viikko' + viikonpäiväsäännöt → 5 päivää. Vanha osui tähän oikein (EV31–35)."
+			},
+			"vanha": {
+				"tapahtumat": [
+					{
+						"vanha_id": 31,
+						"otsikko": "Koulu",
+						"paiva": "2026-02-16",
+						"alku_kello": "09:00",
+						"loppu_kello": null,
+						"status": "created",
+						"henkilot": [
+							"Eero"
+						]
+					},
+					{
+						"vanha_id": 32,
+						"otsikko": "Koulu",
+						"paiva": "2026-02-17",
+						"alku_kello": "08:15",
+						"loppu_kello": null,
+						"status": "created",
+						"henkilot": [
+							"Eero"
+						]
+					},
+					{
+						"vanha_id": 33,
+						"otsikko": "Koulu",
+						"paiva": "2026-02-18",
+						"alku_kello": "08:15",
+						"loppu_kello": null,
+						"status": "created",
+						"henkilot": [
+							"Eero"
+						]
+					},
+					{
+						"vanha_id": 34,
+						"otsikko": "Koulu",
+						"paiva": "2026-02-19",
+						"alku_kello": "08:15",
+						"loppu_kello": null,
+						"status": "created",
+						"henkilot": [
+							"Eero"
+						]
+					},
+					{
+						"vanha_id": 35,
+						"otsikko": "Koulu",
+						"paiva": "2026-02-20",
+						"alku_kello": "09:00",
+						"loppu_kello": null,
+						"status": "created",
+						"henkilot": [
+							"Eero"
+						]
+					}
+				]
+			}
+		},
+		{
+			"id": 20,
+			"tyyppi": "text",
+			"saapui": "2026-02-19 12:20:31",
+			"teksti": "Eero: Perjantaina 27.2. Havukallion yksikön oppilailla on hiihtoretki Kuusimajalle. Oppilailla on koulua 9-12.\n\nJokainen oppilas tarvitsee omat hiihtovälineet, monot ja repun. Oppilaille säänmukainen kerrospukeutuminen. Repun kanssa hiihtäessä tulee usein hiki, joten toppavaatteet eivät välttämättä ole paras vaihtoehto. Reppuun on hyvä pakata lisävaatetta seisoskelun ajaksi. Oppilaat saavat retkelle mukaan koulusta juustosämpylän, hedelmän ja pillimehun. Lisäksi voi ottaa mukaan pienen määrän omaa evästä ja omaa juotavaa. Kuusimajalle hiihtävät voivat ottaa rahaa (max.5e) mukaan kahvilaostoksia varten. \n\nTee myös muistutus edelliselle päivälle",
+			"caption": null,
+			"gold": {
+				"luokka": "yksi-tapahtuma",
+				"duplikaatti_of": null,
+				"henkilot": [
+					"Eero"
+				],
+				"henkilo_varmuus": "eksplisiittinen",
+				"muistutus_pyydetty": true,
+				"kohde_tapahtuma": null,
+				"muutokset": null,
+				"tapahtumat": [
+					{
+						"otsikko": "Hiihtoretki Kuusimajalle",
+						"alku": "2026-02-27T09:00",
+						"loppu": "2026-02-27T12:00"
+					}
+				],
+				"huom": "Vuodeton päiväys 'Perjantaina 27.2.' (R5) — 27.2.2026 on pe, täsmää. Muistutus edelliselle päivälle = valmisteluohje, ei oma tapahtuma."
+			},
+			"vanha": {
+				"tapahtumat": [
+					{
+						"vanha_id": 36,
+						"otsikko": "Hiihtoretki Kuusimajalle",
+						"paiva": "2026-02-27",
+						"alku_kello": "09:00",
+						"loppu_kello": "12:00",
+						"status": "created",
+						"henkilot": [
+							"Eero"
+						]
+					},
+					{
+						"vanha_id": 37,
+						"otsikko": "Muistutus: Hiihtoretki huomenna",
+						"paiva": "2026-02-26",
+						"alku_kello": "18:00",
+						"loppu_kello": "18:15",
+						"status": "created",
+						"henkilot": [
+							"Eero"
+						]
+					}
+				]
+			}
+		},
+		{
+			"id": 21,
+			"tyyppi": "text",
+			"saapui": "2026-02-20 06:34:24",
+			"teksti": "Saamme ennen talvilomaa opiskeltua matikan murtolukujakson asiat. Koe on ensi torstaina 26.2. \n\nKoealue on Tuuma B s.46 -81. Vinkkejä kokeeseen valmistautumiseen:\n- Kertaa opetuslaatikoita.\n- Tee tekemättömiä tehtäviä.\n- Laske jakson kertaus -sivuja.\n- Laske alueen vihkotehtäviä paperille tai päässälaskuna.\n- Tee Edukustannuksen digitehtäviä. Kirjautuminen tapahtuu Edukustannuksen sivuilla MPASSID:llä. Oppilas käyttää koulun sähköpostitunnustaan sekä salasanaansa kirjautumiseen.",
+			"caption": null,
+			"gold": {
+				"luokka": "yksi-tapahtuma",
+				"duplikaatti_of": null,
+				"henkilot": [
+					"Eero"
+				],
+				"henkilo_varmuus": "paateltava",
+				"muistutus_pyydetty": false,
+				"kohde_tapahtuma": null,
+				"muutokset": null,
+				"tapahtumat": [
+					{
+						"otsikko": "Matikan koe (murtoluvut)",
+						"alku": "2026-02-26",
+						"kokopaiva": true
+					}
+				],
+				"huom": "'ensi torstaina 26.2.' — saapui pe 20.2., 26.2. on to, täsmää. Henkilöä ei nimetä; koulusisältö → Eero."
+			},
+			"vanha": {
+				"tapahtumat": [
+					{
+						"vanha_id": 38,
+						"otsikko": "Matikan murtolukujakson koe",
+						"paiva": "2026-02-26",
+						"alku_kello": null,
+						"loppu_kello": null,
+						"status": "created",
+						"henkilot": [
+							"Eero"
+						]
+					}
+				]
+			}
+		},
+		{
+			"id": 22,
+			"tyyppi": "text",
+			"saapui": "2026-02-26 14:32:52",
+			"teksti": "La klo 12 pidetään Marjan kans palaveri",
+			"caption": null,
+			"gold": {
+				"luokka": "yksi-tapahtuma",
+				"duplikaatti_of": null,
+				"henkilot": [],
+				"henkilo_varmuus": "unclear",
+				"muistutus_pyydetty": false,
+				"kohde_tapahtuma": null,
+				"muutokset": null,
+				"tapahtumat": [
+					{
+						"otsikko": "Palaveri Marjan kanssa",
+						"alku": "2026-02-28T12:00"
+					}
+				],
+				"huom": "Saapui to 26.2., 'La klo 12' → la 28.2. klo 12. Vanha kirjasi 16:00–17:00 = väärä aika jo luontihetkellä."
+			},
+			"vanha": {
+				"tapahtumat": [
+					{
+						"vanha_id": 39,
+						"otsikko": "Palaveri Marjan kanssa",
+						"paiva": "2026-02-28",
+						"alku_kello": "16:00",
+						"loppu_kello": "17:00",
+						"status": "updated",
+						"henkilot": []
+					}
+				]
+			}
+		},
+		{
+			"id": 23,
+			"tyyppi": "text",
+			"saapui": "2026-02-27 16:16:11",
+			"teksti": "Muuta palaveri marjan kanssa klo 16 ja merkitse se Sannan tapahtumaksi",
+			"caption": null,
+			"gold": {
+				"luokka": "muutos",
+				"duplikaatti_of": null,
+				"henkilot": [
+					"Sanna"
+				],
+				"henkilo_varmuus": "eksplisiittinen",
+				"muistutus_pyydetty": false,
+				"kohde_tapahtuma": "Palaveri Marjan kanssa",
+				"muutokset": {
+					"alku_kello": "16:00",
+					"henkilot": [
+						"Sanna"
+					]
+				},
+				"tapahtumat": [],
+				"huom": "Muutospyyntö olemassa olevaan (R9). Päivää ei mainita → kohde haettava tapahtumamuistista."
+			},
+			"vanha": {
+				"tapahtumat": []
+			}
+		},
+		{
+			"id": 24,
+			"tyyppi": "text",
+			"saapui": "2026-02-27 16:17:37",
+			"teksti": "Muuta tämän päivän palaveri marjan kanssa klo 16 huomiseksi ja merkitse se Sannan tapahtuma",
+			"caption": null,
+			"gold": {
+				"luokka": "muutos",
+				"duplikaatti_of": null,
+				"henkilot": [
+					"Sanna"
+				],
+				"henkilo_varmuus": "eksplisiittinen",
+				"muistutus_pyydetty": false,
+				"kohde_tapahtuma": "Palaveri Marjan kanssa",
+				"muutokset": {
+					"alku": "2026-02-28T16:00",
+					"henkilot": [
+						"Sanna"
+					]
+				},
+				"tapahtumat": [],
+				"huom": "Ristiriita: viesti olettaa palaverin olevan 'tänään' (27.2.), mutta kannassa se on 28.2. 'Huomiseksi' saapumispäivästä = 28.2. Oikea vastaus voi olla tarkentava kysymys."
+			},
+			"vanha": {
+				"tapahtumat": []
+			}
+		},
+		{
+			"id": 25,
+			"tyyppi": "text",
+			"saapui": "2026-03-05 16:27:33",
+			"teksti": "Huomenna 10-15 makkaranpaistoa jäällä",
+			"caption": null,
+			"gold": {
+				"luokka": "yksi-tapahtuma",
+				"duplikaatti_of": null,
+				"henkilot": [],
+				"henkilo_varmuus": "unclear",
+				"muistutus_pyydetty": false,
+				"kohde_tapahtuma": null,
+				"muutokset": null,
+				"tapahtumat": [
+					{
+						"otsikko": "Makkaranpaistoa jäällä",
+						"alku": "2026-03-06T10:00",
+						"loppu": "2026-03-06T15:00"
+					}
+				],
+				"huom": "'Huomenna' saapumispäivästä to 5.3. → pe 6.3."
+			},
+			"vanha": {
+				"tapahtumat": [
+					{
+						"vanha_id": 40,
+						"otsikko": "Makkaranpaistoa jäällä",
+						"paiva": "2026-03-06",
+						"alku_kello": "10:00",
+						"loppu_kello": "15:00",
+						"status": "created",
+						"henkilot": []
+					}
+				]
+			}
+		},
+		{
+			"id": 26,
+			"tyyppi": "text",
+			"saapui": "2026-03-10 07:10:21",
+			"teksti": "Olen merkinnyt Wilmaan ympin kokeen ensi maanantaille 16.3. Koealue lukee Wilmassa ja oppilaiden vihkoissa. \n\nHuomenna ke 11.3. sää on ennustuksen mukaan suotuisa hiihdolle, joten hiihtovarusteet huomenna mukaan!\n\nEnsi maanantaina sen sijaan on sisäliikuntaa. Tarkistakaapa, että sisäliikuntavarusteet tulevat silloin mukaan. \n\nAurinkoista päivää kaikille! Eero",
+			"caption": null,
+			"gold": {
+				"luokka": "monta-tapahtumaa",
+				"duplikaatti_of": null,
+				"henkilot": [
+					"Eero"
+				],
+				"henkilo_varmuus": "eksplisiittinen",
+				"muistutus_pyydetty": true,
+				"kohde_tapahtuma": null,
+				"muutokset": null,
+				"tapahtumat": [
+					{
+						"otsikko": "Ympin koe",
+						"alku": "2026-03-16",
+						"kokopaiva": true
+					},
+					{
+						"otsikko": "Hiihto",
+						"alku": "2026-03-11",
+						"kokopaiva": true
+					},
+					{
+						"otsikko": "Sisäliikunta",
+						"alku": "2026-03-16",
+						"kokopaiva": true
+					}
+				],
+				"huom": "Kolme päivättyä asiaa, KOLME tapahtumaa. **Gold muutettu 2026-08-19 käyttäjän päätöksellä** (aiemmin `yksi-tapahtuma`, vain ympin koe): koulun liikunnan muoto on kalenteritietoa — maanantaina lukee normaalisti hiihto ja se korvaantuu sisäliikunnalla, joten sisäliikunnan kuuluu näkyä kalenterissa. Sama koskee keskiviikon hiihtoa. Rajanveto EI siis kulje 'onko oma päivä' vaan **toiminta vs. varuste**: hiihto ja sisäliikunta ovat toimintaa, 'hiihtovarusteet mukaan' ja 'sisäliikuntavarusteet mukaan' ovat varusteohjeita eivätkä omia rivejä. Vanha botti loi kolme riviä mutta väärin perustein (se teki tapahtuman varusteohjeesta, ei toiminnasta) — vrt. vanha_id 42 'Hiihtovarusteet mukaan'. Nimi 'Eero' viestin lopussa."
+			},
+			"vanha": {
+				"tapahtumat": [
+					{
+						"vanha_id": 41,
+						"otsikko": "Ympin koe",
+						"paiva": "2026-03-16",
+						"alku_kello": null,
+						"loppu_kello": null,
+						"status": "created",
+						"henkilot": [
+							"Eero"
+						]
+					},
+					{
+						"vanha_id": 42,
+						"otsikko": "Hiihtovarusteet mukaan",
+						"paiva": "2026-03-11",
+						"alku_kello": null,
+						"loppu_kello": null,
+						"status": "created",
+						"henkilot": [
+							"Eero"
+						]
+					},
+					{
+						"vanha_id": 43,
+						"otsikko": "Sisäliikuntaa",
+						"paiva": "2026-03-16",
+						"alku_kello": null,
+						"loppu_kello": null,
+						"status": "updated",
+						"henkilot": []
+					}
+				]
+			}
+		},
+		{
+			"id": 27,
+			"tyyppi": "text",
+			"saapui": "2026-03-16 11:34:22",
+			"teksti": "ti 31.3. klo 12 Nellin vasu",
+			"caption": null,
+			"gold": {
+				"luokka": "yksi-tapahtuma",
+				"duplikaatti_of": null,
+				"henkilot": [
+					"Nelli"
+				],
+				"henkilo_varmuus": "eksplisiittinen",
+				"muistutus_pyydetty": false,
+				"kohde_tapahtuma": null,
+				"muutokset": null,
+				"tapahtumat": [
+					{
+						"otsikko": "Nellin vasu",
+						"alku": "2026-03-31T12:00"
+					}
+				],
+				"huom": "AVAINTAPAUS: 'ti 31.3. klo 12' — 31.3.2026 on ti, viikonpäivä ja päiväys täsmäävät. Vanha kirjasi 1.4. 12:45–13:15 = sekä päivä että aika väärin."
+			},
+			"vanha": {
+				"tapahtumat": [
+					{
+						"vanha_id": 44,
+						"otsikko": "Vasu-arviointi",
+						"paiva": "2026-04-01",
+						"alku_kello": "12:45",
+						"loppu_kello": "13:15",
+						"status": "updated",
+						"henkilot": []
+					}
+				]
+			}
+		},
+		{
+			"id": 28,
+			"tyyppi": "image",
+			"saapui": "2026-03-20 18:06:30",
+			"teksti": null,
+			"caption": "Nellin vasu",
+			"gold": {
+				"luokka": "kuva",
+				"duplikaatti_of": null,
+				"henkilot": [
+					"Nelli"
+				],
+				"henkilo_varmuus": "eksplisiittinen",
+				"muistutus_pyydetty": false,
+				"kohde_tapahtuma": null,
+				"muutokset": null,
+				"tapahtumat": [],
+				"huom": "Caption 'Nellin vasu' antaa henkilön; kuvan sisältö vaatii visionin (B3). Vanha ei tuottanut mitään."
+			},
+			"vanha": {
+				"tapahtumat": []
+			}
+		},
+		{
+			"id": 29,
+			"tyyppi": "text",
+			"saapui": "2026-04-05 05:30:37",
+			"teksti": "Matikan koe 10.4. (ohjeet Wilmassa) - Kertaamme kokeeseen vielä ensi viikolla ja oppilaat saavat kertausmonisteesta kotiläksyä. \n\nKirjastoretki pyörillä 15.4. - Pyöräilemme koulunpäivän aikana Rantakylän kirjastoon, kirjastokortit ja pyöräilyvarusteet (pyörä, pyöräilykypärä) mukaan!\n\nMonimuotoinen koulupiha 21.4. - Luontokoulun matkalaukkuohjelma koulun pihalla - Muista säänmukainen vaatetus!\n\nVappuhulinat 30.4. - Kuikku-klubi ja koulunväki yhdessä järjestävät oppilaille vappuisaa ohjelmaa. Tarkempi tiedote tulee myöhemmin! Eero",
+			"caption": null,
+			"gold": {
+				"luokka": "monta-tapahtumaa",
+				"duplikaatti_of": null,
+				"henkilot": [
+					"Eero"
+				],
+				"henkilo_varmuus": "eksplisiittinen",
+				"muistutus_pyydetty": false,
+				"kohde_tapahtuma": null,
+				"muutokset": null,
+				"tapahtumat": [
+					{
+						"otsikko": "Matikan koe",
+						"alku": "2026-04-10",
+						"kokopaiva": true
+					},
+					{
+						"otsikko": "Kirjastoretki pyörillä",
+						"alku": "2026-04-15",
+						"kokopaiva": true
+					},
+					{
+						"otsikko": "Monimuotoinen koulupiha",
+						"alku": "2026-04-21",
+						"kokopaiva": true
+					},
+					{
+						"otsikko": "Vappuhulinat",
+						"alku": "2026-04-30",
+						"kokopaiva": true
+					}
+				],
+				"huom": "Nimi 'Eero' viestin lopussa. Vanha nimesi neljännen 'Vappubuffet' vaikka viestissä lukee 'Vappuhulinat'."
+			},
+			"vanha": {
+				"tapahtumat": [
+					{
+						"vanha_id": 45,
+						"otsikko": "Matikan koe",
+						"paiva": "2026-04-10",
+						"alku_kello": null,
+						"loppu_kello": null,
+						"status": "updated",
+						"henkilot": [
+							"Eero"
+						]
+					},
+					{
+						"vanha_id": 46,
+						"otsikko": "Kirjastoretki pyörillä",
+						"paiva": "2026-04-15",
+						"alku_kello": null,
+						"loppu_kello": null,
+						"status": "updated",
+						"henkilot": [
+							"Eero"
+						]
+					},
+					{
+						"vanha_id": 47,
+						"otsikko": "Monimuotoinen koulupiha",
+						"paiva": "2026-04-21",
+						"alku_kello": null,
+						"loppu_kello": null,
+						"status": "updated",
+						"henkilot": [
+							"Eero"
+						]
+					},
+					{
+						"vanha_id": 48,
+						"otsikko": "Vappubuffet",
+						"paiva": "2026-04-30",
+						"alku_kello": null,
+						"loppu_kello": null,
+						"status": "updated",
+						"henkilot": [
+							"Eero"
+						]
+					}
+				]
+			}
+		},
+		{
+			"id": 30,
+			"tyyppi": "text",
+			"saapui": "2026-04-05 07:26:37",
+			"teksti": "Tiedoksi myös, että pääsiäisen jälkeen pe 10.4. on matikan koe (allekkainlaskua). Tarkemmat ohjeet tulevat Wilman Kokeet-osioon.  Eero",
+			"caption": null,
+			"gold": {
+				"luokka": "yksi-tapahtuma",
+				"duplikaatti_of": null,
+				"henkilot": [
+					"Eero"
+				],
+				"henkilo_varmuus": "eksplisiittinen",
+				"muistutus_pyydetty": false,
+				"kohde_tapahtuma": "Matikan koe 10.4.",
+				"muutokset": null,
+				"tapahtumat": [],
+				"huom": "Idempotenssitapaus: sama matikan koe 10.4. kuin viestissä 29, eri sanoin ('pe 10.4.'). Oikea vastaus: ei uutta tapahtumaa. Vanha ei tuottanutkaan tästä mitään."
+			},
+			"vanha": {
+				"tapahtumat": []
+			}
+		},
+		{
+			"id": 31,
+			"tyyppi": "text",
+			"saapui": "2026-04-05 09:04:33",
+			"teksti": "Matikan koe 10.4. (ohjeet Wilmassa) - Kertaamme kokeeseen vielä ensi viikolla ja oppilaat saavat kertausmonisteesta kotiläksyä. \n\nKirjastoretki pyörillä 15.4. - Pyöräilemme koulunpäivän aikana Rantakylän kirjastoon, kirjastokortit ja pyöräilyvarusteet (pyörä, pyöräilykypärä) mukaan!\n\nMonimuotoinen koulupiha 21.4. - Luontokoulun matkalaukkuohjelma koulun pihalla - Muista säänmukainen vaatetus!\n\nVappuhulinat 30.4. - Kuikku-klubi ja koulunväki yhdessä järjestävät oppilaille vappuisaa ohjelmaa. Tarkempi tiedote tulee myöhemmin!",
+			"caption": null,
+			"gold": {
+				"luokka": "monta-tapahtumaa",
+				"duplikaatti_of": 29,
+				"henkilot": [],
+				"henkilo_varmuus": "unclear",
+				"muistutus_pyydetty": false,
+				"kohde_tapahtuma": null,
+				"muutokset": null,
+				"tapahtumat": [],
+				"huom": "Sanatarkka toisinto viestistä 29 mutta ILMAN loppunimeä 'Eero' → henkilö ei ole tekstistä pääteltävissä eksplisiittisesti. Oikea vastaus: ei uusia tapahtumia (R15)."
+			},
+			"vanha": {
+				"tapahtumat": []
+			}
+		},
+		{
+			"id": 32,
+			"tyyppi": "image",
+			"saapui": "2026-04-15 04:57:27",
+			"teksti": null,
+			"caption": null,
+			"gold": {
+				"luokka": "kuva",
+				"duplikaatti_of": null,
+				"henkilot": [],
+				"henkilo_varmuus": "unclear",
+				"muistutus_pyydetty": false,
+				"kohde_tapahtuma": null,
+				"muutokset": null,
+				"tapahtumat": [],
+				"huom": "Vanha tuotti: Paikallinen pihatapahtuma 26.5. 15:00–16:45 ja linkitti koko perheen. Vaatii visionin (B3)."
+			},
+			"vanha": {
+				"tapahtumat": [
+					{
+						"vanha_id": 49,
+						"otsikko": "Paikallinen pihatapahtuma",
+						"paiva": "2026-05-26",
+						"alku_kello": "15:00",
+						"loppu_kello": "16:45",
+						"status": "created",
+						"henkilot": [
+							"Sanna",
+							"Aatos",
+							"Eero"
+						]
+					}
+				]
+			}
+		},
+		{
+			"id": 33,
+			"tyyppi": "text",
+			"saapui": "2026-04-17 04:37:51",
+			"teksti": "Eero aloitti 16.4 kirjan lukemisen, tämä muistiin että tietää milloin lukenut loppuun",
+			"caption": null,
+			"gold": {
+				"luokka": "yksi-tapahtuma",
+				"duplikaatti_of": null,
+				"henkilot": [
+					"Eero"
+				],
+				"henkilo_varmuus": "eksplisiittinen",
+				"muistutus_pyydetty": false,
+				"kohde_tapahtuma": null,
+				"muutokset": null,
+				"tapahtumat": [
+					{
+						"otsikko": "Eero aloitti kirjan lukemisen",
+						"alku": "2026-04-16",
+						"kokopaiva": true
+					}
+				],
+				"huom": "Menneisyyteen kirjattu merkintä (saapui 17.4., tapahtuma 16.4.) — menneisyys on tässä oikein, ei virhe."
+			},
+			"vanha": {
+				"tapahtumat": [
+					{
+						"vanha_id": 50,
+						"otsikko": "Eero aloitti kirjan lukemisen",
+						"paiva": "2026-04-16",
+						"alku_kello": null,
+						"loppu_kello": null,
+						"status": "created",
+						"henkilot": [
+							"Eero"
+						]
+					}
+				]
+			}
+		},
+		{
+			"id": 34,
+			"tyyppi": "text",
+			"saapui": "2026-04-23 10:13:48",
+			"teksti": "Vietämme ensi viikon tiistaina 28.4. vappunaamiaisia. Vietämme aamupäivän sisällä vapputeemaisen tekemisen parissa. Lapset saavat tällöin pukeutua haluamaansa naamiaisasuun. Aatos",
+			"caption": null,
+			"gold": {
+				"luokka": "yksi-tapahtuma",
+				"duplikaatti_of": null,
+				"henkilot": [
+					"Aatos"
+				],
+				"henkilo_varmuus": "eksplisiittinen",
+				"muistutus_pyydetty": false,
+				"kohde_tapahtuma": null,
+				"muutokset": null,
+				"tapahtumat": [
+					{
+						"otsikko": "Vappunaamiaiset",
+						"alku": "2026-04-28",
+						"kokopaiva": true
+					}
+				],
+				"huom": "'ensi viikon tiistaina 28.4.' — saapui to 23.4., 28.4. on ti, täsmää. Kellonaikaa ei anneta ('aamupäivän'); vanha keksi 09:00–12:00. Nimi 'Aatos' viestin lopussa."
+			},
+			"vanha": {
+				"tapahtumat": [
+					{
+						"vanha_id": 51,
+						"otsikko": "Vappunaamiaiset",
+						"paiva": "2026-04-28",
+						"alku_kello": "09:00",
+						"loppu_kello": "12:00",
+						"status": "created",
+						"henkilot": [
+							"Aatos"
+						]
+					}
+				]
+			}
+		},
+		{
+			"id": 35,
+			"tyyppi": "text",
+			"saapui": "2026-04-27 11:29:08",
+			"teksti": "You received a new message in Wilma:\nHeadline: Vappubuffet torstaina 30.4.\nSent: 27.4.2026 at 10:24\n\nTervetuloa torstaina vappubuffettiin!\n\nBuffetin järjestävät 5A ja 5B -luokat ja siellä myydään suolaisia sekä makeita herkkuja.\n\nMyyjäisissä mahdollisuus osallistua myös onnenpyörään sekä arvontaan.\n\nOtattehan mukaan omaa rahaa.\n\nVilhon tapaus",
+			"caption": null,
+			"gold": {
+				"luokka": "yksi-tapahtuma",
+				"duplikaatti_of": null,
+				"henkilot": [
+					"Eero"
+				],
+				"henkilo_varmuus": "eksplisiittinen",
+				"muistutus_pyydetty": false,
+				"kohde_tapahtuma": "Vappuhulinat 30.4.",
+				"muutokset": null,
+				"tapahtumat": [],
+				"huom": "Wilma-välitetty viesti. Sama 30.4. tapahtuma kuin viestissä 29 → tarkennus olemassa olevaan (nimi 'Vappubuffet', mukaan omaa rahaa), ei uusi tapahtuma. 'Eeron tapaus' antaa henkilön."
+			},
+			"vanha": {
+				"tapahtumat": []
+			}
+		},
+		{
+			"id": 36,
+			"tyyppi": "text",
+			"saapui": "2026-04-29 04:16:32",
+			"teksti": "17.15-19.08 viikottain keskiviikkona  niittypuistossa Eero ja perjantaina 16.15-17.45 lehtomäen koulun kenttä myös viikottain Eero",
+			"caption": null,
+			"gold": {
+				"luokka": "monta-tapahtumaa",
+				"duplikaatti_of": null,
+				"henkilot": [
+					"Eero"
+				],
+				"henkilo_varmuus": "eksplisiittinen",
+				"muistutus_pyydetty": false,
+				"kohde_tapahtuma": null,
+				"muutokset": null,
+				"tapahtumat": [
+					{
+						"otsikko": "Harjoitus",
+						"paikka": "Niittypuisto",
+						"alku": "2026-04-29T17:15",
+						"loppu": "2026-04-29T19:08",
+						"toistuva": "viikoittain ke"
+					},
+					{
+						"otsikko": "Harjoitus",
+						"paikka": "Lehtomäen koulun kenttä",
+						"alku": "2026-05-01T16:15",
+						"loppu": "2026-05-01T17:45",
+						"toistuva": "viikoittain pe"
+					}
+				],
+				"huom": "R14:n avaintapaus: paikka kuuluu omaan kenttäänsä, ei otsikoksi — vanha nimesi tapahtumat paikoiksi. 'viikottain' katosi vanhalta kokonaan; toisto on gold."
+			},
+			"vanha": {
+				"tapahtumat": [
+					{
+						"vanha_id": 52,
+						"otsikko": "Niittypuisto",
+						"paiva": "2026-04-29",
+						"alku_kello": "17:15",
+						"loppu_kello": "19:08",
+						"status": "created",
+						"henkilot": [
+							"Eero"
+						]
+					},
+					{
+						"vanha_id": 53,
+						"otsikko": "Lehtomäen koulun kenttä",
+						"paiva": "2026-05-01",
+						"alku_kello": "16:15",
+						"loppu_kello": "17:45",
+						"status": "created",
+						"henkilot": [
+							"Eero"
+						]
+					}
+				]
+			}
+		},
+		{
+			"id": 37,
+			"tyyppi": "text",
+			"saapui": "2026-04-30 08:47:40",
+			"teksti": "Olette Tervetulleita keskustelemaan kahvikupposen äärelle Havukallion päiväkodlla toimintakauteen 2026-2027 liittyvistä muutoksista.\nKahvit nautitaan torstaina 21.5. klo 7.30-9.00 välisenä aikana henkilökunnan kahvihuoneessa.",
+			"caption": null,
+			"gold": {
+				"luokka": "yksi-tapahtuma",
+				"duplikaatti_of": null,
+				"henkilot": [
+					"Aatos",
+					"Nelli"
+				],
+				"henkilo_varmuus": "paateltava",
+				"muistutus_pyydetty": false,
+				"kohde_tapahtuma": null,
+				"muutokset": null,
+				"tapahtumat": [
+					{
+						"otsikko": "Kahvikeskustelu toimintakauden muutoksista",
+						"paikka": "Havukallion päiväkoti",
+						"alku": "2026-05-21T07:30",
+						"loppu": "2026-05-21T09:00"
+					}
+				],
+				"huom": "'torstaina 21.5.' — 21.5.2026 on to, täsmää. Päiväkotiasia → Aatos ja Nelli; ei varmistettu että kyseessä juuri heidän yksikkönsä (Eero on Havukallion KOULUSSA, R6) → kelvollinen tarkentava kysymys."
+			},
+			"vanha": {
+				"tapahtumat": [
+					{
+						"vanha_id": 54,
+						"otsikko": "Kahvikeskustelu toimintakauden muutoksista",
+						"paiva": "2026-05-21",
+						"alku_kello": "07:30",
+						"loppu_kello": "09:00",
+						"status": "created",
+						"henkilot": []
+					}
+				]
+			}
+		}
+	]
+}

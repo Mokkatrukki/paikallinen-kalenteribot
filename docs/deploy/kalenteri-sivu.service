@@ -1,0 +1,32 @@
+# Kalenterisovelluksen sivu (chat + kalenterinäkymät). Asennus:
+#   sudo cp docs/deploy/kalenteri-*.service /etc/systemd/system/
+#   sudo systemctl daemon-reload && sudo systemctl enable --now kalenteri-sivu kalenteri-ics
+#   journalctl -u kalenteri-sivu -f
+# LAN-only verkkotopologian nojalla, ei autentikointia (§V19) — ei julkista porttia.
+[Unit]
+Description=Kalenteri ja huomio — sivu (chat + admin)
+After=network-online.target
+Wants=network-online.target
+# Kaatumissilmukka ei saa jäädä pyörimään huomaamatta, mutta yksikkö ei saa myöskään luovuttaa
+# lopullisesti: 5 yritystä 5 minuutissa. HUOM: nämä kuuluvat [Unit]-osioon, ei [Service]-osioon —
+# väärässä osiossa systemd ohittaa ne hiljaa (`systemd-analyze verify` kertoi tämän).
+StartLimitIntervalSec=300
+StartLimitBurst=5
+
+[Service]
+Type=simple
+User=<käyttäjä>
+Group=<käyttäjä>
+WorkingDirectory=/home/kayttaja/kalenteri-ja-huomio-app
+# Env repon ULKOPUOLELTA: salaisuuksien polut ja kohdekalenterin id eivät kuulu gittiin (§C8).
+EnvironmentFile=/etc/kalenteri/env
+ExecStart=/usr/bin/node --experimental-strip-types scripts/sivu.mjs
+# Ajo kestää minuutteja ja isomankeli voi olla nukkumassa: prosessi ei saa kuolla siihen.
+Restart=always
+RestartSec=5
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=kalenteri-sivu
+
+[Install]
+WantedBy=multi-user.target

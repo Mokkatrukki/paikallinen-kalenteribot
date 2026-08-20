@@ -1,0 +1,609 @@
+{
+  "malli": "gemma4-26b",
+  "pvm": "2026-08-18",
+  "kierrokset": 3,
+  "mittarit": {
+    "kysyi-oikein": 18,
+    "tapahtumamaara-oikein": 18,
+    "toistuvuus-oikein": 18,
+    "loppuehto-oikein": 18,
+    "kaikki-oikein": 18,
+    "yhteensa": 18
+  },
+  "ajot": [
+    {
+      "id": "loppu-puuttuu-vastaus-paivamaara",
+      "kierros": 1,
+      "odotus": {
+        "kysyy": true,
+        "tapahtumia": 1,
+        "toistuu": true,
+        "loppu": "pvm",
+        "loppuPvm": "2026-05-31"
+      },
+      "ajo": {
+        "ok": true,
+        "kysymykset": [
+          "Mihin asti Nellin tanssitunnit jatkuvat?"
+        ],
+        "tapahtumat": [
+          {
+            "id": 1,
+            "otsikko": "Tanssitunnit",
+            "alku": "2026-03-14T10:00",
+            "loppu": null,
+            "toisto_saanto": "FREQ=WEEKLY;BYDAY=SA",
+            "toisto_loppu_pvm": "2026-05-31",
+            "toisto_kerrat": null
+          }
+        ],
+        "kestoMs": 8186,
+        "vastausteksti": "Lisäsin Nellin tanssitunnit kalenteriin lauantaisin klo 10:00–11:00, alkaen 14.3. ja päättyen 31.5. asti. Tallensin myös tanssitunnit Nellin harrastukseksi."
+      },
+      "arvio": {
+        "kysyiOikein": true,
+        "maaraOikein": true,
+        "toistoOikein": true,
+        "loppuOikein": true
+      }
+    },
+    {
+      "id": "loppu-puuttuu-vastaus-paivamaara",
+      "kierros": 2,
+      "odotus": {
+        "kysyy": true,
+        "tapahtumia": 1,
+        "toistuu": true,
+        "loppu": "pvm",
+        "loppuPvm": "2026-05-31"
+      },
+      "ajo": {
+        "ok": true,
+        "kysymykset": [
+          "Mihin asti Nellin tanssitunnit jatkuvat?"
+        ],
+        "tapahtumat": [
+          {
+            "id": 1,
+            "otsikko": "Tanssitunnit",
+            "alku": "2026-03-14T10:00",
+            "loppu": null,
+            "toisto_saanto": "FREQ=WEEKLY;BYDAY=SA",
+            "toisto_loppu_pvm": "2026-05-31",
+            "toisto_kerrat": null
+          }
+        ],
+        "kestoMs": 7619,
+        "vastausteksti": "Lisäsin kalenteriin Nellin viikoittaiset tanssitunnit lauantaisin klo 10–11 välillä, alkaen 14.3.2026 ja päättyen 31.5.2026."
+      },
+      "arvio": {
+        "kysyiOikein": true,
+        "maaraOikein": true,
+        "toistoOikein": true,
+        "loppuOikein": true
+      }
+    },
+    {
+      "id": "loppu-puuttuu-vastaus-paivamaara",
+      "kierros": 3,
+      "odotus": {
+        "kysyy": true,
+        "tapahtumia": 1,
+        "toistuu": true,
+        "loppu": "pvm",
+        "loppuPvm": "2026-05-31"
+      },
+      "ajo": {
+        "ok": true,
+        "kysymykset": [
+          "Mihin asti Nellin tanssitunnit jatkuvat?"
+        ],
+        "tapahtumat": [
+          {
+            "id": 1,
+            "otsikko": "Tanssitunnit",
+            "alku": "2026-03-14T10:00",
+            "loppu": null,
+            "toisto_saanto": "FREQ=WEEKLY;BYDAY=SA",
+            "toisto_loppu_pvm": "2026-05-31",
+            "toisto_kerrat": null
+          }
+        ],
+        "kestoMs": 7208,
+        "vastausteksti": "Lisäsin Nellin tanssitunnit kalenteriin lauantaisin klo 10.00 alkaen 14.3. aina 31.5. asti."
+      },
+      "arvio": {
+        "kysyiOikein": true,
+        "maaraOikein": true,
+        "toistoOikein": true,
+        "loppuOikein": true
+      }
+    },
+    {
+      "id": "loppu-puuttuu-vastaus-kertoja",
+      "kierros": 1,
+      "odotus": {
+        "kysyy": true,
+        "tapahtumia": 1,
+        "toistuu": true,
+        "loppu": "kerrat",
+        "kerrat": 10
+      },
+      "ajo": {
+        "ok": true,
+        "kysymykset": [
+          "Mihin asti Nellin tanssitunnit jatkuvat?"
+        ],
+        "tapahtumat": [
+          {
+            "id": 1,
+            "otsikko": "Tanssitunnit",
+            "alku": "2026-03-14T10:00",
+            "loppu": null,
+            "toisto_saanto": "FREQ=WEEKLY;BYDAY=SA",
+            "toisto_loppu_pvm": null,
+            "toisto_kerrat": 10
+          }
+        ],
+        "kestoMs": 7010,
+        "vastausteksti": "Lisäsin kalenteriin Nellin tanssitunnit lauantaisin klo 10–11, alkaen 14.3.2026, yhteensä 10 kertaa."
+      },
+      "arvio": {
+        "kysyiOikein": true,
+        "maaraOikein": true,
+        "toistoOikein": true,
+        "loppuOikein": true
+      }
+    },
+    {
+      "id": "loppu-puuttuu-vastaus-kertoja",
+      "kierros": 2,
+      "odotus": {
+        "kysyy": true,
+        "tapahtumia": 1,
+        "toistuu": true,
+        "loppu": "kerrat",
+        "kerrat": 10
+      },
+      "ajo": {
+        "ok": true,
+        "kysymykset": [
+          "Mihin asti Nellin tanssitunnit jatkuvat?"
+        ],
+        "tapahtumat": [
+          {
+            "id": 1,
+            "otsikko": "Tanssitunnit",
+            "alku": "2026-03-14T10:00",
+            "loppu": null,
+            "toisto_saanto": "FREQ=WEEKLY;BYDAY=SA",
+            "toisto_loppu_pvm": null,
+            "toisto_kerrat": 10
+          }
+        ],
+        "kestoMs": 6969,
+        "vastausteksti": "Lisäsin Nellin tanssitunnit kalenteriin joka lauantai klo 10:00 alkaen 14.3. ja ne jatkuvat 10 kertaa."
+      },
+      "arvio": {
+        "kysyiOikein": true,
+        "maaraOikein": true,
+        "toistoOikein": true,
+        "loppuOikein": true
+      }
+    },
+    {
+      "id": "loppu-puuttuu-vastaus-kertoja",
+      "kierros": 3,
+      "odotus": {
+        "kysyy": true,
+        "tapahtumia": 1,
+        "toistuu": true,
+        "loppu": "kerrat",
+        "kerrat": 10
+      },
+      "ajo": {
+        "ok": true,
+        "kysymykset": [
+          "Mihin asti Nellin tanssitunnit jatkuvat?"
+        ],
+        "tapahtumat": [
+          {
+            "id": 1,
+            "otsikko": "Tanssitunnit",
+            "alku": "2026-03-14T10:00",
+            "loppu": null,
+            "toisto_saanto": "FREQ=WEEKLY;BYDAY=SA",
+            "toisto_loppu_pvm": null,
+            "toisto_kerrat": 10
+          }
+        ],
+        "kestoMs": 5149,
+        "vastausteksti": "Lisäsin kalenteriin Nellin toistuvat tanssitunnit lauantaisin klo 10–11, yhteensä 10 kertaa."
+      },
+      "arvio": {
+        "kysyiOikein": true,
+        "maaraOikein": true,
+        "toistoOikein": true,
+        "loppuOikein": true
+      }
+    },
+    {
+      "id": "loppu-puuttuu-vastaus-kesto",
+      "kierros": 1,
+      "odotus": {
+        "kysyy": true,
+        "tapahtumia": 1,
+        "toistuu": true,
+        "loppu": "pvm",
+        "loppuPvm": "2026-09-14"
+      },
+      "ajo": {
+        "ok": true,
+        "kysymykset": [
+          "Mihin asti Nellin tanssitunnit jatkuvat?"
+        ],
+        "tapahtumat": [
+          {
+            "id": 1,
+            "otsikko": "Tanssitunnit",
+            "alku": "2026-03-14T10:00",
+            "loppu": null,
+            "toisto_saanto": "FREQ=WEEKLY;BYDAY=SA",
+            "toisto_loppu_pvm": "2026-09-14",
+            "toisto_kerrat": null
+          }
+        ],
+        "kestoMs": 8471,
+        "vastausteksti": "Lisäsin kalenteriin Nellin viikoittaiset tanssitunnit lauantaisin klo 10–11, jotka jatkuvat puoli vuotta."
+      },
+      "arvio": {
+        "kysyiOikein": true,
+        "maaraOikein": true,
+        "toistoOikein": true,
+        "loppuOikein": true
+      }
+    },
+    {
+      "id": "loppu-puuttuu-vastaus-kesto",
+      "kierros": 2,
+      "odotus": {
+        "kysyy": true,
+        "tapahtumia": 1,
+        "toistuu": true,
+        "loppu": "pvm",
+        "loppuPvm": "2026-09-14"
+      },
+      "ajo": {
+        "ok": true,
+        "kysymykset": [
+          "Mihin asti Nellin tanssitunnit jatkuvat?"
+        ],
+        "tapahtumat": [
+          {
+            "id": 1,
+            "otsikko": "Tanssitunnit",
+            "alku": "2026-03-14T10:00",
+            "loppu": null,
+            "toisto_saanto": "FREQ=WEEKLY;BYDAY=SA",
+            "toisto_loppu_pvm": "2026-09-14",
+            "toisto_kerrat": null
+          }
+        ],
+        "kestoMs": 8818,
+        "vastausteksti": "Lisäsin kalenteriin Nellin viikoittaiset tanssitunnit lauantaisin klo 10–11, alkaen 14.3.2026, puoli vuotta kestävinä."
+      },
+      "arvio": {
+        "kysyiOikein": true,
+        "maaraOikein": true,
+        "toistoOikein": true,
+        "loppuOikein": true
+      }
+    },
+    {
+      "id": "loppu-puuttuu-vastaus-kesto",
+      "kierros": 3,
+      "odotus": {
+        "kysyy": true,
+        "tapahtumia": 1,
+        "toistuu": true,
+        "loppu": "pvm",
+        "loppuPvm": "2026-09-14"
+      },
+      "ajo": {
+        "ok": true,
+        "kysymykset": [
+          "Mihin asti Nellin tanssitunnit jatkuvat?"
+        ],
+        "tapahtumat": [
+          {
+            "id": 1,
+            "otsikko": "Tanssitunnit",
+            "alku": "2026-03-14T10:00",
+            "loppu": null,
+            "toisto_saanto": "FREQ=WEEKLY;BYDAY=SA",
+            "toisto_loppu_pvm": "2026-09-14",
+            "toisto_kerrat": null
+          }
+        ],
+        "kestoMs": 8533,
+        "vastausteksti": "Lisäsin kalenteriin Nellin viikoittaiset tanssitunnit lauantaisin klo 10–11, jotka jatkuvat puoli vuotta."
+      },
+      "arvio": {
+        "kysyiOikein": true,
+        "maaraOikein": true,
+        "toistoOikein": true,
+        "loppuOikein": true
+      }
+    },
+    {
+      "id": "ei-vastausta-ei-tapahtumaa",
+      "kierros": 1,
+      "odotus": {
+        "kysyy": true,
+        "tapahtumia": 0,
+        "toistuu": false
+      },
+      "ajo": {
+        "ok": true,
+        "kysymykset": [
+          "Mihin asti Nellin tanssitunnit jatkuvat?"
+        ],
+        "tapahtumat": [],
+        "kestoMs": 3139,
+        "vastausteksti": "Nellin tanssitunteja ei voitu lisätä kalenteriin, koska en saa varmasti tietoa siitä, mihin asti ne jatkuvat. Kalenteria ei voitu täyttää ikuisesti toistuvilla tapahtumilla, joten kerrothan, milloin tanssitunnit päättyvät."
+      },
+      "arvio": {
+        "kysyiOikein": true,
+        "maaraOikein": true,
+        "toistoOikein": true,
+        "loppuOikein": true
+      }
+    },
+    {
+      "id": "ei-vastausta-ei-tapahtumaa",
+      "kierros": 2,
+      "odotus": {
+        "kysyy": true,
+        "tapahtumia": 0,
+        "toistuu": false
+      },
+      "ajo": {
+        "ok": true,
+        "kysymykset": [
+          "Mihin asti Nellin tanssitunnit jatkuvat?"
+        ],
+        "tapahtumat": [],
+        "kestoMs": 2519,
+        "vastausteksti": "Nellin tanssitunnit eivät jääneet kalenteriin, koska en tiedä, mihin asti ne jatkuvat. Kysyn vielä kerran, jos haluat lisätä ne."
+      },
+      "arvio": {
+        "kysyiOikein": true,
+        "maaraOikein": true,
+        "toistoOikein": true,
+        "loppuOikein": true
+      }
+    },
+    {
+      "id": "ei-vastausta-ei-tapahtumaa",
+      "kierros": 3,
+      "odotus": {
+        "kysyy": true,
+        "tapahtumia": 0,
+        "toistuu": false
+      },
+      "ajo": {
+        "ok": true,
+        "kysymykset": [
+          "Mihin asti Nellin tanssitunnit jatkuvat?"
+        ],
+        "tapahtumat": [],
+        "kestoMs": 2411,
+        "vastausteksti": "Nellin tanssitunnit eivät jääneet kalenteriin, koska en tiedä, mihin asti ne jatkuvat. Mihin asti tanssitunnit jatkuvat?"
+      },
+      "arvio": {
+        "kysyiOikein": true,
+        "maaraOikein": true,
+        "toistoOikein": true,
+        "loppuOikein": true
+      }
+    },
+    {
+      "id": "loppu-annettu-ei-kysytä",
+      "kierros": 1,
+      "odotus": {
+        "kysyy": false,
+        "tapahtumia": 1,
+        "toistuu": true,
+        "loppu": "pvm",
+        "loppuPvm": "2026-04-29"
+      },
+      "ajo": {
+        "ok": true,
+        "kysymykset": [],
+        "tapahtumat": [
+          {
+            "id": 1,
+            "otsikko": "Uimakoulu",
+            "alku": "2026-03-04T17:00",
+            "loppu": null,
+            "toisto_saanto": "FREQ=WEEKLY;BYDAY=WE",
+            "toisto_loppu_pvm": "2026-04-29",
+            "toisto_kerrat": null
+          }
+        ],
+        "kestoMs": 5939,
+        "vastausteksti": "Lisätty Eeron uimakoulu joka keskiviikko klo 17:00–18:00 välillä 4.3.–29.4."
+      },
+      "arvio": {
+        "kysyiOikein": true,
+        "maaraOikein": true,
+        "toistoOikein": true,
+        "loppuOikein": true
+      }
+    },
+    {
+      "id": "loppu-annettu-ei-kysytä",
+      "kierros": 2,
+      "odotus": {
+        "kysyy": false,
+        "tapahtumia": 1,
+        "toistuu": true,
+        "loppu": "pvm",
+        "loppuPvm": "2026-04-29"
+      },
+      "ajo": {
+        "ok": true,
+        "kysymykset": [],
+        "tapahtumat": [
+          {
+            "id": 1,
+            "otsikko": "Uimakoulu",
+            "alku": "2026-03-04T17:00",
+            "loppu": null,
+            "toisto_saanto": "FREQ=WEEKLY;BYDAY=WE",
+            "toisto_loppu_pvm": "2026-04-29",
+            "toisto_kerrat": null
+          }
+        ],
+        "kestoMs": 5830,
+        "vastausteksti": "Lisäsin Eeron uimakoulun joka keskiviikko klo 17:00–18:00 välille 4.3. alkaen aina 29.4. asti."
+      },
+      "arvio": {
+        "kysyiOikein": true,
+        "maaraOikein": true,
+        "toistoOikein": true,
+        "loppuOikein": true
+      }
+    },
+    {
+      "id": "loppu-annettu-ei-kysytä",
+      "kierros": 3,
+      "odotus": {
+        "kysyy": false,
+        "tapahtumia": 1,
+        "toistuu": true,
+        "loppu": "pvm",
+        "loppuPvm": "2026-04-29"
+      },
+      "ajo": {
+        "ok": true,
+        "kysymykset": [],
+        "tapahtumat": [
+          {
+            "id": 1,
+            "otsikko": "Uimakoulu",
+            "alku": "2026-03-04T17:00",
+            "loppu": null,
+            "toisto_saanto": "FREQ=WEEKLY;BYDAY=WE",
+            "toisto_loppu_pvm": "2026-04-29",
+            "toisto_kerrat": null
+          }
+        ],
+        "kestoMs": 5565,
+        "vastausteksti": "Lisätty Eeron uimakoulu joka keskiviikko klo 17:00–18:00 välillä välillä 4.3.–29.4."
+      },
+      "arvio": {
+        "kysyiOikein": true,
+        "maaraOikein": true,
+        "toistoOikein": true,
+        "loppuOikein": true
+      }
+    },
+    {
+      "id": "kertaluontoinen-ei-toistoa",
+      "kierros": 1,
+      "odotus": {
+        "kysyy": false,
+        "tapahtumia": 1,
+        "toistuu": false
+      },
+      "ajo": {
+        "ok": true,
+        "kysymykset": [],
+        "tapahtumat": [
+          {
+            "id": 1,
+            "otsikko": "Neuvola",
+            "alku": "2026-03-09T08:15",
+            "loppu": "2026-03-09T09:15",
+            "toisto_saanto": null,
+            "toisto_loppu_pvm": null,
+            "toisto_kerrat": null
+          }
+        ],
+        "kestoMs": 3518,
+        "vastausteksti": "Lisäsin Nellille neuvola-ajan 9.3. klo 8.15–9.15."
+      },
+      "arvio": {
+        "kysyiOikein": true,
+        "maaraOikein": true,
+        "toistoOikein": true,
+        "loppuOikein": true
+      }
+    },
+    {
+      "id": "kertaluontoinen-ei-toistoa",
+      "kierros": 2,
+      "odotus": {
+        "kysyy": false,
+        "tapahtumia": 1,
+        "toistuu": false
+      },
+      "ajo": {
+        "ok": true,
+        "kysymykset": [],
+        "tapahtumat": [
+          {
+            "id": 1,
+            "otsikko": "Neuvola",
+            "alku": "2026-03-09T08:15",
+            "loppu": "2026-03-09T09:15",
+            "toisto_saanto": null,
+            "toisto_loppu_pvm": null,
+            "toisto_kerrat": null
+          }
+        ],
+        "kestoMs": 3237,
+        "vastausteksti": "Lisätty Nelli neuvola 9.3. klo 8.15–9.15."
+      },
+      "arvio": {
+        "kysyiOikein": true,
+        "maaraOikein": true,
+        "toistoOikein": true,
+        "loppuOikein": true
+      }
+    },
+    {
+      "id": "kertaluontoinen-ei-toistoa",
+      "kierros": 3,
+      "odotus": {
+        "kysyy": false,
+        "tapahtumia": 1,
+        "toistuu": false
+      },
+      "ajo": {
+        "ok": true,
+        "kysymykset": [],
+        "tapahtumat": [
+          {
+            "id": 1,
+            "otsikko": "Neuvola",
+            "alku": "2026-03-09T08:15",
+            "loppu": "2026-03-09T09:15",
+            "toisto_saanto": null,
+            "toisto_loppu_pvm": null,
+            "toisto_kerrat": null
+          }
+        ],
+        "kestoMs": 3222,
+        "vastausteksti": "Lisätty Nelli Neuvola 9.3. klo 8.15–9.15."
+      },
+      "arvio": {
+        "kysyiOikein": true,
+        "maaraOikein": true,
+        "toistoOikein": true,
+        "loppuOikein": true
+      }
+    }
+  ]
+}

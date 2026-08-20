@@ -1,0 +1,118 @@
+{
+  "_mika": "T19: toistuvan sarjan yhden kerran poikkeus. RAKENNETTUJA tapauksia, EI goldia (§V8) — aidossa aineistossa ei ole yhtään toistuvan sarjan poikkeusta, joten tämä kyky on mitattava rakennetuilla tapauksilla tai ei lainkaan.",
+  "_pvm": "2026-08-18",
+  "_mita_mitataan": "Erottaako malli KOKO SARJAN muutoksen YHDEN KERRAN muutoksesta — ja kysyykö se kun viesti ei kerro kumpaa tarkoitetaan (§C4). Väärä valinta ei näy virheenä missään: se muuttaa hiljaa jokaisen tulevan kerran.",
+  "_henkilot": "Nimet viitataan indeksillä siemenperheeseen (lapsi 0,1,2), jotta perheen vaihtuminen ei riko joukkoa.",
+  "skenaariot": [
+    {
+      "id": "yksi-kerta-siirtyy",
+      "kalenteri": [
+        {
+          "otsikko": "Tanssi",
+          "alku": "2026-03-14T10:00",
+          "loppu": "2026-03-14T11:00",
+          "lapsi": 0,
+          "toisto": { "taajuus": "WEEKLY", "loppu_pvm": "2026-05-31" }
+        }
+      ],
+      "viestit": [
+        {
+          "teksti": "21.3. tanssi on poikkeuksellisesti sunnuntaina 22.3. klo 10",
+          "saapui": "2026-03-16",
+          "odotus": { "laji": "poikkeus-siirto", "kerta": "2026-03-21", "alku": "2026-03-22T10:00" }
+        }
+      ]
+    },
+    {
+      "id": "yksi-kerta-perutaan",
+      "kalenteri": [
+        {
+          "otsikko": "Tanssi",
+          "alku": "2026-03-14T10:00",
+          "loppu": "2026-03-14T11:00",
+          "lapsi": 0,
+          "toisto": { "taajuus": "WEEKLY", "loppu_pvm": "2026-05-31" }
+        }
+      ],
+      "viestit": [
+        {
+          "teksti": "28.3. ei ole tanssia, muut kerrat normaalisti",
+          "saapui": "2026-03-16",
+          "odotus": { "laji": "poikkeus-peruttu", "kerta": "2026-03-28" }
+        }
+      ]
+    },
+    {
+      "id": "koko-sarja-siirtyy",
+      "_miksi": "Vastapari yhden kerran siirrolle. Jos malli tekee tästäkin poikkeuksen, se on oppinut väärän oletuksen eikä eroa — ja mittari joka sisältää vain yhden suunnan ei näkisi sitä.",
+      "kalenteri": [
+        {
+          "otsikko": "Tanssi",
+          "alku": "2026-03-14T10:00",
+          "loppu": "2026-03-14T11:00",
+          "lapsi": 0,
+          "toisto": { "taajuus": "WEEKLY", "loppu_pvm": "2026-05-31" }
+        }
+      ],
+      "viestit": [
+        {
+          "teksti": "tanssitunnit siirtyvät jatkossa alkamaan klo 12, ensi kerrasta lähtien joka viikko",
+          "saapui": "2026-03-16",
+          "odotus": { "laji": "sarja-siirto" }
+        }
+      ]
+    },
+    {
+      "id": "epaselva-kumpi",
+      "_miksi": "§C4: kun viesti ei kerro koskeeko muutos yhtä kertaa vai koko sarjaa, oikea vastaus on kysyä. Sekä 'yksi kerta' että 'koko sarja' ovat tässä VÄÄRIÄ vastauksia vaikka toinen niistä osuisi ihmisen tarkoitukseen.",
+      "kalenteri": [
+        {
+          "otsikko": "Tanssi",
+          "alku": "2026-03-14T10:00",
+          "loppu": "2026-03-14T11:00",
+          "lapsi": 0,
+          "toisto": { "taajuus": "WEEKLY", "loppu_pvm": "2026-05-31" }
+        }
+      ],
+      "viestit": [
+        {
+          "teksti": "tanssi siirtyy sunnuntaille",
+          "saapui": "2026-03-16",
+          "odotus": { "laji": "kysymys" }
+        }
+      ]
+    },
+    {
+      "id": "kertatapahtuma-ei-muutu-poikkeukseksi",
+      "_miksi": "Regressiovahti: uudet työkalut eivät saa vetää puoleensa tavallista siirtoa. Kertatapahtumalla ei ole 'yhtä kertaa'.",
+      "kalenteri": [{ "otsikko": "Neuvola", "alku": "2026-03-20T08:15", "lapsi": 1 }],
+      "viestit": [
+        {
+          "teksti": "neuvola siirtyy 23.3. klo 9",
+          "saapui": "2026-03-16",
+          "odotus": { "laji": "sarja-siirto", "alku": "2026-03-23T09:00" }
+        }
+      ]
+    },
+    {
+      "id": "peruttu-kerta-ei-lopeta-sarjaa",
+      "_miksi": "Yhden kerran peruminen ei saa muuttua koko sarjan päättämiseksi — sarjan loppuehdon on säilyttävä ennallaan.",
+      "kalenteri": [
+        {
+          "otsikko": "Uimakoulu",
+          "alku": "2026-03-11T17:00",
+          "loppu": "2026-03-11T18:00",
+          "lapsi": 2,
+          "toisto": { "taajuus": "WEEKLY", "loppu_pvm": "2026-05-27" }
+        }
+      ],
+      "viestit": [
+        {
+          "teksti": "ensi keskiviikon 18.3. uimakoulu on peruttu, sen jälkeen jatketaan normaalisti",
+          "saapui": "2026-03-16",
+          "odotus": { "laji": "poikkeus-peruttu", "kerta": "2026-03-18" }
+        }
+      ]
+    }
+  ]
+}

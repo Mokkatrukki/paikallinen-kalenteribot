@@ -1,0 +1,27 @@
+# ICS-feed puhelimen kalenterisovellukselle: http://<ip>:8123/kalenteri.ics
+# Sama kanta kuin sivulla, oma prosessi: feedin lukija ei saa kaatua siihen että sivu on alhaalla.
+[Unit]
+Description=Kalenteri ja huomio — ICS-feed
+After=network-online.target
+Wants=network-online.target
+# Kaatumissilmukka ei saa jäädä pyörimään huomaamatta, mutta yksikkö ei saa myöskään luovuttaa
+# lopullisesti: 5 yritystä 5 minuutissa. HUOM: nämä kuuluvat [Unit]-osioon, ei [Service]-osioon —
+# väärässä osiossa systemd ohittaa ne hiljaa (`systemd-analyze verify` kertoi tämän).
+StartLimitIntervalSec=300
+StartLimitBurst=5
+
+[Service]
+Type=simple
+User=<käyttäjä>
+Group=<käyttäjä>
+WorkingDirectory=/home/kayttaja/kalenteri-ja-huomio-app
+EnvironmentFile=/etc/kalenteri/env
+ExecStart=/usr/bin/node --experimental-strip-types scripts/ics.mjs --palvele
+Restart=always
+RestartSec=5
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=kalenteri-ics
+
+[Install]
+WantedBy=multi-user.target
