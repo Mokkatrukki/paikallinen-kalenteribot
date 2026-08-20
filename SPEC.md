@@ -1,6 +1,6 @@
 # SPEC — V4: repo julkaisukuntoon — pseudonymisointi ja julkaisuraja
 
-Status: käynnissä · aloitettu 2026-08-20 · vaihe: julkaisu (ei VISION-vaihe, tämä on hygieniaerä)
+Status: valmis · aloitettu ja valmis 2026-08-20 · julkaistu https://github.com/Mokkatrukki/paikallinen-kalenteribot · vaihe: julkaisu (ei VISION-vaihe, tämä on hygieniaerä)
 Edellinen: `specs/003/SPEC.md` (V3 — sivu käyttökuntoon; T31–T37 `x`, T10 jatkuu tässä rinnalla)
 
 ## §G
@@ -46,6 +46,7 @@ lasteni koulua.
 | R116 | Testit paljastivat kaksi kohtaa joissa pseudonymisointi oli oikeasti rikkonut odotuksen, ei vain kohinaa: nimien aakkosjärjestys (`['Sanna','Aatos',…]` → `['Aatos','Eero',…]`) ja WoL-testin tavutaulukko, joka jäi osoittamaan vanhaan MACiin syötteen jo vaihduttua. Molemmat olisivat menneet läpi hiljaa jos testejä ei olisi ajettu | `npm test` 2026-08-20 |
 | R117 | Ennen tätä erää `.env`-tiedostoa **ei luettu lainkaan** — ei `dotenv`ia, ei `--env-file`iä, ei `loadEnvFile()`ia. Ohje "kopioi env.esimerkki .env:ksi" ei siis olisi tehnyt yhtään mitään vieraalla koneella; tuotanto toimi vain koska systemd lukee `EnvironmentFile`n | koodihaku 2026-08-20 |
 | R118 | Puhdas käyttöönotto mitattu: kopio repoa + `.env` mallista + `npm run kylva` → `{ henkilot: 4, aliakset: 0, piirteet: 8, paikat: 4 }`, `npm run sivu` → `/perhe` 200 ja siemenperhe näkyvissä. Migraatiot ajautuvat kannan avauksessa, erillistä migrate-vaihetta ei tarvita | ajo 2026-08-20 |
+| R119 | Julkaistu 2026-08-20: 166 tiedostoa, yksi commit, haara `main`. Skanneri vihreä sekä työpuuta että staged-sisältöä vasten ennen pushia. Commitin tekijätiedot ovat myös julkista historiaa — käytettiin tunnusta `mokkatrukki`, ei oikeaa nimeä (käyttäjän valinta) | julkaisu 2026-08-20 |
 | R114 | Wilma, 5A/5B ja "kotiväki" ovat geneerisiä suomalaisen koulun termejä, eivät tunnisteita. `?` siitä, riittääkö luokkatunnus + pseudonymisoitu koulu tunnistamiseen — arvioitu ei, ei mitattu | arvio 2026-08-20 |
 
 ## §T
@@ -60,7 +61,7 @@ lasteni koulua.
 | T43 | x | kalenteri-gemma | **Mittausdatan eheys pseudonymisoinnin jälkeen.** Aja koko testijoukko + tarkista että gold-luokitus, fixture ja `docs/mittaukset/` viittaavat yhä samoihin merkkijonoihin. §C2:n riski on hiljainen: testi voi olla vihreä vaikka mittaus on rikki. Tarkistus siis myös suoraan: jokainen gold-kentän henkilönimi löytyy pseudonymisoidusta `siemen/perhe.json`:sta |
 | T44 | x | kalenteri-julkaisu | **README, lisenssi ja repon nimi.** `package.json` → `paikallinen-kalenteribot`, MIT-lisenssi, README joka kertoo mikä tämä on (paikallinen Gemma kalenterin ajurina, koeasetelma sille miten pitkälle 26B-malli yltää itsenäisesti), miten sen ajaa, ja **että fixture-data on pseudonymisoitua aitoa dataa** — se on lukijalle olennainen tieto mittausten tulkinnassa |
 | T46 | x | kalenteri-julkaisu | **Vieraan koneen käyttöönotto** (käyttäjän lisäys 2026-08-20: "kaverikin voi ottaa käyttöön"). Todistettu ajamalla, ei oletettu: repo kopioitiin puhtaaseen hakemistoon, `.env` mallista, `npm run kylva` → kanta + migraatiot + siemenperhe syntyivät itsestään, `npm run sivu` → `/perhe` vastasi 200 (§R118). Korjattu kolme adoptioestettä: `.env`iä ei ladattu lainkaan (`--env-file-if-exists` npm-skripteihin), mallitunniste oli kovakoodattu (`GEMMA_MALLI`), Node-versiovaatimus oli kirjaamatta (`engines`) |
-| T45 | . | kalenteri-julkaisu | **Ensimmäinen commit ja julkaisu.** Vasta kun T41 on vihreä (§C5: ensimmäinen commit on lopullinen). Yksi commit, `main`-haara, GitHub public `paikallinen-kalenteribot`. Ennen pushia: `git show --stat` luettuna läpi ja skanneri ajettuna staged-sisältöä vasten |
+| T45 | x | kalenteri-julkaisu | **Ensimmäinen commit ja julkaisu.** Vasta kun T41 on vihreä (§C5: ensimmäinen commit on lopullinen). Yksi commit, `main`-haara, GitHub public `paikallinen-kalenteribot`. Ennen pushia: `git show --stat` luettuna läpi ja skanneri ajettuna staged-sisältöä vasten |
 | T10 | ~ | kalenteri-flueagents | **Jatkuu spec 001/002/003:sta.** Eskaloiva Gemma-testilooppi. Ei blokkaa tätä erää, mutta huom: uudet mittaukset kirjoitetaan tästä lähtien **pseudonyymeillä**, koska ne menevät julkiseen repoon |
 
 Järjestys: **T38 → T39 → T40 → T41 → T42 → T43 → T44 → T46 → T45.** Kartta ennen skrubberia, skrubberi

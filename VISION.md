@@ -179,7 +179,10 @@ Vaiheen valmistuminen = edellisten vaiheiden testit yhä vihreitä.
 | `kalenteri-flueagents` ✅ | Agenttien luotettavuus, eskaloiva testilooppi, `docs/gemma-opit.md` |
 | `kalenteri-fluetools` ✅ | Toolien rakentaminen ja testaus (4 vaihetta, hyväksymistesti pakollinen) |
 | `kalenteri-gemma` ✅ | Promptit, evalit, "gate vai luota" -päätös, Gemma-kyvykkyyskartta |
-| `kalenteri-admin` | Admin-UI ja mittarit |
+| `kalenteri-admin` ✅ | Admin-UI ja mittarit |
+| `kalenteri-ajo` ✅ | systemd-yksiköt, portit, env repon ulkopuolella, 24/7-ajo |
+| `kalenteri-parsinta` ✅ | Ajan ja tekstin deterministinen normalisointi (suunniteltu poistettavaksi, A4) |
+| `kalenteri-julkaisu` ✅ | Julkaisuraja: pseudonyymikartta, skanneri, mikä on julkista |
 | `kalenteri-integraatiot` | Wilma, eVaka |
 
 ✅ = olemassa. Muut luodaan **vasta kun ensimmäinen taski niitä tarvitsee** — ei tyhjiä kuoria etukäteen.
