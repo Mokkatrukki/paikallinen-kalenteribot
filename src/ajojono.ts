@@ -20,10 +20,15 @@ import {
 	lisaaKeskustelu,
 	luoAjo,
 	merkitseKatkenneet,
+	merkitseLuokka,
 	paataAjo,
 	seuraavaJonosta,
 	type Ajo,
+	type AjonLisat,
+	type Kuvaviite,
 } from './ajot.ts';
+import { luoEhdotukset } from './ehdotukset.ts';
+import type { KuvaAjoTulos } from './kuva-ajo.ts';
 import { debug, info, nielty, varoitus } from './loki.ts';
 import { laukaiseVienti } from './vienti.ts';
 
@@ -32,12 +37,36 @@ type Kanta = ReturnType<typeof avaaKanta>;
 export type AjoYhteenveto = {
 	ok: boolean;
 	teksti: string;
+	/**
+	 * Kuva-ajon näkyvä luokka (§V47). Vain kuva-ajossa; tekstiajo jättää tämän pois. Luokka
+	 * syntyy ajokerroksessa (`src/kuva-ajo.ts`) ja kulkee tästä läpi koskemattomana — jono ei
+	 * luokittele mitään itse, mutta se ei myöskään saa hukata luokkaa matkalla renderöintiin.
+	 */
+	luokka?: 'tapahtumia' | 'tyhja' | 'virhe';
+	/**
+	 * Mallin lukemat tapahtumaehdotukset ja niistä avoimeksi jääneet kysymykset (T55). Vain
+	 * kuva-ajossa. Nämä eivät ole `luodut`: kuvasta ei synny kalenteririviä vaan **ehdotus**,
+	 * joka odottaa ihmisen kuittausta (§C3, §V37). Jono tallettaa ne `ehdotukset`-tauluun — ei
+	 * `tapahtumat`iin.
+	 */
+	ehdotukset?: KuvaAjoTulos['ehdotukset'];
+	kysymykset?: KuvaAjoTulos['kysymykset'];
+	/** Auditrivin id: ehdotus kantaa viitteen siihen kutsuun josta se luettiin. */
+	kutsuId?: number | null;
 	luodut: { id: number; otsikko: string; alku: string }[];
 	siirretyt: { id: number; otsikko: string; alku: string }[];
 	kestoMs: number;
 };
 
 export type Ajaja = (teksti: string, db: Kanta, kanava: Kanava) => Promise<AjoYhteenveto>;
+
+/**
+ * Kuva-ajo. Eri allekirjoitus kuin `Ajaja`, koska kuva-ajo ei ota tekstiä eikä kanavaa: se ei
+ * kysy ihmiseltä kesken ajon vaan palauttaa kysymykset tuloksessaan (§C7). Polku **ja saate**
+ * luetaan ajoriviltä (`ajot.kuva_polku`, `ajot.saate`), ei muistista — jonossa odottava kuva
+ * ajetaan saatteineen vaikka prosessi olisi käynnistynyt välissä uudelleen (§V22).
+ */
+export type KuvaAjaja = (polku: string, db: Kanta, saate?: string | null) => Promise<AjoYhteenveto>;
 
 export type JonoTila = {
 	/** Ajo joka on juuri nyt menossa, kannan mukaan. */
@@ -49,6 +78,17 @@ export type JonoTila = {
 export type Jono<K extends Kanava = Kanava> = {
 	/** Ihmisen viesti jonoon. Palauttaa rivin: kutsuja voi kertoa oliko se heti vuorossa. */
 	lisaa(teksti: string): Ajo;
+	/**
+	 * Kuva jonoon. `teksti` on se mitä ihminen näkee virrassa, `kuva` se mitä jono ajaa.
+	 * Kuva on jo levyllä kun tämä kutsutaan: jono ei tallenna mitään (§V22 — työn pitää olla
+	 * ajettavissa siitä hetkestä kun selain saa vastauksen).
+	 *
+	 * `lisat.uudelleenAjosta` sitoo rivin siihen ajoon jonka uusinta tämä on (T62). Sama kuva,
+	 * **uusi ajo** (§C4): epäonnistunutta ajoa ei herätetä henkiin, vaan sen tulos jää historiaan
+	 * sen viereen mitä uusi yritys tuotti. `lisat.saate` on ihmisen tarkennus kuvalle (§B66) — ja
+	 * uudelleenajo kantaa sen mukanaan, tai toisto ajaisi eri työn kuin alkuperäinen.
+	 */
+	lisaaKuva(teksti: string, kuva: Kuvaviite, lisat?: AjonLisat): Ajo;
 	tila(): JonoTila;
 	/** Kanava jonka kysymykset ja vastaukset päätyvät keskusteluun. Sivu käyttää tätä. */
 	readonly kanava: K;
@@ -98,11 +138,14 @@ export function kirjaavaKanava<K extends Kanava>(db: Kanta, kanava: K, ajoId: ()
 export function luoJono<K extends Kanava>(optiot: {
 	db: Kanta;
 	aja: Ajaja;
+	/** Kuva-ajo. Oletus: `src/kuva-ajo.ts`:n `ajaKuvatiedosto`. Injektoitu testejä varten. */
+	ajaKuva?: KuvaAjaja;
 	kanava: K;
 	/** Käynnistyssiivous päälle/pois. Testi voi ohittaa sen tutkiakseen jäänyttä tilaa. */
 	siivoaKaynnistyksessa?: boolean;
 }): Jono<K> {
 	const { db, aja } = optiot;
+	const ajaKuva = optiot.ajaKuva ?? oletusKuvaAjo;
 	let nykyinen: number | null = null;
 	let kaynnissa: Promise<void> | null = null;
 	let viimeisin: AjoYhteenveto | undefined;
@@ -127,7 +170,30 @@ export function luoJono<K extends Kanava>(optiot: {
 		info(db, 'ajojono', 'Ajo alkoi', { ajoId: ajo.id, data: { teksti: ajo.teksti } });
 		try {
 			// Sama polku kuin CLI:llä. Jono ei tulkitse tekstiä eikä koske tulokseen (§C1).
-			const tulos = await aja(ajo.teksti, db, kanava);
+			// Kuva-ajo on eri funktio muttei eri elinkaari: sama `ajot`-rivi, sama keskustelurivi,
+			// sama lopputila. Valinta tehdään **kannan rivistä**, ei kutsuhetken muuttujasta —
+			// muuten uudelleenkäynnistyksen jälkeen jono ei tietäisi kumpi työ on kyseessä.
+			const tulos = ajo.kuva ? await ajaKuva(ajo.kuva.polku, db, ajo.saate) : await aja(ajo.teksti, db, kanava);
+			// Luokka kantaan ennen keskustelua: virta lukee sen ajoriviltä eikä prosessimuistista,
+			// joten se on oltava tallessa siinä hetkessä kun ihmisen selain voi ensi kerran nähdä
+			// vastauksen (§V47, §C8).
+			if (ajo.kuva) merkitseLuokka(db, ajo.id, tulos.luokka ?? 'virhe');
+			// Ehdotukset kantaan **ennen** kuin ihminen voi nähdä vastauksen, samasta syystä kuin
+			// luokka (§V51): virta lupaa "3 tapahtumaa", ja lupauksen pitää olla katettu rivillä
+			// jonka toinen selain ja restartin jälkeinen sivu näkevät. `ehdotukset`-tauluun eikä
+			// `tapahtumat`iin — kuvasta syntyy ehdotus, ei kalenteritotuutta (§C3, §V37).
+			if (ajo.kuva && tulos.luokka === 'tapahtumia' && tulos.ehdotukset?.length) {
+				const luodut = luoEhdotukset(db, tulos.ehdotukset, {
+					ajoId: ajo.id,
+					kuva: ajo.kuva,
+					gemmaKutsuId: tulos.kutsuId ?? null,
+					kysymykset: tulos.kysymykset,
+				});
+				info(db, 'ajojono', `${luodut.length} ehdotusta odottaa kuittausta`, {
+					ajoId: ajo.id,
+					data: { ehdotukset: luodut.map((e) => e.id) },
+				});
+			}
 			lisaaKeskustelu(db, {
 				ajoId: ajo.id,
 				rooli: 'malli',
@@ -141,6 +207,7 @@ export function luoJono<K extends Kanava>(optiot: {
 				ajoId: ajo.id,
 				data: {
 					ok: tulos.ok,
+					luokka: tulos.luokka,
 					kestoMs: Date.now() - alkoi,
 					luodut: tulos.luodut.length,
 					siirretyt: tulos.siirretyt.length,
@@ -148,6 +215,10 @@ export function luoJono<K extends Kanava>(optiot: {
 			});
 		} catch (e) {
 			const syy = e instanceof Error ? e.message : String(e);
+			// Heitto kuva-ajossa on §V47:n `virhe`-luokka: kaatunut ajo on yhtä lailla yksi
+			// kolmesta näkyvästä lopputuloksesta, ja ilman merkintää virta tarjoaisi
+			// uudelleenajon vain "siististi" epäonnistuneille.
+			if (ajo.kuva) merkitseLuokka(db, ajo.id, 'virhe');
 			paataAjo(db, ajo.id, 'kaatui', syy);
 			lisaaKeskustelu(db, { ajoId: ajo.id, rooli: 'jarjestelma', teksti: `Ajo kaatui: ${syy}` });
 			nielty(db, 'ajojono', 'Ajo kaatui', e, { ajoId: ajo.id });
@@ -204,6 +275,16 @@ export function luoJono<K extends Kanava>(optiot: {
 			pumppaa();
 			return haeAjo(db, ajo.id)!;
 		},
+		lisaaKuva(teksti: string, kuva: Kuvaviite, lisat: AjonLisat = {}): Ajo {
+			const ajo = luoAjo(db, teksti, kuva, lisat);
+			// Lokiin viite, ei tavuja (§V48) — sama muoto kuin auditoinnissa (§V46).
+			info(db, 'ajojono', lisat.uudelleenAjosta ? 'Kuva uudelleen jonoon' : 'Kuva jonoon', {
+				ajoId: ajo.id,
+				data: { teksti, ...kuva, uudelleenAjosta: lisat.uudelleenAjosta, saate: ajo.saate },
+			});
+			pumppaa();
+			return haeAjo(db, ajo.id)!;
+		},
 		tila,
 		otaViimeisin() {
 			const t = viimeisin;
@@ -219,6 +300,18 @@ export function luoJono<K extends Kanava>(optiot: {
 			}
 		},
 	};
+}
+
+/**
+ * Kuva-ajon oletuspolku. Dynaaminen import kuten `oletusAjo` sivulla: `src/kuva-ajo.ts` vetää
+ * mukanaan provider- ja agenttimoduulit, eikä testi joka injektoi oman ajajan saa maksaa niistä.
+ */
+async function oletusKuvaAjo(polku: string, db: Kanta, saate?: string | null): Promise<AjoYhteenveto> {
+	const { ajaKuvatiedosto } = await import('./kuva-ajo.ts');
+	const { kuvanPolku } = await import('./kuvatalletus.ts');
+	// Kannassa polku on repojuureen suhteellinen (migraatio 009); levylle mennään absoluuttisena.
+	// Saate tulee samalta ajoriviltä (migraatio 011) ja menee mallille sellaisenaan (§C2).
+	return await ajaKuvatiedosto(kuvanPolku({ polku }), { db, saate });
 }
 
 /**

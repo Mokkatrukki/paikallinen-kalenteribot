@@ -1290,3 +1290,427 @@ muodossa jossa sitä ei haettu.
   toolivastausviritys on melkein aina huonompi käyttö ajasta kuin yksi dokumentaatiohaku.
 - **Kun kirjaat opin omaan skilliin, kirjaa se sillä sanalla jolla sitä tullaan etsimään.**
   "Ehdollinen saatavuus" ei löydy kun etsitään "miten ajo saadaan loppumaan".
+
+## T10 kierros 4 — mittari oli väärä, ja se piilotti sekä onnistumisen että virheen
+
+Mitattu 2026-08-20, `gemma4-26b`, gold-joukon 10 monitapahtumaista tekstiviestiä, kolme ajoa
+(A lähtötaso, B promptimuutos, C toisto). Data: `docs/mittaukset/t10-k4-monitapahtuma.json`,
+päättely: `plans/2026-08-20-t10-k4-monitapahtuma.md`.
+
+### Oppi 43 — kiinteä odotusarvo mittarissa mittaa mittaria, ei mallia
+
+Evalajurissa luki `tapahtumamaara_oikein: rivit.length === 1`, vaikka mitattava joukko oli
+nimenomaan **monitapahtumaiset** viestit (gold 2–6 tapahtumaa). Mittari antoi siis pisteen
+alipoiminnasta ja virheen täydellisestä poiminnasta. Aiempi lähtötaso ("24/48") oli tämän
+mittarin tuottama luku, ei mallin kyky. Korjattuna sama malli, sama prompti: **6/10 viestiä
+oikea tapahtumamäärä ja 23/26 gold-alkuaikaa löytyi kannasta.**
+
+Yleistettävä: kun mittari sisältää **vakion** siitä mitä oikea vastaus on (`=== 1`, `.length > 0`,
+`[0]`-vertailu), se on tosi vain sille tapausluokalle jota varten se kirjoitettiin. Ensimmäinen
+kysymys huonolle luvulle ei ole "mikä mallissa on vialla" vaan **"mitä tämä mittari vertaa mihin"**
+— ja se kysymys on halpa: se on yksi rivi koodia luettuna. Sama koskee `[0]`-vertailua: jos
+odotettuja on N ja mittari lukee vain ensimmäisen, N−1 tulosta on mittaamatta eikä puuttuminen
+näy missään.
+
+### Oppi 44 — aggregaatti voi olla vakaa vaikka yksikään tapaus ei ole
+
+Kolme ajoa samalla joukolla: summa 6/10, 5/10, 6/10 — näyttää vakaalta. Viestikohtaisesti sama
+data: id 19 tuotti 7, 6 ja 0 riviä; id 7 tuotti 4, 5 ja 2. Vakaa summa syntyi siitä että eri
+viestit epäonnistuivat eri ajoilla.
+
+Yleistettävä: **aggregaatin vakaus ei ole tapauskohtaisen vakauden todiste.** Jos päätös
+("korjasiko muutos tämän tapauksen") tehdään aggregaatista, se tehdään kohinasta. Raportoi
+tapauskohtainen jakauma ajojen yli, tai älä väitä korjanneesi yksittäistapausta. Tämän kierroksen
+promptimuutos (nimetty jakso = yksi tapahtuma) tuotti 5/10 vs 6/10 — ero on kohinan sisällä,
+joten muutos **peruttiin**: mittaamaton hyöty ei jää promptiin, koska jokainen sääntö promptissa
+maksaa huomiota myöhemmille säännöille.
+
+### Oppi 45 — vastaamaton kysymys on mittarin tulos, ei mallin
+
+Yksi viesti tuotti kaikilla kolmella ajolla 0 tapahtumaa. Syy ei ollut mallissa: agentti kysyi
+"mihin asti tämä toistuu?", ja evalin kanava on rakennettu vastaamaan **vain henkilökysymykseen**
+(gold-kentästä). Vastausta ei tullut, ja prompti sanoo — oikein — että vastaamattomaan toistoon ei
+luoda tapahtumaa. Mittari kirjasi tämän mallin epäonnistumiseksi.
+
+Yleistettävä: **agentti joka saa kysyä, mittaa myös vastaajaa.** Jos testikanava osaa vastata vain
+yhteen kysymystyyppiin, kaikki muut kysymykset muuttuvat hiljaisesti "ei tulosta" -riveiksi.
+Luokittele vastaamattomat kysymykset omaksi lokerokseen ennen kuin luet mitään yield-lukua.
+
+### Oppi 46 — jaksona esitetty aikataulu laajenee riveiksi, ja se on ainoa toistuva virhe
+
+Vakaa virhe kaikilla ajoilla: viesti jossa on nimetty monipäiväinen jakso ("uintiviikko 16.–20.2.")
+ja sen sisäinen päiväohjelma tuotti 7–9 tapahtumaa gold-odotuksen 3 sijaan — jokainen päivä ja
+tunti omaksi rivikseen. Yksi promptisääntö ei riittänyt (ks. Oppi 44). Tämä on sama ilmiö kuin
+Oppi 33 (jos tiedolle ei ole kenttää, malli tekee siitä oman rivin) — nyt käänteisenä: kun
+tapahtumamallissa ei ole "jakso jolla on sisäinen ohjelma", malli purkaa jakson riveiksi.
+Seuraava askel on siksi **tapahtumamallin** puolella (monipäiväinen tapahtuma jolla on
+ohjelmakenttä), ei promptin — ja se on mitattava erikseen.
+
+### Oppi 47 — vision maksaa VRAM:ia jota säädetty offload ei ole jättänyt
+
+Kuvasyötteen kytkeminen paikalliseen llama.cpp-palvelimeen ei ole pelkkä `--mmproj`-rivi. Palvelin
+oli viritetty maksimiin (eksperttilayerit GPU:lle sen verran kuin mahtuu, mitattu raja), ja
+projektorin lataus kaatoi koko palvelimen `cudaMalloc failed: out of memory` -virheeseen —
+`restart: always` teki siitä käynnistyssilmukan, ei yhtä virhettä. Korjaus oli
+`--no-mmproj-offload`: vision-enkooderi CPU:lle, painot GPU:lle entiseen tapaan.
+
+Yleistettävä kolmeen kohtaan: (1) **multimodaalisuus on erillinen muistivaraus**, joka kilpailee
+juuri sen viimeisen offload-layerin kanssa jonka joku on aiemmin mitannut maksimiksi; (2)
+enkooderin voi ajaa CPU:lla ilman että tekstipolku muuttuu — kuvan enkoodaus on kertaluontoinen
+kustannus per kuva eikä per token; (3) **kytke uusi kyky aina niin että vanha polku on erikseen
+todistettu ehjäksi jälkikäteen** — sama palvelin palvelee yhä tekstikutsut, ja "vision toimii"
+ei ole todiste siitä että teksti toimii.
+
+### Oppi 48 — malli lukee julisteen, mutta kirjoittaa erisnimet väärin
+
+Ensimmäinen oikea kuvakutsu (juliste → nimi, päivä, kello, paikka) osui kaikkiin kenttiin: nimi,
+`26.9.2026`, `15.30`, koko osoiterivi. Ainoa virhe oli **paikannimen kirjoitusasu** — yksi
+ylimääräinen kirjain keskellä. Se on merkityksetön ihmiselle ja kohtalokas koneelle: kaikki
+tunnistus joka nojaa nimen täsmäämiseen (paikkataulu, pseudonymisointi, duplikaatintunnistus)
+ohittaa väärin kirjoitetun nimen hiljaa. Erisnimen kohdalla kuvasyöte ei siis ole "sama kuin
+teksti, vain toisesta lähteestä": **täsmäävyys ei ole enää oletus, se on mitattava kenttä.**
+
+### Oppi 49 — kuva voittaa OCR:n siinä mitä pitää *ymmärtää*, häviää siinä mitä pitää *kopioida*
+
+7 julistekuvaa, 24 gold-tapahtumaa, sama prompti molemmille, 3 ajoa kumpaakin
+(`docs/mittaukset/t54-kuva-vs-ocr.json`). Polku A = kuva suoraan monimodaaliselle mallille,
+polku B = paikallinen OCR (tesseract, `fin`) → sama malli tekstinä. Vaiheittain, 72 gold-tapahtumaa
+per polku:
+
+| vaihe | A (kuva) | B (OCR) |
+|---|---|---|
+| oikea määrä tapahtumia | 19/21 kuvasta | 10/21 |
+| alku (päivä) osui | 65/72 | 45/72 |
+| kellonaika osui | 57/72 | 37/72 |
+| otsikko osui | 54/72 | 10/72 |
+| paikka osui | 29/62 | 35/45 |
+| kesto per kuva (mediaani) | 17,9 s | 3,7 s (+0,4 s OCR) |
+
+Ero ei ole tasainen vaan **jakautuu sen mukaan mitä tehtävä vaatii**. Otsikko on julisteissa
+tyyliteltyä tekstiä (logo, käsiala, kaareva ladonta): OCR pudottaa sen kokonaan (10/72), malli
+lukee sen kuvasta (54/72). Sama koskee taittoa: kahden sarakkeen tuntilista tuotti OCR:llä joka
+ajolla 5 ylimääräistä tapahtumaa, koska sarakkeet valuivat riveiksi — kuvasta luettuna sarakkeet
+pysyivät erillään. Huonoimmalla kuvalla (vino kuvakulma, teksti taustakuvan päällä) OCR tuotti
+1/4 tapahtumaa joka ajolla ja kuva 4/4.
+
+Käänteinen tulos on opettavaisin: **paikka meni useammin oikein OCR:llä.** Syy ei ole
+kirjoitusvirhe vaan **granulariteetti** — kuvasta lukiessa malli tiivistää paikan siksi nimeksi
+joka on julisteella isoimmalla (kaupunki), kun taas tekstistä lukiessa se kopioi paikkarivin
+sellaisenaan. Kuvasyötteessä malli siis *tulkitsee* kentän, tekstisyötteessä se *poimii* sen.
+Tiivistäminen on oikea käytös väärässä kentässä, ja korjaus kuuluu promptiin ("paikka on se rivi
+jolla juliste kertoo missä"), ei koodiin.
+
+Kolme yleistyvää sääntöä mille tahansa kuvasyötteelle:
+
+1. **OCR ei ole halvempi sama asia.** Se on eri syöte, joka säilyttää merkkijonot ja hävittää
+   rakenteen (taitto, korostus, tyylitelty teksti). Jos tehtävä nojaa rakenteeseen, OCR ei ole
+   varamies vaan eri tulos.
+2. **Nopeusero (5×) on hinta jonka voi maksaa kerran per kuva**, koska kuvia tulee kymmeniä
+   päivässä eikä tuhansia sekunnissa. Latenssi ei ratkaise valintaa silloin kun tarkkuusero on
+   kaksinkertainen.
+3. **Hybridi on houkutus jonka mittaus perusteli mutta jota ei kannata rakentaa ensin:** OCR:n
+   vahvuus (kirjaimellinen rivi) on korjattavissa promptilla polulla A, mutta A:n vahvuus
+   (tyylitelty otsikko, taitto) ei ole korjattavissa OCR:llä millään promptilla. Epäsymmetria
+   ratkaisee suunnan: paranna A:ta, älä liimaa B:tä siihen kiinni.
+
+### Oppi 50 — "kysyikö kun ei tiennyt" on oma vaiheensa, ja se on molempien polkujen heikoin
+
+Goldissa on 6 avointa kysymystä (puuttuva loppuaika, puuttuva paikka, toiston loppupäivä).
+Kumpikaan polku ei kysynyt luotettavasti: A 7/12, B 6/12 niistä kuvista joissa gold odottaa
+kysymystä — ja molemmat kysyivät joskus turhaan (A 4/9, B 3/9). Sama malli, sama prompti, sama
+kysymyskenttä: **kysymyskäytös ei periydy syötteen tarkkuudesta.** Kuva 5 (helpoin, yksi
+tapahtuma) tuotti kysymyksen joka ajolla A:lla ja ei yhtäkään B:llä, vaikka molemmat lukivat
+saman puuttuvan loppuajan oikein.
+
+Yksi asia meni kuitenkin oikein 100 %:sti molemmilla: **yksikään ajo ei keksinyt toistuvalle
+sarjalle loppupäivää** (0/72), vaikka goldissa on 8 sarjaa joilla loppua ei ole. Malli jättää
+kentän mieluummin pois kuin täyttää sen — eli epävarmuus *näkyy datassa* vaikka se ei aina
+*muotoudu kysymykseksi*. Tästä seuraa mittausohje: älä mittaa kysymistä yhtenä bittinä
+("kysyikö"), vaan erikseen (a) jäikö kenttä täyttämättä ja (b) päätyikö se kysymyslistalle.
+Ensimmäinen on mallin rehellisyys, toinen on promptin muoto — ja vain jälkimmäinen on rikki.
+
+### Oppi 51 — poisjätetty avain on näkymätön: `null` on se mitä malli osaa kysyä
+
+Oppi 50 jätti auki mistä (b) hajoaa. T57 mittasi sen: 4 promptivarianttia × 3 ajoa, sama
+7 kuvan gold, kysyminen kahtena suureena (§V43). Baseline kysyi puuttuvasta kentästä
+**11/15**, voittanut variantti **15/15** — ja tapauskohtaisesti, ei aggregaattina: se osui
+3/3 jokaisella kuvalla, kun baseline horjui juuri niissä kahdessa jotka olivat rikki.
+
+Vika oli yhdessä sanamuodossa. Baseline sanoi puuttuvasta kentästä *"kirjoitetaan vain jos
+juliste kertoo sen"* — ja malli teki juuri niin: **jätti avaimen kokonaan pois.** Kun sitten
+pyydettiin kysymään jokaisesta tyhjäksi jääneestä kentästä, mallilla ei ollut mitään mihin
+osoittaa. Poisjätetty avain ei ole tyhjä kenttä; se ei ole kenttä lainkaan. Kun sama kenttä
+vaadittiin kirjoittamaan `null`:iksi, kysymys syntyi joka kerta. Sama syy selittää Oppi 50:n
+mittarin: "0/72 keksittyä loppupäivää" ei ollutkaan pelkkää rehellisyyttä — kenttä puuttui.
+
+Kaksi sudenkuoppaa matkan varrella, molemmat mitattuja eikä arvattuja:
+
+1. **"Tyhjä kenttä on virhe" ajaa mallin hävittämään rakennetta, ei täydentämään sitä.**
+   Kaksisuuntainen sääntö ("tyhjä kenttä ilman kysymystä on virhe") sai mallin pudottamaan
+   koko `toistuu`-kentän ja purkamaan toistuvan sarjan yksittäisiksi kerroiksi — tyhjää ei
+   enää ollut, koska kenttää ei enää ollut. Sääntö pitää muotoilla `null`:in **puolesta**
+   ("`null` on oikea vastaus, se on se merkki jonka perusteella osataan kysyä"), ei sitä vastaan.
+2. **Liian leveä pakko vuotaa naapurikenttiin.** "Jokainen kenttä kirjoitetaan aina" tuotti
+   `toistuu: null` kertaluontoisiin tapahtumiin — toistuvuus muuttui tuntemattomaksi. `null`-pakko
+   kuuluu vain kentille jotka voivat aidosti puuttua, ei kentille jotka *päätellään*.
+
+Sivutuotteena kaksi asiaa parani ilman että niitä tavoiteltiin: turhat kysymykset **17 → 4**
+ja tapahtuman sisään upotetut kysymykset **13 → 0**. Kun mallille kertoo mistä kysytään, se
+lakkaa myös kysymästä mistä ei pidä. "Kysy kun et tiedä" tuottaa hälyä; "kysy jokaisesta
+`null`-kentästä, älä muusta" tuottaa listan.
+
+Kolme yleistyvää sääntöä mille tahansa rakenteista JSONia tuottavalle agentille:
+
+1. **Epävarmuus tarvitsee osoitteen.** Jos haluat mallin *raportoivan* puutteen, puutteella on
+   oltava paikka vastauksessa. Valinnainen kenttä ei ole puutteen paikka — se on puutteen
+   piilopaikka. Tee siitä pakollinen ja salli `null`.
+2. **Kysymyslista johdetaan vastauksesta, ei muistista.** Ohje "käy läpi mitkä kentät jäivät
+   `null`:iksi" toimii, koska malli lukee oman tuotoksensa; ohje "kysy jos jokin jäi epäselväksi"
+   ei toimi, koska se vetoaa muistikuvaan päättelystä.
+3. **Kiellä kieltämättä.** Rajoite joka nimeää tyhjyyden virheeksi optimoidaan pois väärästä
+   päästä: malli poistaa tyhjyyden, ei sen syytä. Kehystä sallittu arvo oikeaksi vastaukseksi.
+
+Mitattu `gemma4-26b`:llä (llama.cpp, vision `--mmproj`), `docs/mittaukset/t57-kysyminen.json`.
+
+### Oppi 52 — "toimii" ja "vastaa vanhaa" ovat eri väite: kutsukerros on oma muuttujansa
+
+Mittausasetelma rakennettiin suoralla HTTP-kutsulla, tuotanto ajaa agenttikehyksen läpi. Kun
+kuvasyöte siirrettiin kehyksen polulle, yksittäinen kutsu näytti täydelliseltä: oikea tapahtuma,
+oikea kellonaika, puuttuva kenttä `null`:ina, kysymys mukana, auditrivi kannassa. Sama gold
+mitattuna (3 ajoa kumpaakin, sama prompti, sama pisteytys) kertoi toista: **poimintavaiheet
+putosivat 66/72 → 54/72**, ja koko ero oli yhdessä kuvassa jossa toistuva sarja muuttui
+yksittäisiksi tapahtumiksi väärillä päivämäärillä.
+
+Se mitä kehys lisää promptiin, on mitattavissa proxylla ja oli tässä ~255 tokenia: tooli jota
+agentti ei mounttaa, sen rinnalla lohko joka *kieltää* kutsumasta sitä, kehyksen oma päiväysrivi
+ja liitteiden kuvausblokki — sekä `developer`-rooli `system`in sijaan. Houkutus on syyttää näitä.
+**Kukin niistä testattiin erikseen (3 ajoa vaikeimmalla kuvalla) eikä yksikään toistanut vikaa**,
+eikä myöskään proxyn näkemästä rungosta rekonstruoitu kopio. Syy jäi auki — ja se kirjattiin
+avoimeksi blokkeriksi eikä selitetty parhaalla arvauksella.
+
+Kolme yleistyvää sääntöä mille tahansa agenttikehyksen päälle rakennetulle projektille:
+
+1. **Kutsukerros on muuttuja, ei kuljetusputki.** Kehys kirjoittaa systempromptiin, valitsee
+   viestiroolin, lisää tooleja ja kehystää liitteet. Jos mittarisi ajaa kehyksen ohi, mittaat eri
+   järjestelmää kuin ajat. Aja sama gold molemmilla kerroksilla ennen kuin vaihdat.
+2. **Yksi onnistunut live-kutsu ei ole vastaavuustodiste.** Se todistaa että putki on kytketty —
+   arvokas asia, ja eri asia. Vastaavuus on jakauma, ja jakauman näkee vain toistamalla.
+3. **Kun eliminointi ei löydä syytä, kirjaa eliminoidut.** Lista "nämä viisi eivät sitä olleet,
+   näin ne testattiin" on seuraavalle kaivajalle arvokkaampi kuin uskottava selitys jota ei
+   koeteltu. Väärä syy suljetaan kalliimmin kuin avoin kysymys.
+
+Sivutuotteena kaksi kestävää sääntöä: **binääri ei mene auditointitauluun** (liite esitetään
+`tiedostonimi + sha256 + koko`, muuten auditointia ei jaksa kukaan lukea), ja **invarianttia ei
+löysennetä muutoksen tieltä** — kun kuvanluku rikkoi säännön "kutsukerros ei lue tiedostoja",
+oikea korjaus oli siirtää koodi omaan moduuliinsa, ei väljentää testiä.
+
+Mitattu `gemma4-26b`:llä (llama.cpp, vision `--mmproj`), `docs/mittaukset/t58-flue-vs-http.json`.
+
+### Oppi 53 — mittaa samplaus lukittuna, tai mittaat kolikonheittoa
+
+T58 jätti auki miksi Flue-kutsukerros häviää suoralle HTTP-kutsulle samalla promptilla. Ennen
+syyn etsimistä kysyttiin onko eroa olemassa: llama-serverin `GET /props` kertoi oletusten olevan
+`temperature 1.0, top_k 64, top_p 0.95, seed -1`. **Kaikki siihenastiset mittaukset oli siis ajettu
+täysin samplattuina** — ja T58:n viisi eliminointia oli tehty kolmella ajolla yhtä kuvaa kohti.
+
+Fluessa ei ole asiakaspuolen samplauskahvaa (`useModel`-optiot ovat `thinkingLevel` ja
+`compaction`, muu heittää), joten ainoa paikka jossa samplauksen voi lukita **yhtäläisesti**
+molemmille kerroksille on kutsun ja palvelimen väli. Proxy injektoi `temperature 0, top_k 1,
+seed 42` jokaiseen runkoon. Tulos (`docs/mittaukset/t59-kutsukerros.json`):
+
+| kerros | determ. | alku /24 | kuva 7 |
+|---|---|---|---|
+| http | **kyllä** (3/3 identtistä) | 19/19/19 | 2/5 joka kierros |
+| flue | **ei** (3 eri tulosta) | 19/16/19 | 0/5 joka kierros |
+
+Ero on aito ja deterministinen — mutta se olisi voinut yhtä hyvin olla kohinaa, eikä sitä tiennyt
+kukaan ennen kuin samplaus lukittiin. **Kolmen ajon eliminointi täydellä samplauksella ei ole
+todiste**, ja se oli tässä projektissa jo ehditty kirjata todisteeksi viisi kertaa.
+
+Flue-polun oma epädeterminismi selvisi rungosta: liitemanifesti renderöityy muotoon
+`<image id="att_dispatch_sub_01M0NA1M361QBAECR5NBCRS9S5_0" …/>`, jossa **submission-ULID on
+satunnainen ja menee promptiin mukaan** — 22 kutsua tuotti 21 uniikkia id:tä. Promptin tavut
+vaihtuvat joka kutsulla, joten greedy-dekoodauskaan ei toistu. Vakioidulla id:llä kierrokset
+olivat identtisiä.
+
+Kolme yleistyvää sääntöä:
+
+1. **Lukitse samplaus ennen kuin eliminoit mitään.** Muuten "ei toistanut vikaa" tarkoittaa
+   "ei toistanut vikaa niillä kolmella arvalla jotka satuin nostamaan".
+2. **Kehyksen generoimat tunnisteet promptissa ovat mittausmyrkkyä.** Etsi rungosta jokainen
+   kenttä joka vaihtuu ajojen välillä (id, aikaleima, istuntotunnus) ennen kuin uskot mihinkään
+   ajojen väliseen eroon.
+3. **Determinismi on halpaa ja se maksaa itsensä takaisin heti.** Kun ajo toistuu, yksi ajo
+   riittää siihen mihin ennen tarvittiin kolme — ja kolmen ajon epävarmuus katoaa kokonaan.
+
+Sivuhavainto joka menee intuitiota vastaan: `cache_prompt=false` **rikkoi** determinismin
+(täysi uudelleenprosessointi tuotti eri tuloksen kuin välimuistista jatkaminen), eli
+prompt-cache päällä on toistettavampi kuin pois.
+
+Mitattu `gemma4-26b`:llä (llama.cpp, vision `--mmproj`), `docs/mittaukset/t59-kutsukerros.json`.
+
+### Oppi 54 — kehyksen päiväysrivi on lokaali, ja lokaali on mitattava muuttuja
+
+Flue liittää systempromptin loppuun rivin jota mikään dokumentaatio ei mainitse:
+
+```js
+// composeSystemPrompt(), @flue/runtime 2.0.3
+pushSection(`Date: ${new Date().toLocaleDateString("en-US", {
+    weekday: "short", year: "numeric", month: "short", day: "numeric"
+})}`);
+```
+
+Lokaali on kirjaimellinen `"en-US"` — prosessin `LANG` ei vaikuta — eikä riville ole optiota,
+env-kytkintä tai ehtoa. Se on systempromptin **viimeinen** rivi, siis lähimpänä user-viestiä.
+
+Suomenkielisessä tehtävässä (suomenkielinen prompti, suomalaiset julisteet, `24.8. alkaen`)
+tämä tarkoittaa kahta päiväyskonventiota samassa promptissa. Mitattiin erikseen — molemmissa
+varianteissa **sama päivä**, ainoa ero on kirjoitusasu:
+
+| Date-rivi | alku /24 | kuva 9 |
+|---|---|---|
+| `Date: Fri, Aug 21, 2026` | 16/24 | 1/4 |
+| `Date: perjantai 21.8.2026` | **19/24** | **4/4** |
+
+Ratkaiseva ei siis ollut päivän *oikeellisuus* vaan **konventio**. Suomalaisessa muodossa
+flue-polku nousi http-baselinen tasolle ja kuva 9 osui täydellisesti — paremmin kuin http
+(2/4) koskaan osui.
+
+Ohje ei korvaa tavuja: variantti joka **kertoi mallille** että alla oleva englanninkielinen
+`Date:`-rivi on kehyksen lisäämä ja että päiväykset luetaan suomalaisittain, tuotti 16–17/24 ja
+menetti determinismin — huonommin kuin koskematon lähtötaso. Sama kuvio kuin Oppi 51:n sääntö 3
+(*kiellä kieltämättä*): rajoite joka nimeää häiriön optimoidaan pois väärästä päästä.
+
+Kaksi yleistyvää sääntöä:
+
+1. **Kehyksen lisäämä teksti on osa promptiasi, myös se jota et kirjoittanut.** Lue runko
+   proxyllä ja tarkista jokaisen rivin kieli ja muoto — ei vain sisältöä.
+2. **Seinäkello jäädytetyssä systempromptissa rikkoo toistettavuuden vuorokausirajalla.**
+   Rivi on `new Date()`, ja systemprompti jäädytetään initissä; sama komento eri päivänä ajaa
+   eri promptilla ilman että repossa muuttui mikään. Vertaa flue-polun lukuja vain saman
+   vuorokauden sisällä, tai vakioi rivi.
+
+Mitattu `gemma4-26b`:llä, `docs/mittaukset/t59-kutsukerros.json`.
+
+### Oppi 55 — kun konteksti tulee ihmiseltä, malli linkittää tarkasti mutta vain kysyttäessä
+
+Kuvasyötteeseen lisättiin ihmisen **saateteksti** ("tämä on ison lapsen juttu") ja mallille
+työkalu jolla se näkee perheen. Kysymys oli kaksisuuntainen: osuuko henkilö kun saate nimeää
+jonkun, ja **jääkö kenttä tyhjäksi kun se ei nimeä**. Ylilinkitys on pahempi vika kuin tyhjä,
+koska väärä henkilö näyttää kuittausnäkymässä oikealta.
+
+7 kuvaa × 3 saatetyyppiä × 3 ajoa, `gemma4-26b`:
+
+| saate | henkilö täytetty | oikein | väärin/ylimääräinen | kysyi henkilöstä |
+|---|---|---|---|---|
+| nimeää perheenjäsenen | 46/62 tapahtumaa | **46/46** | **0** | 0/20 kuvaa |
+| nimeää tuntemattoman | 1/60 | — | 1 | **20/20 kuvaa** |
+| ei saatetta | **0/66** | — | 0 | 0/20 |
+
+Kolme yleistyvää havaintoa:
+
+1. **Malli ei linkitä omasta aloitteestaan.** Ilman saatetta henkilökenttä jäi tyhjäksi 66/66
+   eikä työkalua kutsuttu kertaakaan — vaikka työkalu oli koko ajan tarjolla ja kenttä oli
+   skeemassa. Pelko ylilinkityksestä oli aiheeton, ja se olisi maksanut koodiportin jota ei
+   tarvittu (§C2: portti jota ei ole mitattu tarpeelliseksi).
+2. **"Älä valitse lähintä" toimii, kun sille annetaan tilalle teko.** Tuntematon nimi tuotti
+   kysymyksen 20/20 kuvassa ja arvauksen 1/60 tapahtumassa. Sääntö oli muodossa *kirjoita `null`
+   **ja** lisää kysymys* — pelkkä kielto ("älä arvaa") oli aiemmin tuottanut kentän
+   pudottamisen kokonaan (Oppi 51, sääntö 3).
+3. **Alilinkitys on hinta jonka malli maksaa varovaisuudesta.** Nimetyssä saatteessa 16/62
+   tapahtumaa jäi ilman henkilöä — ei väärin, vaan tyhjänä. Se on oikea suunta erehtyä, mutta
+   se tarkoittaa että kuittausnäkymän pitää sallia henkilön lisääminen käsin.
+
+Mittausmenetelmästä yksi oppi lisää: **varianttia ei voi mitata kutsukerroksen läpi jos agentti
+rakentaa promptin itse.** Ensimmäinen ajo mittasi tuotantopromptia varianttina (0/20 kenttää),
+koska `--rooli` vaikutti vain suoraan HTTP-polkuun; agentti luki oman tiedostonsa. Ja kun
+kysymismittari näytti heikommalta kuin T57:ssä, syy ei ollut prompti vaan kerros: sama
+tuotantoprompti samalla kerroksella tuotti saman luvun (11/15 vs 10/14). **Kontrolliajo samalla
+kerroksella on ainoa tapa erottaa promptin vaikutus kutsukerroksen vaikutuksesta.**
+
+Mitattu `gemma4-26b`:llä, `docs/mittaukset/t68-henkilo.json`.
+
+### Oppi 56 — "en saanut tästä irti" on rehellinen: malli ei keksi riviä, se lukee tai vaikenee
+
+Kuvasyötteen kolmas näkyvä luokka on `tyhja` (*"en saanut tästä kuvasta yhtään tapahtumaa irti"*).
+Riski on kaksisuuntainen: kuva josta **ei ole** saatavissa tapahtumaa ei saa tuottaa keksittyä
+riviä, ja juliste josta **on** ei saa päätyä laiskaan tyhjään. 5 ei-julistekuvaa + 2 gold-julistetta,
+3 ajoa, tuotantopolun läpi (`gemma4-26b`):
+
+| suunta | tulos |
+|---|---|
+| keksittyjä rivejä ei-julistekuvista | **0/15 ajoa** |
+| gold-juliste tuotti tapahtuman | **6/6 ajoa**, ehdotuksia 6, gold 6 |
+| aidosti lukukelvoton kuva → `tyhja` | 3/3 |
+| tekstitön / abstrakti kuva → `tyhja` | 6/6 |
+
+Kolme yleistyvää havaintoa:
+
+1. **Hallusinaatiopelko oli väärä pelko tässä vaiheessa.** Yksikään ajo ei tuottanut riviä
+   kuvasta jossa ei ollut tapahtumaa. Koodiportti joka olisi vaatinut "vähintään päivämäärä
+   ennen kuin rivi hyväksytään" olisi ollut portti ilmiölle jota ei mitattu olevan (§C2). Sama
+   kuvio kuin Oppi 55:ssä henkilön ylilinkityksellä.
+2. **Sumennus ei ole lukukelvottomuuden mitta.** Gaussin sumennus `sigma=18` näytti ihmisestä
+   lukukelvottomalta, mutta malli luki julisteen sen läpi oikein 2/3 (kolmas ajo tuotti
+   jäsentymättömän vastauksen). Vasta 14× alasskaalaus — jossa teksti on **tavuina poissa**
+   eikä vain epätarkka — tuotti `tyhja`n 3/3. Kun testijoukkoon rakennetaan "huono kuva",
+   huonous pitää todentaa mallilla eikä silmällä: odotus oli väärä, ei malli.
+3. **Rajaus on eri asia kuin sumennus.** Julisteen alanurkka ilman tapahtumatietoa tuotti
+   `tyhja`n 3/3 vaikka kuva oli terävä ja siinä oli tekstiä. Malli erottaa "en näe tätä" ja
+   "tässä ei ole tapahtumaa" — ja jälkimmäinen on juuri se, joka ilman `tyhja`-luokkaa olisi
+   valunut hiljaiseksi tyhjäksi virraksi.
+
+Yksi jäsentymätön vastaus 21 ajosta (`ei-jasentynyt`, sumennettu kuva) — se päätyi `virhe`-
+luokkaan eikä `tyhja`ksi, kuten pitääkin: harnessin vika ei saa näyttää mallin rehellisyydeltä.
+
+Mitattu `gemma4-26b`:llä, `docs/mittaukset/t63-tyhja.json`.
+
+### Oppi 57 — ehdoton kutsuehto saa toolin kutsutuksi, ja muistin kieltäminen saa mallin kirjoittamaan siitä
+
+Sama juliste kuvataan kahdesti. Ratkaisu annettiin mallille: tooli joka listaa raakana
+kalenterin tapahtumat ja kuittaamattomat ehdotukset, ja skeemakenttä `duplikaatti` johon malli
+merkitsee mihin riviin tämä on jo kirjattu. Riski on kaksisuuntainen kuten Opeissa 55–56:
+duplikaatin pitää osua, ja **eri tapahtuma ei saa kadota duplikaattina** — väärä merkintä
+piilottaa rivin ihmisen näkemättä.
+
+7 tapausta × 3 ajoa tuotantopolun läpi, muisti kylvetty ajamalla lähdekuva ensin (`gemma4-26b`):
+
+| suure | tuotantoprompti | variantti *"muisti ei ole lähde"* |
+|---|---|---|
+| kutsui muistitoolin | **21/21 ajoa** | 14/14 ajoa |
+| duplikaatti merkitty oikein (muistissa vastine) | **8/9 riviä** | 4/6 |
+| keksittyjä duplikaatteja (muistissa ei vastinetta) | **0/36 riviä** | 3/16 |
+| muistista kopioituja rivejä vastauksessa | **0** | 3 (yksi ajo: 8 riviä, gold 5) |
+
+Neljä yleistyvää havaintoa:
+
+1. **Ehdoton kutsuehto kutsutaan, ehdollinen ei.** Muistitooli kutsuttiin 21/21 ajossa;
+   perhetoolia (Oppi 55) ei kutsuttu kertaakaan ilman saatetta. Ero ei ole toolissa vaan
+   ehdossa: *"kun olet poiminut tapahtumat, katso muistista"* pätee aina, *"kun saate viittaa
+   johonkuhun"* ei pädä useimmiten. Tool-katvetta ei siis korjata kuvausta kiillottamalla vaan
+   kysymällä onko sen kutsuehto voimassa siinä ajossa jota mitataan.
+2. **Muistin nimeäminen kielletyksi lähteeksi saa mallin kirjoittamaan siitä.** Variantti lisäsi
+   yhden kappaleen: *"muisti ei ole lähde, jokainen kenttä luetaan kuvasta"*. Sillä promptilla
+   yksi ajo palautti kolme riviä jotka olivat **muistilistalta** eivätkä kuvasta — ja merkitsi
+   ne duplikaateiksi. Sama kuvio kuin Oppi 51:ssä (*"tyhjä kenttä on virhe"* → kentän
+   pudottaminen): kielto nostaa kielletyn asian mallin työmuistiin, ja ilman tilalle annettua
+   tekoa se päätyy vastaukseen. Variantti hylättiin mittauksella.
+3. **Duplikaatti on yhtä helppo molemmista muistin lähteistä.** Kuittaamaton ehdotus ja
+   kuitattu kalenteritapahtuma osuivat kumpikin 3/3 — yhden toolin kaksi listaa riittää, eikä
+   lähteen erottelu tarvinnut omaa sääntöä promptissa.
+4. **Vaikea negatiivi ei ollut vaikea.** Muistissa viisi tanssikurssia samasta salista samoina
+   viikonpäivinä, kohteena viisi *eri* kurssia samasta salista: 0 väärää merkintää 15/15
+   rivissä. Rakenteellinen vertailu (sama päivä + sama paikka) olisi merkinnyt niistä 7 —
+   eli koodiportti olisi tehnyt juuri sen virheen jonka malli välttää.
+
+Ainoa väärä merkintä tuli kuvasta jossa on **kahden eri julisteen paloja** (§R135): malli lukee
+siitä yhden tapahtuman, ja duplikaattimerkintä seuraa sitä kumman julisteen se luki — vika on
+lukemisessa, ei muistivertailussa.
+
+Mittausmenetelmästä yksi oppi lisää: **kuvamittauksen tiedostoon ei kirjoiteta mallin tekstiä
+edes pseudonymisoituna.** Ensimmäinen kirjoitus vuoti oikean tapahtuman nimen julkaisurajan yli,
+koska malli kirjoitti erisnimen väärin (Oppi 48) eikä väärin kirjoitettu nimi osu karttaan —
+mutta se on yhä oikea nimi. Vertailu tehdään skrubatusta tekstistä muistissa, tiedostoon menee
+luokka.
+
+Mitattu `gemma4-26b`:llä, `docs/mittaukset/t71-duplikaatti.json`.

@@ -41,4 +41,4 @@ Puhu `/kalenteri-pm`:lle. Se kirjoittaa speksin ja reitittää taskit domain-ski
 ## Ympäristö
 
 - Kotiserveri / LXC: vastaanotto ja ajastimet pyörivät täällä 24/7.
-- Vanha WhatsApp-botti: LXC 102 `10.0.0.128:8787/admin/` — korvattava, ks. `docs/vanha-botti.md` (paikallinen muistiinpano, ei julkisessa repossa).
+- Vanha WhatsApp-botti: LXC 102 `10.0.0.128:8787/admin/` — korvattava. Ideapankki, ei referenssitoteutus: featuret otetaan, toteutustapa ei.

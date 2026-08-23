@@ -76,7 +76,7 @@ Jokainen tunnistuksesta syntynyt rivi kantaa viitteen syötteeseen ja Gemma-kuts
 `10.0.0.128:/mnt/fast-storage/whatsapp-data/bot.db` (LXC 102, vanha WhatsApp-botti). Sieltä
 **poimitaan** evalmateriaalia fixtureiksi (`tests/fixtures/`) — sitä ei kysellä ajon aikana eikä
 mikään koodipolku saa riippua siitä. Taulut: `messages`, `events`, `persons`, `person_aliases`,
-`ai_calls`, `trace_steps`. Ks. `docs/vanha-botti.md`.
+`ai_calls`, `trace_steps` — viesti → ai_call → trace_step -ketju, josta gold-luokitus johdetaan.
 
 ## Verifiointi (tämän skillin oma)
 

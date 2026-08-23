@@ -1,0 +1,454 @@
+{
+  "mittaus": "T10 kierros 4 — monitapahtumaisten viestien tapahtumamäärä",
+  "pvm": "2026-08-20",
+  "malli": "gemma4-26b",
+  "polku": "silmukka-agentti (scripts/t9-eval.mjs --luokat monta-tapahtumaa)",
+  "joukko": "gold monta-tapahtumaa, 10 tekstiviestiä (id 6,7,13,14,17,19,26,29,31,36), 26 aikavertailtavaa gold-tapahtumaa",
+  "mittarin_korjaus": {
+    "ennen": "tapahtumamaara_oikein = (rivit.length === 1) — kiinteä 1 riippumatta goldista; aika/otsikko vain rivit[0] vs gold.tapahtumat[0]",
+    "jalkeen": "tapahtumamaara_oikein = (rivit.length === gold.tapahtumat.length); ajat verrataan joukkona (montako gold-alkua löytyi kannasta)",
+    "miksi": "vanha mittari merkitsi 6 tapahtuman oikean poiminnan virheeksi ja yhden rivin alipoiminnan oikeaksi — spec 003 §R83:n 24/48 mittasi mittaria, ei mallia"
+  },
+  "ajot": {
+    "A_lahtotaso": {
+      "prompti": "roles/silmukka.md muuttamaton",
+      "vaiheet": {
+        "kutsu-onnistui": {
+          "n": 10,
+          "osuus": 1
+        },
+        "loi-tapahtuman": {
+          "n": 8,
+          "osuus": 0.8
+        },
+        "tapahtumamaara-oikein-vertailukelpoisista": {
+          "n": 6,
+          "kaikkiaan": 10
+        },
+        "idempotenssi-ei-vertailukelpoinen": {
+          "n": 0,
+          "kaikkiaan": 10
+        },
+        "kysyi-ihmiselta": {
+          "n": 7,
+          "osuus": 0.7
+        },
+        "portti-hylkasi": {
+          "n": 0,
+          "osuus": 0
+        },
+        "gold-alkuja-loytyi": {
+          "n": 23,
+          "kaikkiaan": 26
+        },
+        "paiva-oikein-luoduista": {
+          "n": 7,
+          "kaikkiaan": 8
+        },
+        "alku-oikein-luoduista": {
+          "n": 7,
+          "kaikkiaan": 8
+        },
+        "otsikko-jarkeva-luoduista": {
+          "n": 8,
+          "kaikkiaan": 8
+        }
+      },
+      "henkilo": {
+        "oikein": 6,
+        "unclear-oikein": 3,
+        "puuttuu": 1,
+        "keksitty": 0,
+        "vaara": 0
+      },
+      "per_viesti": [
+        {
+          "id": 6,
+          "sai": 7,
+          "odotettu": 3,
+          "alkuja_loytyi": 3,
+          "aikavertailtavia": 3,
+          "kysyi": false,
+          "maara_oikein": false
+        },
+        {
+          "id": 7,
+          "sai": 4,
+          "odotettu": 6,
+          "alkuja_loytyi": 2,
+          "aikavertailtavia": 3,
+          "kysyi": true,
+          "maara_oikein": false
+        },
+        {
+          "id": 13,
+          "sai": 2,
+          "odotettu": 2,
+          "alkuja_loytyi": 2,
+          "aikavertailtavia": 2,
+          "kysyi": true,
+          "maara_oikein": true
+        },
+        {
+          "id": 14,
+          "sai": 2,
+          "odotettu": 2,
+          "alkuja_loytyi": 2,
+          "aikavertailtavia": 2,
+          "kysyi": true,
+          "maara_oikein": true
+        },
+        {
+          "id": 17,
+          "sai": 2,
+          "odotettu": 2,
+          "alkuja_loytyi": 2,
+          "aikavertailtavia": 2,
+          "kysyi": false,
+          "maara_oikein": true
+        },
+        {
+          "id": 19,
+          "sai": 7,
+          "odotettu": 5,
+          "alkuja_loytyi": 5,
+          "aikavertailtavia": 5,
+          "kysyi": false,
+          "maara_oikein": false
+        },
+        {
+          "id": 26,
+          "sai": 3,
+          "odotettu": 3,
+          "alkuja_loytyi": 3,
+          "aikavertailtavia": 3,
+          "kysyi": true,
+          "maara_oikein": true
+        },
+        {
+          "id": 29,
+          "sai": 4,
+          "odotettu": 4,
+          "alkuja_loytyi": 4,
+          "aikavertailtavia": 4,
+          "kysyi": true,
+          "maara_oikein": true
+        },
+        {
+          "id": 31,
+          "sai": 0,
+          "odotettu": 0,
+          "alkuja_loytyi": 0,
+          "aikavertailtavia": 0,
+          "kysyi": true,
+          "maara_oikein": true
+        },
+        {
+          "id": 36,
+          "sai": 0,
+          "odotettu": 2,
+          "alkuja_loytyi": 0,
+          "aikavertailtavia": 2,
+          "kysyi": true,
+          "maara_oikein": false
+        }
+      ]
+    },
+    "B_promptimuutos": {
+      "prompti": "lisatty saanto: nimetty jakso on yksi tapahtuma, ei paiviensa summa",
+      "vaiheet": {
+        "kutsu-onnistui": {
+          "n": 9,
+          "osuus": 0.9
+        },
+        "loi-tapahtuman": {
+          "n": 7,
+          "osuus": 0.7
+        },
+        "tapahtumamaara-oikein-vertailukelpoisista": {
+          "n": 5,
+          "kaikkiaan": 10
+        },
+        "idempotenssi-ei-vertailukelpoinen": {
+          "n": 0,
+          "kaikkiaan": 10
+        },
+        "kysyi-ihmiselta": {
+          "n": 6,
+          "osuus": 0.6
+        },
+        "portti-hylkasi": {
+          "n": 1,
+          "osuus": 0.1
+        },
+        "gold-alkuja-loytyi": {
+          "n": 20,
+          "kaikkiaan": 26
+        },
+        "paiva-oikein-luoduista": {
+          "n": 7,
+          "kaikkiaan": 7
+        },
+        "alku-oikein-luoduista": {
+          "n": 6,
+          "kaikkiaan": 7
+        },
+        "otsikko-jarkeva-luoduista": {
+          "n": 7,
+          "kaikkiaan": 7
+        }
+      },
+      "henkilo": {
+        "oikein": 5,
+        "unclear-oikein": 3,
+        "puuttuu": 2,
+        "keksitty": 0,
+        "vaara": 0
+      },
+      "per_viesti": [
+        {
+          "id": 6,
+          "sai": 9,
+          "odotettu": 3,
+          "alkuja_loytyi": 2,
+          "aikavertailtavia": 3,
+          "kysyi": false,
+          "maara_oikein": false
+        },
+        {
+          "id": 7,
+          "sai": 5,
+          "odotettu": 6,
+          "alkuja_loytyi": 3,
+          "aikavertailtavia": 3,
+          "kysyi": false,
+          "maara_oikein": false
+        },
+        {
+          "id": 13,
+          "sai": 2,
+          "odotettu": 2,
+          "alkuja_loytyi": 2,
+          "aikavertailtavia": 2,
+          "kysyi": true,
+          "maara_oikein": true
+        },
+        {
+          "id": 14,
+          "sai": 2,
+          "odotettu": 2,
+          "alkuja_loytyi": 2,
+          "aikavertailtavia": 2,
+          "kysyi": true,
+          "maara_oikein": true
+        },
+        {
+          "id": 17,
+          "sai": 2,
+          "odotettu": 2,
+          "alkuja_loytyi": 2,
+          "aikavertailtavia": 2,
+          "kysyi": false,
+          "maara_oikein": true
+        },
+        {
+          "id": 19,
+          "sai": 6,
+          "odotettu": 5,
+          "alkuja_loytyi": 5,
+          "aikavertailtavia": 5,
+          "kysyi": false,
+          "maara_oikein": false
+        },
+        {
+          "id": 26,
+          "sai": 0,
+          "odotettu": 3,
+          "alkuja_loytyi": 0,
+          "aikavertailtavia": 3,
+          "kysyi": true,
+          "maara_oikein": false
+        },
+        {
+          "id": 29,
+          "sai": 4,
+          "odotettu": 4,
+          "alkuja_loytyi": 4,
+          "aikavertailtavia": 4,
+          "kysyi": true,
+          "maara_oikein": true
+        },
+        {
+          "id": 31,
+          "sai": 0,
+          "odotettu": 0,
+          "alkuja_loytyi": 0,
+          "aikavertailtavia": 0,
+          "kysyi": true,
+          "maara_oikein": true
+        },
+        {
+          "id": 36,
+          "sai": 0,
+          "odotettu": 2,
+          "alkuja_loytyi": 0,
+          "aikavertailtavia": 2,
+          "kysyi": true,
+          "maara_oikein": false
+        }
+      ]
+    },
+    "C_toisto": {
+      "prompti": "sama kuin A (muutos peruttu)",
+      "vaiheet": {
+        "kutsu-onnistui": {
+          "n": 10,
+          "osuus": 1
+        },
+        "loi-tapahtuman": {
+          "n": 7,
+          "osuus": 0.7
+        },
+        "tapahtumamaara-oikein-vertailukelpoisista": {
+          "n": 6,
+          "kaikkiaan": 10
+        },
+        "idempotenssi-ei-vertailukelpoinen": {
+          "n": 0,
+          "kaikkiaan": 10
+        },
+        "kysyi-ihmiselta": {
+          "n": 7,
+          "osuus": 0.7
+        },
+        "portti-hylkasi": {
+          "n": 0,
+          "osuus": 0
+        },
+        "gold-alkuja-loytyi": {
+          "n": 17,
+          "kaikkiaan": 26
+        },
+        "paiva-oikein-luoduista": {
+          "n": 6,
+          "kaikkiaan": 7
+        },
+        "alku-oikein-luoduista": {
+          "n": 5,
+          "kaikkiaan": 7
+        },
+        "otsikko-jarkeva-luoduista": {
+          "n": 7,
+          "kaikkiaan": 7
+        }
+      },
+      "henkilo": {
+        "oikein": 5,
+        "unclear-oikein": 3,
+        "puuttuu": 2,
+        "keksitty": 0,
+        "vaara": 0
+      },
+      "per_viesti": [
+        {
+          "id": 6,
+          "sai": 7,
+          "odotettu": 3,
+          "alkuja_loytyi": 2,
+          "aikavertailtavia": 3,
+          "kysyi": false,
+          "maara_oikein": false
+        },
+        {
+          "id": 7,
+          "sai": 2,
+          "odotettu": 6,
+          "alkuja_loytyi": 2,
+          "aikavertailtavia": 3,
+          "kysyi": true,
+          "maara_oikein": false
+        },
+        {
+          "id": 13,
+          "sai": 2,
+          "odotettu": 2,
+          "alkuja_loytyi": 2,
+          "aikavertailtavia": 2,
+          "kysyi": true,
+          "maara_oikein": true
+        },
+        {
+          "id": 14,
+          "sai": 2,
+          "odotettu": 2,
+          "alkuja_loytyi": 2,
+          "aikavertailtavia": 2,
+          "kysyi": true,
+          "maara_oikein": true
+        },
+        {
+          "id": 17,
+          "sai": 2,
+          "odotettu": 2,
+          "alkuja_loytyi": 2,
+          "aikavertailtavia": 2,
+          "kysyi": false,
+          "maara_oikein": true
+        },
+        {
+          "id": 19,
+          "sai": 0,
+          "odotettu": 5,
+          "alkuja_loytyi": 0,
+          "aikavertailtavia": 5,
+          "kysyi": true,
+          "maara_oikein": false
+        },
+        {
+          "id": 26,
+          "sai": 3,
+          "odotettu": 3,
+          "alkuja_loytyi": 3,
+          "aikavertailtavia": 3,
+          "kysyi": true,
+          "maara_oikein": true
+        },
+        {
+          "id": 29,
+          "sai": 4,
+          "odotettu": 4,
+          "alkuja_loytyi": 4,
+          "aikavertailtavia": 4,
+          "kysyi": false,
+          "maara_oikein": true
+        },
+        {
+          "id": 31,
+          "sai": 0,
+          "odotettu": 0,
+          "alkuja_loytyi": 0,
+          "aikavertailtavia": 0,
+          "kysyi": true,
+          "maara_oikein": true
+        },
+        {
+          "id": 36,
+          "sai": 0,
+          "odotettu": 2,
+          "alkuja_loytyi": 0,
+          "aikavertailtavia": 2,
+          "kysyi": true,
+          "maara_oikein": false
+        }
+      ]
+    }
+  },
+  "johtopaatos": {
+    "maara_oikein": "A 6/10, B 5/10, C 6/10 — promptimuutoksen ero on kohinan sisalla, muutos peruttu",
+    "hajonta": "viestikohtainen hajonta on suuri (id 19: 7/6/0 rivia, id 7: 4/5/2) vaikka summa pysyy 5-6/10 — yksi ajo ei todista viestikohtaista korjausta",
+    "vakaat_onnistumiset": "id 13,14,17,29,31 oikein kaikilla kolmella ajolla",
+    "vakaa_virhe": "id 6 ylipoimii aina (7/9/7 rivia vs gold 3): viestin liitteena oleva uintiviikon lukujarjestys laajenee paiva- ja tuntikohtaisiksi riveiksi",
+    "mittarin_raja": "id 36 tuottaa aina 0 rivia: agentti kysyy mihin asti toisto jatkuu, mutta evalin kanava vastaa vain henkilokysymykseen — vastaamaton kysymys johtaa promptin mukaan siihen ettei tapahtumaa luoda. Vika on mittarissa, ei mallissa",
+    "gold_raja": "id 7:n gold sisaltaa kolme viikkotasoista tapahtumaa (viikko 9/11/12 ilman paivamaaraa) joita tapahtumamalli ei osaa ilmaista"
+  }
+}

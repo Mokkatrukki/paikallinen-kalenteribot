@@ -95,6 +95,71 @@
       "muodot": [
         "Kuusimajalle"
       ]
+    },
+    {
+      "nimi": "Pohjanranta",
+      "laji": "kaupunki (tapahtumakaupunki, kulttuuripääkaupunkivuosi)",
+      "muodot": [
+        "Pohjanranta",
+        "Pohjanrannan"
+      ]
+    },
+    {
+      "nimi": "Peltola",
+      "laji": "taajama — konserttitalo",
+      "muodot": [
+        "Peltola",
+        "Peltolan",
+        "Peltolaan"
+      ]
+    },
+    {
+      "nimi": "Koivuharju",
+      "laji": "kaupunginosa — tanssitunnit",
+      "muodot": [
+        "Koivuharju",
+        "Koivuharjun"
+      ]
+    },
+    {
+      "nimi": "Virtaniemi",
+      "laji": "kaupunginosa — tanssitunnit",
+      "muodot": [
+        "Virtaniemi",
+        "Virtaniemen"
+      ]
+    },
+    {
+      "nimi": "Kallioaho",
+      "laji": "kaupunginosa — koulu, taidekoulun tunnit",
+      "muodot": [
+        "Kallioaho",
+        "Kallioahon"
+      ]
+    },
+    {
+      "nimi": "Lehtosaaret",
+      "laji": "puisto — kesäteatteri",
+      "muodot": [
+        "Lehtosaaret",
+        "Lehtosaarten"
+      ]
+    },
+    {
+      "nimi": "Sammalpuisto",
+      "laji": "puisto — festivaalialue",
+      "muodot": [
+        "Sammalpuisto",
+        "Sammalpuistossa"
+      ]
+    },
+    {
+      "nimi": "Sointutalo",
+      "laji": "konserttitalo (Sointusali)",
+      "muodot": [
+        "Sointutalo",
+        "Sointusali"
+      ]
     }
   ],
   "muut": [
@@ -135,5 +200,44 @@
       "laji": "kotihakemisto dokumenteissa"
     }
   ],
-  "_valinta": "Pseudonyymi ei saa olla suomen sanan osajono: 'Onni' osui 'epäonnistuu':aan ja 'Aada' 'kaadaa':an, ja tests/perhe.test.ts:n 'nimiä ei esiinny src/:ssä' -tarkistus muuttui kohinaksi. Uusi nimi tarkistetaan: grep -rniE '<nimi>' src/ scripts/ → 0 osumaa."
+  "_valinta": "Pseudonyymi ei saa olla suomen sanan osajono: 'Onni' osui 'epäonnistuu':aan ja 'Aada' 'kaadaa':an, ja tests/perhe.test.ts:n 'nimiä ei esiinny src/:ssä' -tarkistus muuttui kohinaksi. Uusi nimi tarkistetaan: grep -rniE '<nimi>' src/ scripts/ → 0 osumaa.",
+  "toimijat": [
+    {
+      "nimi": "Teatteri Kiiltomato",
+      "laji": "kesäteatteri"
+    },
+    {
+      "nimi": "Tanssikoulu Hetki",
+      "laji": "tanssikoulu"
+    },
+    {
+      "nimi": "ARSI",
+      "laji": "kaupungin opiston taidekoulu"
+    },
+    {
+      "nimi": "Loimu Kukkafestivaali",
+      "laji": "kukkafestivaali"
+    },
+    {
+      "nimi": "Pikku Herneen Orkesteri",
+      "laji": "lastenmusiikkiyhtye"
+    },
+    {
+      "nimi": "POLKU",
+      "laji": "liikuntatapahtuma"
+    },
+    {
+      "nimi": "Simpukka",
+      "laji": "lastenkulttuurikeskus"
+    },
+    {
+      "nimi": "Soiva Sammakko",
+      "laji": "lastenkonserttisarja"
+    },
+    {
+      "nimi": "River Art Days",
+      "laji": "taidetapahtuman englanninkielinen nimi"
+    }
+  ],
+  "_kuvat": "Kuvasyötteen lähdekuvat EIVÄT tule repoon (SPEC V6 §T51): portti lukee tekstiä, joten pseudonymisointi ei yllä pikseleihin. Kuvat asuvat `kuvat/`-hakemistossa joka on .gitignoressa; repoon menee vain niistä johdettu pseudonymisoitu gold."
 }

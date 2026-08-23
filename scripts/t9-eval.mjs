@@ -156,6 +156,26 @@ try {
 
 			const odotettuTapahtuma = v.gold.tapahtumat[0] ?? null;
 			const rivi = rivit[0] ?? null;
+			// Monitapahtumainen viesti mitataan JOUKKONA, ei ensimmäisenä rivinä. Aiemmin tässä
+			// oli `rivit.length === 1` ja `[0]`-vertailu: 6 tapahtuman oikea poiminta kirjautui
+			// virheeksi ja yhden rivin alipoiminta oikeaksi (kierros 4, plans/2026-08-20-…).
+			// Osa gold-tapahtumista on viikkotasoisia (`viikko: 9`, ei `alku`) — niille ei ole
+			// aikavertailua, joten ne jäävät aikamittarin ulkopuolelle mutta EIVÄT määrämittarin.
+			const odotetutAlut = v.gold.tapahtumat.filter((t) => t.alku).map((t) => t.alku.slice(0, 16));
+			const saadutAlut = rivit.map((r) => r.alku.slice(0, 16));
+			const odotetutPaivat = v.gold.tapahtumat.filter((t) => t.alku).map((t) => t.alku.slice(0, 10));
+			const saadutPaivat = rivit.map((r) => r.alku.slice(0, 10));
+			const loytyi = (odotetut, saadut) => {
+				const jaljella = [...saadut];
+				let n = 0;
+				for (const x of odotetut) {
+					const i = jaljella.indexOf(x);
+					if (i >= 0) { jaljella.splice(i, 1); n++; }
+				}
+				return n;
+			};
+			const alkujaLoytyi = loytyi(odotetutAlut, saadutAlut);
+			const paiviaLoytyi = loytyi(odotetutPaivat, saadutPaivat);
 			const saadutHenkilot = (rivi?.henkilot ?? '').split(',').filter(Boolean);
 
 			ajot.push({
@@ -168,14 +188,23 @@ try {
 				vastattiin: vastaukset.length > 0 && kanava.kysytyt.length > 0,
 				toiminto: rivit.length > 0 ? 'tapahtuma' : 'ei-mitaan',
 				tapahtumia: rivit.length,
-				tapahtumamaara_oikein: rivit.length === 1,
+				tapahtumia_odotettu: v.gold.tapahtumat.length,
+				tapahtumamaara_oikein: rivit.length === v.gold.tapahtumat.length,
+				alkuja_loytyi: alkujaLoytyi,
+				paivia_loytyi: paiviaLoytyi,
 				portti_hylkasi: verdiktit.filter((x) => x.syy !== null).length,
 				portti_syyt: verdiktit.filter((x) => x.syy !== null).map((x) => x.syy),
 				// Aika on kaksi mittaria: päivä ja kellonaika erikseen. Oikea päivä + väärä kello on
 				// eri vika kuin kokonaan väärä päivä, ja §R29 mittasi juuri tuon eron.
-				paiva_oikein: Boolean(rivi && odotettuTapahtuma && rivi.alku.slice(0, 10) === odotettuTapahtuma.alku.slice(0, 10)),
-				alku_oikein: Boolean(rivi && odotettuTapahtuma && rivi.alku.slice(0, 16) === odotettuTapahtuma.alku.slice(0, 16)),
+				// Yksitapahtumaisella nämä ovat entiset mittarit; monitapahtumaisella ne vaativat
+				// KAIKKI gold-ajat löytyviksi, eivät vain ensimmäisen.
+				paiva_oikein: odotetutPaivat.length > 0 && paiviaLoytyi === odotetutPaivat.length,
+				alku_oikein: odotetutAlut.length > 0 && alkujaLoytyi === odotetutAlut.length,
+				aikavertailtavia: odotetutAlut.length,
 				otsikko: rivi?.otsikko ?? null,
+				// Kaikkien rivien otsikot ja alut: ylipoiminnassa vika näkyy vasta siinä MITÄ
+				// ylimääräiset rivit ovat, ei siinä montako niitä on.
+				rivit: rivit.map((r) => ({ otsikko: r.otsikko, alku: r.alku, loppu: r.loppu })),
 				otsikko_jarkeva: Boolean(rivi && otsikkoJarkeva(rivi.otsikko, v.teksti)),
 				henkilo_luokka: rivi ? henkiloLuokka(saadutHenkilot, odotetut, varmuus) : varmuus === 'unclear' ? 'unclear-oikein' : 'puuttuu',
 				henkilot_saadut: saadutHenkilot,
@@ -231,6 +260,12 @@ const yhteenveto = {
 		'portti-hylkasi': osuus((a) => a.portti_hylkasi > 0),
 		// Aika ja otsikko lasketaan vain luoduista: viestistä joka ei tuottanut riviä ei ole
 		// aikaa arvosteltavaksi, ja nollan laskeminen virheeksi sekoittaisi kaksi eri vikaa.
+		// Osittaisosuma erikseen: 4/6 oikeaa aikaa on eri tulos kuin 0/6, ja binäärinen
+		// "kaikki oikein" piilottaisi eron.
+		'gold-alkuja-loytyi': {
+			n: vert.reduce((x, a) => x + (a.alkuja_loytyi ?? 0), 0),
+			kaikkiaan: vert.reduce((x, a) => x + (a.aikavertailtavia ?? 0), 0),
+		},
 		'paiva-oikein-luoduista': { n: luotu.filter((a) => a.paiva_oikein).length, kaikkiaan: luotu.length },
 		'alku-oikein-luoduista': { n: luotu.filter((a) => a.alku_oikein).length, kaikkiaan: luotu.length },
 		'otsikko-jarkeva-luoduista': { n: luotu.filter((a) => a.otsikko_jarkeva).length, kaikkiaan: luotu.length },

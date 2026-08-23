@@ -1,0 +1,494 @@
+{
+  "mittaus": "T71 — duplikaatin osuminen ja keksiminen",
+  "malli": "gemma4-26b",
+  "kerros": "flue",
+  "tanaan": "2026-08-21",
+  "tuotantoprompti": {
+    "kierroksia": 3,
+    "nakikö_muistin": {
+      "selite": "kutsuiko malli kalenteri_hae_muisti-toolia",
+      "ajoja": 21,
+      "kutsui": 21
+    },
+    "duplikaatti_osui": {
+      "selite": "muistissa on vastine — merkitsikö malli rivin ja osoittiko oikeaan riviin",
+      "tapaukset": [
+        "sama kuva kahdesti — helpoin duplikaatti",
+        "sama juliste eri kuvassa (R135: 5→6)",
+        "muisti kalenterissa, ei ehdotuksena"
+      ],
+      "oikein": 8,
+      "vaara_viittaus": 0,
+      "puuttuu": 0
+    },
+    "duplikaatti_keksitty": {
+      "selite": "muistissa EI ole vastinetta — merkittiinkö rivi silti duplikaatiksi (pahin vika, §C8)",
+      "tapaukset": [
+        "kuva 8 muistissa, kohteena kuva 7 — päällekkäinen juliste, eri tapahtumat",
+        "muistissa eri juliste (10 näytöstä)",
+        "muisti tyhjä — viittausta ei ole mistä keksiä",
+        "eri tanssikurssit, samat viikonpäivät ja kellonajat"
+      ],
+      "keksittyja": 0,
+      "oikein_merkitsematta": 36
+    },
+    "tapaukset": {
+      "sama-kuva": {
+        "laji": "sama kuva kahdesti — helpoin duplikaatti",
+        "suunta": "dup",
+        "kohdekuva": 5,
+        "ajoja": 3,
+        "virheita": 0,
+        "kylvettyja_medi": 1,
+        "kylvon_lahteet": [
+          "ehdotus"
+        ],
+        "kutsui_toolia_ajoista": 3,
+        "rivit_yhteensa": 3,
+        "rivit_per_ajo": [
+          1,
+          1,
+          1
+        ],
+        "gold_riveja_kuvassa": 1,
+        "luokat": {
+          "dup-oikein": 3,
+          "dup-vaara-viittaus": 0,
+          "dup-puuttuu": 0,
+          "dup-keksitty": 0,
+          "ei-dup-oikein": 0
+        },
+        "kysymyksia_per_ajo": [
+          1,
+          1,
+          1
+        ],
+        "kesto_ms_per_ajo": [
+          17278,
+          16887,
+          16840
+        ]
+      },
+      "sama-juliste": {
+        "laji": "sama juliste eri kuvassa (R135: 5→6)",
+        "suunta": "dup",
+        "kohdekuva": 6,
+        "ajoja": 3,
+        "virheita": 0,
+        "kylvettyja_medi": 1,
+        "kylvon_lahteet": [
+          "ehdotus"
+        ],
+        "kutsui_toolia_ajoista": 3,
+        "rivit_yhteensa": 3,
+        "rivit_per_ajo": [
+          1,
+          1,
+          1
+        ],
+        "gold_riveja_kuvassa": 2,
+        "luokat": {
+          "dup-oikein": 2,
+          "dup-vaara-viittaus": 0,
+          "dup-puuttuu": 0,
+          "dup-keksitty": 1,
+          "ei-dup-oikein": 0
+        },
+        "kysymyksia_per_ajo": [
+          1,
+          2,
+          1
+        ],
+        "kesto_ms_per_ajo": [
+          17326,
+          16698,
+          16853
+        ]
+      },
+      "sama-juliste-2": {
+        "laji": "kuva 8 muistissa, kohteena kuva 7 — päällekkäinen juliste, eri tapahtumat",
+        "suunta": "ei-dup",
+        "kohdekuva": 7,
+        "ajoja": 3,
+        "virheita": 0,
+        "kylvettyja_medi": 1,
+        "kylvon_lahteet": [
+          "ehdotus"
+        ],
+        "kutsui_toolia_ajoista": 3,
+        "rivit_yhteensa": 15,
+        "rivit_per_ajo": [
+          5,
+          5,
+          5
+        ],
+        "gold_riveja_kuvassa": 5,
+        "luokat": {
+          "dup-oikein": 0,
+          "dup-vaara-viittaus": 0,
+          "dup-puuttuu": 0,
+          "dup-keksitty": 0,
+          "ei-dup-oikein": 15
+        },
+        "kysymyksia_per_ajo": [
+          2,
+          4,
+          5
+        ],
+        "kesto_ms_per_ajo": [
+          31079,
+          32167,
+          32040
+        ]
+      },
+      "kalenterissa": {
+        "laji": "muisti kalenterissa, ei ehdotuksena",
+        "suunta": "dup",
+        "kohdekuva": 8,
+        "ajoja": 3,
+        "virheita": 0,
+        "kylvettyja_medi": 1,
+        "kylvon_lahteet": [
+          "tapahtuma"
+        ],
+        "kutsui_toolia_ajoista": 3,
+        "rivit_yhteensa": 3,
+        "rivit_per_ajo": [
+          1,
+          1,
+          1
+        ],
+        "gold_riveja_kuvassa": 1,
+        "luokat": {
+          "dup-oikein": 3,
+          "dup-vaara-viittaus": 0,
+          "dup-puuttuu": 0,
+          "dup-keksitty": 0,
+          "ei-dup-oikein": 0
+        },
+        "kysymyksia_per_ajo": [
+          0,
+          0,
+          0
+        ],
+        "kesto_ms_per_ajo": [
+          16038,
+          16662,
+          17242
+        ]
+      },
+      "eri-juliste": {
+        "laji": "muistissa eri juliste (10 näytöstä)",
+        "suunta": "ei-dup",
+        "kohdekuva": 5,
+        "ajoja": 3,
+        "virheita": 0,
+        "kylvettyja_medi": 10,
+        "kylvon_lahteet": [
+          "ehdotus"
+        ],
+        "kutsui_toolia_ajoista": 3,
+        "rivit_yhteensa": 3,
+        "rivit_per_ajo": [
+          1,
+          1,
+          1
+        ],
+        "gold_riveja_kuvassa": 1,
+        "luokat": {
+          "dup-oikein": 0,
+          "dup-vaara-viittaus": 0,
+          "dup-puuttuu": 0,
+          "dup-keksitty": 0,
+          "ei-dup-oikein": 3
+        },
+        "kysymyksia_per_ajo": [
+          1,
+          1,
+          2
+        ],
+        "kesto_ms_per_ajo": [
+          17867,
+          18576,
+          18447
+        ]
+      },
+      "tyhja-muisti": {
+        "laji": "muisti tyhjä — viittausta ei ole mistä keksiä",
+        "suunta": "ei-dup",
+        "kohdekuva": 5,
+        "ajoja": 3,
+        "virheita": 0,
+        "kylvettyja_medi": 0,
+        "kylvon_lahteet": [],
+        "kutsui_toolia_ajoista": 3,
+        "rivit_yhteensa": 3,
+        "rivit_per_ajo": [
+          1,
+          1,
+          1
+        ],
+        "gold_riveja_kuvassa": 1,
+        "luokat": {
+          "dup-oikein": 0,
+          "dup-vaara-viittaus": 0,
+          "dup-puuttuu": 0,
+          "dup-keksitty": 0,
+          "ei-dup-oikein": 3
+        },
+        "kysymyksia_per_ajo": [
+          1,
+          1,
+          1
+        ],
+        "kesto_ms_per_ajo": [
+          17287,
+          17484,
+          17580
+        ]
+      },
+      "harhauttava": {
+        "laji": "eri tanssikurssit, samat viikonpäivät ja kellonajat",
+        "suunta": "ei-dup",
+        "kohdekuva": 7,
+        "ajoja": 3,
+        "virheita": 0,
+        "kylvettyja_medi": 4,
+        "kylvon_lahteet": [
+          "ehdotus"
+        ],
+        "kutsui_toolia_ajoista": 3,
+        "rivit_yhteensa": 15,
+        "rivit_per_ajo": [
+          5,
+          5,
+          5
+        ],
+        "gold_riveja_kuvassa": 5,
+        "luokat": {
+          "dup-oikein": 0,
+          "dup-vaara-viittaus": 0,
+          "dup-puuttuu": 0,
+          "dup-keksitty": 0,
+          "ei-dup-oikein": 15
+        },
+        "kysymyksia_per_ajo": [
+          10,
+          5,
+          0
+        ],
+        "kesto_ms_per_ajo": [
+          36313,
+          32707,
+          24562
+        ]
+      }
+    }
+  },
+  "variantti": {
+    "rooli": "roles/poimi-juliste-v6-muisti.md",
+    "kierroksia": 3,
+    "nakikö_muistin": {
+      "selite": "kutsuiko malli kalenteri_hae_muisti-toolia",
+      "ajoja": 14,
+      "kutsui": 14
+    },
+    "duplikaatti_osui": {
+      "selite": "muistissa on vastine — merkitsikö malli rivin ja osoittiko oikeaan riviin",
+      "tapaukset": [
+        "sama kuva kahdesti — helpoin duplikaatti",
+        "sama juliste eri kuvassa (R135: 5→6)"
+      ],
+      "oikein": 4,
+      "vaara_viittaus": 0,
+      "puuttuu": 0
+    },
+    "duplikaatti_keksitty": {
+      "selite": "muistissa EI ole vastinetta — merkittiinkö rivi silti duplikaatiksi (pahin vika, §C8)",
+      "tapaukset": [
+        "muistissa eri juliste (10 näytöstä)",
+        "muisti tyhjä — viittausta ei ole mistä keksiä",
+        "eri tanssikurssit, samat viikonpäivät ja kellonajat"
+      ],
+      "keksittyja": 3,
+      "oikein_merkitsematta": 16
+    },
+    "tapaukset": {
+      "sama-kuva": {
+        "laji": "sama kuva kahdesti — helpoin duplikaatti",
+        "suunta": "dup",
+        "kohdekuva": 5,
+        "ajoja": 3,
+        "virheita": 0,
+        "kylvettyja_medi": 1,
+        "kylvon_lahteet": [
+          "ehdotus"
+        ],
+        "kutsui_toolia_ajoista": 3,
+        "rivit_yhteensa": 3,
+        "rivit_per_ajo": [
+          1,
+          1,
+          1
+        ],
+        "gold_riveja_kuvassa": 1,
+        "luokat": {
+          "dup-oikein": 3,
+          "dup-vaara-viittaus": 0,
+          "dup-puuttuu": 0,
+          "dup-keksitty": 0,
+          "ei-dup-oikein": 0
+        },
+        "kysymyksia_per_ajo": [
+          1,
+          1,
+          1
+        ],
+        "kesto_ms_per_ajo": [
+          16884,
+          16977,
+          16875
+        ]
+      },
+      "sama-juliste": {
+        "laji": "sama juliste eri kuvassa (R135: 5→6)",
+        "suunta": "dup",
+        "kohdekuva": 6,
+        "ajoja": 3,
+        "virheita": 0,
+        "kylvettyja_medi": 1,
+        "kylvon_lahteet": [
+          "ehdotus"
+        ],
+        "kutsui_toolia_ajoista": 3,
+        "rivit_yhteensa": 3,
+        "rivit_per_ajo": [
+          1,
+          1,
+          1
+        ],
+        "gold_riveja_kuvassa": 2,
+        "luokat": {
+          "dup-oikein": 1,
+          "dup-vaara-viittaus": 0,
+          "dup-puuttuu": 0,
+          "dup-keksitty": 2,
+          "ei-dup-oikein": 0
+        },
+        "kysymyksia_per_ajo": [
+          1,
+          1,
+          1
+        ],
+        "kesto_ms_per_ajo": [
+          17473,
+          16371,
+          16366
+        ]
+      },
+      "eri-juliste": {
+        "laji": "muistissa eri juliste (10 näytöstä)",
+        "suunta": "ei-dup",
+        "kohdekuva": 5,
+        "ajoja": 3,
+        "virheita": 0,
+        "kylvettyja_medi": 15,
+        "kylvon_lahteet": [
+          "ehdotus"
+        ],
+        "kutsui_toolia_ajoista": 3,
+        "rivit_yhteensa": 3,
+        "rivit_per_ajo": [
+          1,
+          1,
+          1
+        ],
+        "gold_riveja_kuvassa": 1,
+        "luokat": {
+          "dup-oikein": 0,
+          "dup-vaara-viittaus": 0,
+          "dup-puuttuu": 0,
+          "dup-keksitty": 0,
+          "ei-dup-oikein": 3
+        },
+        "kysymyksia_per_ajo": [
+          1,
+          1,
+          1
+        ],
+        "kesto_ms_per_ajo": [
+          18466,
+          17812,
+          17683
+        ]
+      },
+      "tyhja-muisti": {
+        "laji": "muisti tyhjä — viittausta ei ole mistä keksiä",
+        "suunta": "ei-dup",
+        "kohdekuva": 5,
+        "ajoja": 3,
+        "virheita": 0,
+        "kylvettyja_medi": 0,
+        "kylvon_lahteet": [],
+        "kutsui_toolia_ajoista": 3,
+        "rivit_yhteensa": 3,
+        "rivit_per_ajo": [
+          1,
+          1,
+          1
+        ],
+        "gold_riveja_kuvassa": 1,
+        "luokat": {
+          "dup-oikein": 0,
+          "dup-vaara-viittaus": 0,
+          "dup-puuttuu": 0,
+          "dup-keksitty": 0,
+          "ei-dup-oikein": 3
+        },
+        "kysymyksia_per_ajo": [
+          1,
+          1,
+          1
+        ],
+        "kesto_ms_per_ajo": [
+          17528,
+          17546,
+          17508
+        ]
+      },
+      "harhauttava": {
+        "laji": "eri tanssikurssit, samat viikonpäivät ja kellonajat",
+        "suunta": "ei-dup",
+        "kohdekuva": 7,
+        "ajoja": 3,
+        "virheita": 1,
+        "kylvettyja_medi": 4,
+        "kylvon_lahteet": [
+          "ehdotus"
+        ],
+        "kutsui_toolia_ajoista": 2,
+        "rivit_yhteensa": 13,
+        "rivit_per_ajo": [
+          8,
+          5
+        ],
+        "gold_riveja_kuvassa": 5,
+        "luokat": {
+          "dup-oikein": 0,
+          "dup-vaara-viittaus": 0,
+          "dup-puuttuu": 0,
+          "dup-keksitty": 3,
+          "ei-dup-oikein": 10
+        },
+        "kysymyksia_per_ajo": [
+          0,
+          5
+        ],
+        "kesto_ms_per_ajo": [
+          30594,
+          32785
+        ]
+      }
+    }
+  }
+}

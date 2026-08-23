@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { execSync } from 'node:child_process';
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { avaaKanta } from '../src/kanta.ts';
 import {
@@ -132,11 +132,52 @@ describe('nimimuotohaku', () => {
 });
 
 describe('perhe on dataa, ei koodia (VISION §C7)', () => {
+	// **Vartalot, ei perusmuodot** (T67 2026-08-23). Vanha vartija etsi nimiä sellaisenaan, ja
+	// suomen astevaihtelu meni siitä läpi: `src/`:ään kirjoitettu genetiivi ei sisällä nominatiivia
+	// merkkijonona lainkaan, joten portti oli vihreä nimestä joka oli koodissa. Sama ilmiö kuin
+	// §B57:ssä (kartan vartalo ei osunut väärin kirjoitettuun nimeen) — julkaisurajan portit
+	// osuvat vartaloon tai eivät osu ollenkaan.
+	//
+	// Skannaus Nodessa eikä `grep`illä, jotta vartija ei riipu ympäristön työkaluista, ja
+	// itsetesti alla todistaa että se oikeasti hälyttää — vihreä portti joka ei katso mitään on
+	// tämän projektin toistuvin virhe (§C2).
+	function nimiOsumat(): string[] {
+		const juuri = new URL('../src/', import.meta.url);
+		// Vartalo **sanan alusta**: ilman rajaa `nell` osuu sanoihin kuten "kenellä" ja
+		// "perheenjäsenelle", ja väärä hälytys joka ajolla on portin pahin vika (§B60).
+		const nimet = /\b(aato|eero|nell|sanna)/i;
+		const osumat: string[] = [];
+		const kayLapi = (hakemisto: URL) => {
+			for (const rivi of readdirSync(hakemisto, { withFileTypes: true })) {
+				const polku = new URL(`${rivi.name}${rivi.isDirectory() ? '/' : ''}`, hakemisto);
+				if (rivi.isDirectory()) kayLapi(polku);
+				else if (/\.(ts|js|mjs|json|md)$/.test(rivi.name)) {
+					readFileSync(polku, 'utf8')
+						.split('\n')
+						.forEach((teksti, i) => {
+							if (nimet.test(teksti)) osumat.push(`${rivi.name}:${i + 1}: ${teksti.trim()}`);
+						});
+				}
+			}
+		};
+		kayLapi(juuri);
+		return osumat;
+	}
+
 	it('nimiä ei esiinny src/-logiikassa', () => {
-		const osumat = execSync('grep -rniE "aatos|eero|nelli|sanna" src/ || true', {
-			encoding: 'utf8',
-		}).trim();
-		expect(osumat).toBe('');
+		expect(nimiOsumat()).toEqual([]);
+	});
+
+	it('vartija itse hälyttää istutetusta nimestä', () => {
+		// Ilman tätä edellinen testi on vihreä myös silloin kun se ei katso mitään.
+		const koe = new URL('../src/_vartijakoe.ts', import.meta.url);
+		// Taivutettu muoto tarkoituksella: perusmuoto olisi todistanut vain helpon tapauksen.
+		writeFileSync(koe, 'export const koe = "Aatoksen ryhmä";\n');
+		try {
+			expect(nimiOsumat().some((o) => o.startsWith('_vartijakoe.ts'))).toBe(true);
+		} finally {
+			rmSync(koe);
+		}
 	});
 
 	it('siemen kattaa gold-joukon eksplisiittiset henkilöt (T2)', () => {

@@ -249,13 +249,11 @@ johdonmukaisilla pseudonyymeillä (`Aatos`, `Eero`, `Nelli`, `Sanna`, `Havukalli
 rakenne, kieli ja ajankohdat ovat ennallaan, joten mittaukset ovat vertailukelpoisia — mutta
 mikään täällä ei osoita oikeaan perheeseen.
 
-Rajaa vartioi portti: **`npm run tarkista`** skannaa työpuun tai staged-sisällön ja kaatuu jos
+Portti asennetaan kerran: **`npm run hookit`** kytkee `.githooks/pre-commit`-koukun, joka ajaa
+skannerin jokaista committia vasten. Rajaa vartioi portti: **`npm run tarkista`** skannaa työpuun tai staged-sisällön ja kaatuu jos
 oikea nimi, osoite, MAC, sähköposti tai avain on päätymässä committiin. Sen hakusanat luetaan
 repon ulkopuolelta, joten skanneri itse ei ole vuoto. Jos otat repon omaan käyttöösi, oma perheesi
 elää `.env`:issä ja kannassa — kumpikaan ei ole versionhallinnassa.
-
-> Huom: `docs/vanha-botti.md`, johon muutama dokumentti viittaa, on paikallinen muistiinpano
-> vanhan botin rakenteesta eikä kuulu julkiseen repoon.
 
 ## Hakemistot
 

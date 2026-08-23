@@ -1,0 +1,19 @@
+-- T64 (SPEC V6, §B66): ihmisen saateteksti kuva-ajolle.
+--
+-- Ihminen lähettää chatissa kuvan **ja** saatteen samassa lomakkeessa ("tämä on Aatoksen
+-- tapahtuma"). Saate on koneelle menevä syöte: se kulkee mallille kuvan rinnalle (T66) ja ohjaa
+-- sekä lukemista että sitä kenelle ehdotus kuuluu (T67–T68).
+--
+-- **Miksi oma sarake eikä `teksti`.** `teksti` on ihmiselle renderöitävä rivi — `puheenvuoro` ja
+-- `tilaRivi` (`src/sivu.ts`) kirjoittavat sen sellaisenaan virtaan. Saate on eri asia samalla
+-- rivillä, täsmälleen kuten `kuva_polku` (migraatio 009): jos saate purettaisiin näyttötekstistä
+-- ajohetkellä, näyttötekstin sanamuodon muuttaminen rikkoisi ajon. Kone-kenttä omaan
+-- sarakkeeseensa ihmiskielisen rinnalle, ei sen sisään.
+--
+-- **Miksi myös uudelleenajo tarvitsee tämän.** T62:n uudelleenajo lukee työn ajoriviltä. Ilman
+-- saatetta rivillä toisto ajaisi *eri työn* kuin alkuperäinen: sama kuva ilman sitä tarkennusta
+-- joka kertoi mitä siitä piti lukea. Sama kuva **ja** sama saate, tai uudelleenajo ei ole toisto.
+--
+-- Nullable, oletus NULL = ei saatetta (tekstiajo tai pelkkä kuva). Olemassa olevat rivit eivät
+-- muutu. Tekstiä, ei tavuja (§V48) — saate on se mitä ihminen kirjoitti kenttään.
+ALTER TABLE ajot ADD COLUMN saate TEXT;

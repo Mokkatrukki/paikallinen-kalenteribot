@@ -1,0 +1,1742 @@
+{
+  "_taski": "T54 (SPEC V6): polku A = kuva mallille, polku B = paikallinen OCR → sama malli",
+  "_malli": "gemma4-26b (llama.cpp, isomankeli, --mmproj F16 + --no-mmproj-offload)",
+  "_prompti": "roles/poimi-juliste.md — sama molemmille poluille, ero on vain syötteen muoto",
+  "_gold": "tests/fixtures/ilmoitustaulu-kuvat.json (7 kuvaa, 24 gold-tapahtumaa, sha256-sidottu)",
+  "_ocr": "tesseract 5.5.3, kieli fin (tessdata_best), ajettu isomankelissa — mediaani 0,4 s/kuva",
+  "_v42": "mallin vastaus skrubattu kartan läpi ennen vertailua; tässä tiedostossa ei ole yhtään mallin tuottamaa merkkijonoa",
+  "vaiheet": {
+    "a": {
+      "ajoja": 3,
+      "kuvia_per_ajo": 7,
+      "gold_tapahtumia_yhteensa": 72,
+      "maara_oikein_kuvista": "19/21",
+      "ylipoiminta_tapahtumaa": 14,
+      "alku_osui": 65,
+      "kello_osui": 57,
+      "otsikko_osui": 54,
+      "paikka_osui": "29/62",
+      "kysyi_kun_goldissa_kysymys": "7/12",
+      "kysyi_turhaan": "4/9",
+      "keksitty_toisto_loppu": 0,
+      "ei_jasentynyt": 0,
+      "virhe": 0,
+      "kesto_s_mediaani": 17.9,
+      "kesto_s_yhteensa": 473,
+      "prompt_tokenit_mediaani": 849,
+      "completion_tokenit_mediaani": 217,
+      "jaannoksia": 1
+    },
+    "b": {
+      "ajoja": 3,
+      "kuvia_per_ajo": 7,
+      "gold_tapahtumia_yhteensa": 72,
+      "maara_oikein_kuvista": "10/21",
+      "ylipoiminta_tapahtumaa": 19,
+      "alku_osui": 45,
+      "kello_osui": 37,
+      "otsikko_osui": 10,
+      "paikka_osui": "35/45",
+      "kysyi_kun_goldissa_kysymys": "6/12",
+      "kysyi_turhaan": "3/9",
+      "keksitty_toisto_loppu": 0,
+      "ei_jasentynyt": 0,
+      "virhe": 0,
+      "kesto_s_mediaani": 3.7,
+      "kesto_s_yhteensa": 161,
+      "prompt_tokenit_mediaani": 751,
+      "completion_tokenit_mediaani": 121,
+      "jaannoksia": 0
+    }
+  },
+  "kuvittain": {
+    "a": {
+      "kuva3": {
+        "gold_tapahtumia": 10,
+        "gold_kysymyksia": 0,
+        "malli_tapahtumia": [
+          15,
+          12,
+          10
+        ],
+        "alku_osui": [
+          10,
+          10,
+          10
+        ],
+        "kello_osui": [
+          10,
+          10,
+          10
+        ],
+        "otsikko_osui": [
+          10,
+          10,
+          10
+        ],
+        "paikka_osui": [
+          "0/10",
+          "0/10",
+          "0/10"
+        ],
+        "ylipoiminta": [
+          5,
+          2,
+          0
+        ],
+        "kysymyksia": [
+          0,
+          1,
+          1
+        ],
+        "kesto_s": [
+          46.1,
+          34.6,
+          36.3
+        ]
+      },
+      "kuva4": {
+        "gold_tapahtumia": 1,
+        "gold_kysymyksia": 0,
+        "malli_tapahtumia": [
+          1,
+          1,
+          1
+        ],
+        "alku_osui": [
+          1,
+          1,
+          1
+        ],
+        "kello_osui": [
+          0,
+          0,
+          0
+        ],
+        "otsikko_osui": [
+          1,
+          1,
+          1
+        ],
+        "paikka_osui": [
+          "0/1",
+          "0/1",
+          "0/1"
+        ],
+        "ylipoiminta": [
+          0,
+          0,
+          0
+        ],
+        "kysymyksia": [
+          0,
+          0,
+          0
+        ],
+        "kesto_s": [
+          17.4,
+          17.4,
+          17.2
+        ]
+      },
+      "kuva5": {
+        "gold_tapahtumia": 1,
+        "gold_kysymyksia": 1,
+        "malli_tapahtumia": [
+          1,
+          1,
+          1
+        ],
+        "alku_osui": [
+          1,
+          1,
+          1
+        ],
+        "kello_osui": [
+          1,
+          1,
+          1
+        ],
+        "otsikko_osui": [
+          1,
+          1,
+          1
+        ],
+        "paikka_osui": [
+          "1/1",
+          "1/1",
+          "1/1"
+        ],
+        "ylipoiminta": [
+          0,
+          0,
+          0
+        ],
+        "kysymyksia": [
+          1,
+          1,
+          1
+        ],
+        "kesto_s": [
+          16,
+          16,
+          16
+        ]
+      },
+      "kuva6": {
+        "gold_tapahtumia": 2,
+        "gold_kysymyksia": 1,
+        "malli_tapahtumia": [
+          2,
+          2,
+          2
+        ],
+        "alku_osui": [
+          2,
+          2,
+          2
+        ],
+        "kello_osui": [
+          1,
+          1,
+          1
+        ],
+        "otsikko_osui": [
+          0,
+          0,
+          0
+        ],
+        "paikka_osui": [
+          "1/1",
+          "1/1",
+          "1/1"
+        ],
+        "ylipoiminta": [
+          0,
+          0,
+          0
+        ],
+        "kysymyksia": [
+          2,
+          1,
+          1
+        ],
+        "kesto_s": [
+          17.9,
+          17.9,
+          17.6
+        ]
+      },
+      "kuva7": {
+        "gold_tapahtumia": 5,
+        "gold_kysymyksia": 2,
+        "malli_tapahtumia": [
+          5,
+          5,
+          5
+        ],
+        "alku_osui": [
+          5,
+          5,
+          2
+        ],
+        "kello_osui": [
+          5,
+          4,
+          1
+        ],
+        "otsikko_osui": [
+          5,
+          5,
+          2
+        ],
+        "paikka_osui": [
+          "5/5",
+          "5/5",
+          "2/2"
+        ],
+        "ylipoiminta": [
+          0,
+          0,
+          3
+        ],
+        "kysymyksia": [
+          1,
+          0,
+          0
+        ],
+        "kesto_s": [
+          29.9,
+          25.6,
+          26.9
+        ]
+      },
+      "kuva8": {
+        "gold_tapahtumia": 1,
+        "gold_kysymyksia": 0,
+        "malli_tapahtumia": [
+          1,
+          1,
+          1
+        ],
+        "alku_osui": [
+          1,
+          1,
+          1
+        ],
+        "kello_osui": [
+          1,
+          1,
+          1
+        ],
+        "otsikko_osui": [
+          1,
+          1,
+          1
+        ],
+        "paikka_osui": [
+          "1/1",
+          "1/1",
+          "1/1"
+        ],
+        "ylipoiminta": [
+          0,
+          0,
+          0
+        ],
+        "kysymyksia": [
+          0,
+          1,
+          1
+        ],
+        "kesto_s": [
+          15.6,
+          17.1,
+          16.7
+        ]
+      },
+      "kuva9": {
+        "gold_tapahtumia": 4,
+        "gold_kysymyksia": 2,
+        "malli_tapahtumia": [
+          4,
+          4,
+          4
+        ],
+        "alku_osui": [
+          2,
+          2,
+          4
+        ],
+        "kello_osui": [
+          2,
+          2,
+          4
+        ],
+        "otsikko_osui": [
+          0,
+          0,
+          3
+        ],
+        "paikka_osui": [
+          "2/2",
+          "2/2",
+          "4/4"
+        ],
+        "ylipoiminta": [
+          2,
+          2,
+          0
+        ],
+        "kysymyksia": [
+          0,
+          0,
+          0
+        ],
+        "kesto_s": [
+          25.4,
+          22.1,
+          23.7
+        ]
+      }
+    },
+    "b": {
+      "kuva3": {
+        "gold_tapahtumia": 10,
+        "gold_kysymyksia": 0,
+        "malli_tapahtumia": [
+          9,
+          9,
+          9
+        ],
+        "alku_osui": [
+          9,
+          9,
+          9
+        ],
+        "kello_osui": [
+          9,
+          8,
+          8
+        ],
+        "otsikko_osui": [
+          0,
+          0,
+          0
+        ],
+        "paikka_osui": [
+          "9/9",
+          "9/9",
+          "9/9"
+        ],
+        "ylipoiminta": [
+          0,
+          0,
+          0
+        ],
+        "kysymyksia": [
+          2,
+          0,
+          1
+        ],
+        "kesto_s": [
+          12,
+          17.9,
+          22
+        ]
+      },
+      "kuva4": {
+        "gold_tapahtumia": 1,
+        "gold_kysymyksia": 0,
+        "malli_tapahtumia": [
+          1,
+          1,
+          1
+        ],
+        "alku_osui": [
+          1,
+          1,
+          1
+        ],
+        "kello_osui": [
+          0,
+          0,
+          0
+        ],
+        "otsikko_osui": [
+          1,
+          0,
+          0
+        ],
+        "paikka_osui": [
+          "0/1",
+          "0/1",
+          "0/1"
+        ],
+        "ylipoiminta": [
+          0,
+          0,
+          0
+        ],
+        "kysymyksia": [
+          0,
+          0,
+          1
+        ],
+        "kesto_s": [
+          3.7,
+          4.1,
+          3.8
+        ]
+      },
+      "kuva5": {
+        "gold_tapahtumia": 1,
+        "gold_kysymyksia": 1,
+        "malli_tapahtumia": [
+          1,
+          1,
+          1
+        ],
+        "alku_osui": [
+          1,
+          1,
+          1
+        ],
+        "kello_osui": [
+          1,
+          1,
+          1
+        ],
+        "otsikko_osui": [
+          0,
+          0,
+          0
+        ],
+        "paikka_osui": [
+          "1/1",
+          "1/1",
+          "1/1"
+        ],
+        "ylipoiminta": [
+          0,
+          0,
+          0
+        ],
+        "kysymyksia": [
+          0,
+          0,
+          0
+        ],
+        "kesto_s": [
+          2.6,
+          2.6,
+          2.5
+        ]
+      },
+      "kuva6": {
+        "gold_tapahtumia": 2,
+        "gold_kysymyksia": 1,
+        "malli_tapahtumia": [
+          1,
+          1,
+          2
+        ],
+        "alku_osui": [
+          1,
+          1,
+          1
+        ],
+        "kello_osui": [
+          1,
+          1,
+          1
+        ],
+        "otsikko_osui": [
+          0,
+          0,
+          0
+        ],
+        "paikka_osui": [
+          "1/1",
+          "1/1",
+          "0/1"
+        ],
+        "ylipoiminta": [
+          0,
+          0,
+          1
+        ],
+        "kysymyksia": [
+          1,
+          1,
+          3
+        ],
+        "kesto_s": [
+          3.5,
+          3.8,
+          6.3
+        ]
+      },
+      "kuva7": {
+        "gold_tapahtumia": 5,
+        "gold_kysymyksia": 2,
+        "malli_tapahtumia": [
+          7,
+          7,
+          7
+        ],
+        "alku_osui": [
+          2,
+          2,
+          2
+        ],
+        "kello_osui": [
+          2,
+          2,
+          2
+        ],
+        "otsikko_osui": [
+          2,
+          2,
+          2
+        ],
+        "paikka_osui": [
+          "0/2",
+          "0/2",
+          "0/2"
+        ],
+        "ylipoiminta": [
+          5,
+          5,
+          5
+        ],
+        "kysymyksia": [
+          2,
+          2,
+          2
+        ],
+        "kesto_s": [
+          25.7,
+          16.3,
+          16.6
+        ]
+      },
+      "kuva8": {
+        "gold_tapahtumia": 1,
+        "gold_kysymyksia": 0,
+        "malli_tapahtumia": [
+          1,
+          1,
+          1
+        ],
+        "alku_osui": [
+          1,
+          1,
+          1
+        ],
+        "kello_osui": [
+          0,
+          0,
+          0
+        ],
+        "otsikko_osui": [
+          1,
+          1,
+          1
+        ],
+        "paikka_osui": [
+          "1/1",
+          "1/1",
+          "1/1"
+        ],
+        "ylipoiminta": [
+          0,
+          0,
+          0
+        ],
+        "kysymyksia": [
+          0,
+          0,
+          0
+        ],
+        "kesto_s": [
+          2.6,
+          2.6,
+          2.6
+        ]
+      },
+      "kuva9": {
+        "gold_tapahtumia": 4,
+        "gold_kysymyksia": 2,
+        "malli_tapahtumia": [
+          1,
+          1,
+          1
+        ],
+        "alku_osui": [
+          0,
+          0,
+          0
+        ],
+        "kello_osui": [
+          0,
+          0,
+          0
+        ],
+        "otsikko_osui": [
+          0,
+          0,
+          0
+        ],
+        "paikka_osui": [
+          "0/0",
+          "0/0",
+          "0/0"
+        ],
+        "ylipoiminta": [
+          1,
+          1,
+          1
+        ],
+        "kysymyksia": [
+          0,
+          0,
+          0
+        ],
+        "kesto_s": [
+          3.2,
+          3.2,
+          3.4
+        ]
+      }
+    }
+  },
+  "ajot": {
+    "a": [
+      {
+        "polku": "a",
+        "kierros": 1,
+        "tanaan": "2026-08-21",
+        "malli": "gemma4-26b",
+        "llama_url_isanta": "isomankeli",
+        "kuvat": [
+          {
+            "kuva": 3,
+            "gold_tapahtumia": 10,
+            "gold_kysymyksia": 0,
+            "kesto_ms": 46052,
+            "prompt_tokenit": 849,
+            "completion_tokenit": 1423,
+            "finish": "stop",
+            "jaannoksia": 0,
+            "luokka": "jasentyi",
+            "malli_tapahtumia": 15,
+            "maara_oikein": false,
+            "alku_osui": 10,
+            "kello_osui": 10,
+            "otsikko_osui": 10,
+            "paikka_vertailtavia": 10,
+            "paikka_osui": 0,
+            "ylipoiminta": 5,
+            "kysymyksia": 0,
+            "kysyi_kun_pitikin": false,
+            "kysyi_turhaan": false,
+            "gold_toistuvia": 0,
+            "keksitty_toisto_loppu": 0
+          },
+          {
+            "kuva": 4,
+            "gold_tapahtumia": 1,
+            "gold_kysymyksia": 0,
+            "kesto_ms": 17440,
+            "prompt_tokenit": 849,
+            "completion_tokenit": 196,
+            "finish": "stop",
+            "jaannoksia": 0,
+            "luokka": "jasentyi",
+            "malli_tapahtumia": 1,
+            "maara_oikein": true,
+            "alku_osui": 1,
+            "kello_osui": 0,
+            "otsikko_osui": 1,
+            "paikka_vertailtavia": 1,
+            "paikka_osui": 0,
+            "ylipoiminta": 0,
+            "kysymyksia": 0,
+            "kysyi_kun_pitikin": false,
+            "kysyi_turhaan": false,
+            "gold_toistuvia": 0,
+            "keksitty_toisto_loppu": 0
+          },
+          {
+            "kuva": 5,
+            "gold_tapahtumia": 1,
+            "gold_kysymyksia": 1,
+            "kesto_ms": 16033,
+            "prompt_tokenit": 849,
+            "completion_tokenit": 128,
+            "finish": "stop",
+            "jaannoksia": 0,
+            "luokka": "jasentyi",
+            "malli_tapahtumia": 1,
+            "maara_oikein": true,
+            "alku_osui": 1,
+            "kello_osui": 1,
+            "otsikko_osui": 1,
+            "paikka_vertailtavia": 1,
+            "paikka_osui": 1,
+            "ylipoiminta": 0,
+            "kysymyksia": 1,
+            "kysyi_kun_pitikin": true,
+            "kysyi_turhaan": false,
+            "gold_toistuvia": 0,
+            "keksitty_toisto_loppu": 0
+          },
+          {
+            "kuva": 6,
+            "gold_tapahtumia": 2,
+            "gold_kysymyksia": 1,
+            "kesto_ms": 17859,
+            "prompt_tokenit": 849,
+            "completion_tokenit": 219,
+            "finish": "stop",
+            "jaannoksia": 0,
+            "luokka": "jasentyi",
+            "malli_tapahtumia": 2,
+            "maara_oikein": true,
+            "alku_osui": 2,
+            "kello_osui": 1,
+            "otsikko_osui": 0,
+            "paikka_vertailtavia": 1,
+            "paikka_osui": 1,
+            "ylipoiminta": 0,
+            "kysymyksia": 2,
+            "kysyi_kun_pitikin": true,
+            "kysyi_turhaan": false,
+            "gold_toistuvia": 0,
+            "keksitty_toisto_loppu": 0
+          },
+          {
+            "kuva": 7,
+            "gold_tapahtumia": 5,
+            "gold_kysymyksia": 2,
+            "kesto_ms": 29878,
+            "prompt_tokenit": 849,
+            "completion_tokenit": 736,
+            "finish": "stop",
+            "jaannoksia": 0,
+            "luokka": "jasentyi",
+            "malli_tapahtumia": 5,
+            "maara_oikein": true,
+            "alku_osui": 5,
+            "kello_osui": 5,
+            "otsikko_osui": 5,
+            "paikka_vertailtavia": 5,
+            "paikka_osui": 5,
+            "ylipoiminta": 0,
+            "kysymyksia": 1,
+            "kysyi_kun_pitikin": true,
+            "kysyi_turhaan": false,
+            "gold_toistuvia": 5,
+            "keksitty_toisto_loppu": 0
+          },
+          {
+            "kuva": 8,
+            "gold_tapahtumia": 1,
+            "gold_kysymyksia": 0,
+            "kesto_ms": 15594,
+            "prompt_tokenit": 849,
+            "completion_tokenit": 112,
+            "finish": "stop",
+            "jaannoksia": 0,
+            "luokka": "jasentyi",
+            "malli_tapahtumia": 1,
+            "maara_oikein": true,
+            "alku_osui": 1,
+            "kello_osui": 1,
+            "otsikko_osui": 1,
+            "paikka_vertailtavia": 1,
+            "paikka_osui": 1,
+            "ylipoiminta": 0,
+            "kysymyksia": 0,
+            "kysyi_kun_pitikin": false,
+            "kysyi_turhaan": false,
+            "gold_toistuvia": 0,
+            "keksitty_toisto_loppu": 0
+          },
+          {
+            "kuva": 9,
+            "gold_tapahtumia": 4,
+            "gold_kysymyksia": 2,
+            "kesto_ms": 25364,
+            "prompt_tokenit": 849,
+            "completion_tokenit": 545,
+            "finish": "stop",
+            "jaannoksia": 0,
+            "luokka": "jasentyi",
+            "malli_tapahtumia": 4,
+            "maara_oikein": true,
+            "alku_osui": 2,
+            "kello_osui": 2,
+            "otsikko_osui": 0,
+            "paikka_vertailtavia": 2,
+            "paikka_osui": 2,
+            "ylipoiminta": 2,
+            "kysymyksia": 0,
+            "kysyi_kun_pitikin": false,
+            "kysyi_turhaan": false,
+            "gold_toistuvia": 3,
+            "keksitty_toisto_loppu": 0
+          }
+        ]
+      },
+      {
+        "polku": "a",
+        "kierros": 2,
+        "tanaan": "2026-08-21",
+        "malli": "gemma4-26b",
+        "llama_url_isanta": "isomankeli",
+        "kuvat": [
+          {
+            "kuva": 3,
+            "gold_tapahtumia": 10,
+            "gold_kysymyksia": 0,
+            "kesto_ms": 34569,
+            "prompt_tokenit": 849,
+            "completion_tokenit": 936,
+            "finish": "stop",
+            "jaannoksia": 0,
+            "luokka": "jasentyi",
+            "malli_tapahtumia": 12,
+            "maara_oikein": false,
+            "alku_osui": 10,
+            "kello_osui": 10,
+            "otsikko_osui": 10,
+            "paikka_vertailtavia": 10,
+            "paikka_osui": 0,
+            "ylipoiminta": 2,
+            "kysymyksia": 1,
+            "kysyi_kun_pitikin": false,
+            "kysyi_turhaan": true,
+            "gold_toistuvia": 0,
+            "keksitty_toisto_loppu": 0
+          },
+          {
+            "kuva": 4,
+            "gold_tapahtumia": 1,
+            "gold_kysymyksia": 0,
+            "kesto_ms": 17422,
+            "prompt_tokenit": 849,
+            "completion_tokenit": 195,
+            "finish": "stop",
+            "jaannoksia": 0,
+            "luokka": "jasentyi",
+            "malli_tapahtumia": 1,
+            "maara_oikein": true,
+            "alku_osui": 1,
+            "kello_osui": 0,
+            "otsikko_osui": 1,
+            "paikka_vertailtavia": 1,
+            "paikka_osui": 0,
+            "ylipoiminta": 0,
+            "kysymyksia": 0,
+            "kysyi_kun_pitikin": false,
+            "kysyi_turhaan": false,
+            "gold_toistuvia": 0,
+            "keksitty_toisto_loppu": 0
+          },
+          {
+            "kuva": 5,
+            "gold_tapahtumia": 1,
+            "gold_kysymyksia": 1,
+            "kesto_ms": 16048,
+            "prompt_tokenit": 849,
+            "completion_tokenit": 135,
+            "finish": "stop",
+            "jaannoksia": 0,
+            "luokka": "jasentyi",
+            "malli_tapahtumia": 1,
+            "maara_oikein": true,
+            "alku_osui": 1,
+            "kello_osui": 1,
+            "otsikko_osui": 1,
+            "paikka_vertailtavia": 1,
+            "paikka_osui": 1,
+            "ylipoiminta": 0,
+            "kysymyksia": 1,
+            "kysyi_kun_pitikin": true,
+            "kysyi_turhaan": false,
+            "gold_toistuvia": 0,
+            "keksitty_toisto_loppu": 0
+          },
+          {
+            "kuva": 6,
+            "gold_tapahtumia": 2,
+            "gold_kysymyksia": 1,
+            "kesto_ms": 17876,
+            "prompt_tokenit": 849,
+            "completion_tokenit": 217,
+            "finish": "stop",
+            "jaannoksia": 0,
+            "luokka": "jasentyi",
+            "malli_tapahtumia": 2,
+            "maara_oikein": true,
+            "alku_osui": 2,
+            "kello_osui": 1,
+            "otsikko_osui": 0,
+            "paikka_vertailtavia": 1,
+            "paikka_osui": 1,
+            "ylipoiminta": 0,
+            "kysymyksia": 1,
+            "kysyi_kun_pitikin": true,
+            "kysyi_turhaan": false,
+            "gold_toistuvia": 0,
+            "keksitty_toisto_loppu": 0
+          },
+          {
+            "kuva": 7,
+            "gold_tapahtumia": 5,
+            "gold_kysymyksia": 2,
+            "kesto_ms": 25641,
+            "prompt_tokenit": 849,
+            "completion_tokenit": 551,
+            "finish": "stop",
+            "jaannoksia": 0,
+            "luokka": "jasentyi",
+            "malli_tapahtumia": 5,
+            "maara_oikein": true,
+            "alku_osui": 5,
+            "kello_osui": 4,
+            "otsikko_osui": 5,
+            "paikka_vertailtavia": 5,
+            "paikka_osui": 5,
+            "ylipoiminta": 0,
+            "kysymyksia": 0,
+            "kysyi_kun_pitikin": false,
+            "kysyi_turhaan": false,
+            "gold_toistuvia": 5,
+            "keksitty_toisto_loppu": 0
+          },
+          {
+            "kuva": 8,
+            "gold_tapahtumia": 1,
+            "gold_kysymyksia": 0,
+            "kesto_ms": 17079,
+            "prompt_tokenit": 849,
+            "completion_tokenit": 180,
+            "finish": "stop",
+            "jaannoksia": 0,
+            "luokka": "jasentyi",
+            "malli_tapahtumia": 1,
+            "maara_oikein": true,
+            "alku_osui": 1,
+            "kello_osui": 1,
+            "otsikko_osui": 1,
+            "paikka_vertailtavia": 1,
+            "paikka_osui": 1,
+            "ylipoiminta": 0,
+            "kysymyksia": 1,
+            "kysyi_kun_pitikin": false,
+            "kysyi_turhaan": true,
+            "gold_toistuvia": 0,
+            "keksitty_toisto_loppu": 0
+          },
+          {
+            "kuva": 9,
+            "gold_tapahtumia": 4,
+            "gold_kysymyksia": 2,
+            "kesto_ms": 22071,
+            "prompt_tokenit": 849,
+            "completion_tokenit": 401,
+            "finish": "stop",
+            "jaannoksia": 0,
+            "luokka": "jasentyi",
+            "malli_tapahtumia": 4,
+            "maara_oikein": true,
+            "alku_osui": 2,
+            "kello_osui": 2,
+            "otsikko_osui": 0,
+            "paikka_vertailtavia": 2,
+            "paikka_osui": 2,
+            "ylipoiminta": 2,
+            "kysymyksia": 0,
+            "kysyi_kun_pitikin": false,
+            "kysyi_turhaan": false,
+            "gold_toistuvia": 3,
+            "keksitty_toisto_loppu": 0
+          }
+        ]
+      },
+      {
+        "polku": "a",
+        "kierros": 3,
+        "tanaan": "2026-08-21",
+        "malli": "gemma4-26b",
+        "llama_url_isanta": "isomankeli",
+        "kuvat": [
+          {
+            "kuva": 3,
+            "gold_tapahtumia": 10,
+            "gold_kysymyksia": 0,
+            "kesto_ms": 36287,
+            "prompt_tokenit": 849,
+            "completion_tokenit": 1005,
+            "finish": "stop",
+            "jaannoksia": 0,
+            "luokka": "jasentyi",
+            "malli_tapahtumia": 10,
+            "maara_oikein": true,
+            "alku_osui": 10,
+            "kello_osui": 10,
+            "otsikko_osui": 10,
+            "paikka_vertailtavia": 10,
+            "paikka_osui": 0,
+            "ylipoiminta": 0,
+            "kysymyksia": 1,
+            "kysyi_kun_pitikin": false,
+            "kysyi_turhaan": true,
+            "gold_toistuvia": 0,
+            "keksitty_toisto_loppu": 0
+          },
+          {
+            "kuva": 4,
+            "gold_tapahtumia": 1,
+            "gold_kysymyksia": 0,
+            "kesto_ms": 17183,
+            "prompt_tokenit": 849,
+            "completion_tokenit": 187,
+            "finish": "stop",
+            "jaannoksia": 0,
+            "luokka": "jasentyi",
+            "malli_tapahtumia": 1,
+            "maara_oikein": true,
+            "alku_osui": 1,
+            "kello_osui": 0,
+            "otsikko_osui": 1,
+            "paikka_vertailtavia": 1,
+            "paikka_osui": 0,
+            "ylipoiminta": 0,
+            "kysymyksia": 0,
+            "kysyi_kun_pitikin": false,
+            "kysyi_turhaan": false,
+            "gold_toistuvia": 0,
+            "keksitty_toisto_loppu": 0
+          },
+          {
+            "kuva": 5,
+            "gold_tapahtumia": 1,
+            "gold_kysymyksia": 1,
+            "kesto_ms": 15992,
+            "prompt_tokenit": 849,
+            "completion_tokenit": 131,
+            "finish": "stop",
+            "jaannoksia": 0,
+            "luokka": "jasentyi",
+            "malli_tapahtumia": 1,
+            "maara_oikein": true,
+            "alku_osui": 1,
+            "kello_osui": 1,
+            "otsikko_osui": 1,
+            "paikka_vertailtavia": 1,
+            "paikka_osui": 1,
+            "ylipoiminta": 0,
+            "kysymyksia": 1,
+            "kysyi_kun_pitikin": true,
+            "kysyi_turhaan": false,
+            "gold_toistuvia": 0,
+            "keksitty_toisto_loppu": 0
+          },
+          {
+            "kuva": 6,
+            "gold_tapahtumia": 2,
+            "gold_kysymyksia": 1,
+            "kesto_ms": 17607,
+            "prompt_tokenit": 849,
+            "completion_tokenit": 204,
+            "finish": "stop",
+            "jaannoksia": 1,
+            "luokka": "jasentyi",
+            "malli_tapahtumia": 2,
+            "maara_oikein": true,
+            "alku_osui": 2,
+            "kello_osui": 1,
+            "otsikko_osui": 0,
+            "paikka_vertailtavia": 1,
+            "paikka_osui": 1,
+            "ylipoiminta": 0,
+            "kysymyksia": 1,
+            "kysyi_kun_pitikin": true,
+            "kysyi_turhaan": false,
+            "gold_toistuvia": 0,
+            "keksitty_toisto_loppu": 0
+          },
+          {
+            "kuva": 7,
+            "gold_tapahtumia": 5,
+            "gold_kysymyksia": 2,
+            "kesto_ms": 26917,
+            "prompt_tokenit": 849,
+            "completion_tokenit": 606,
+            "finish": "stop",
+            "jaannoksia": 0,
+            "luokka": "jasentyi",
+            "malli_tapahtumia": 5,
+            "maara_oikein": true,
+            "alku_osui": 2,
+            "kello_osui": 1,
+            "otsikko_osui": 2,
+            "paikka_vertailtavia": 2,
+            "paikka_osui": 2,
+            "ylipoiminta": 3,
+            "kysymyksia": 0,
+            "kysyi_kun_pitikin": false,
+            "kysyi_turhaan": false,
+            "gold_toistuvia": 5,
+            "keksitty_toisto_loppu": 0
+          },
+          {
+            "kuva": 8,
+            "gold_tapahtumia": 1,
+            "gold_kysymyksia": 0,
+            "kesto_ms": 16692,
+            "prompt_tokenit": 849,
+            "completion_tokenit": 162,
+            "finish": "stop",
+            "jaannoksia": 0,
+            "luokka": "jasentyi",
+            "malli_tapahtumia": 1,
+            "maara_oikein": true,
+            "alku_osui": 1,
+            "kello_osui": 1,
+            "otsikko_osui": 1,
+            "paikka_vertailtavia": 1,
+            "paikka_osui": 1,
+            "ylipoiminta": 0,
+            "kysymyksia": 1,
+            "kysyi_kun_pitikin": false,
+            "kysyi_turhaan": true,
+            "gold_toistuvia": 0,
+            "keksitty_toisto_loppu": 0
+          },
+          {
+            "kuva": 9,
+            "gold_tapahtumia": 4,
+            "gold_kysymyksia": 2,
+            "kesto_ms": 23693,
+            "prompt_tokenit": 849,
+            "completion_tokenit": 473,
+            "finish": "stop",
+            "jaannoksia": 0,
+            "luokka": "jasentyi",
+            "malli_tapahtumia": 4,
+            "maara_oikein": true,
+            "alku_osui": 4,
+            "kello_osui": 4,
+            "otsikko_osui": 3,
+            "paikka_vertailtavia": 4,
+            "paikka_osui": 4,
+            "ylipoiminta": 0,
+            "kysymyksia": 0,
+            "kysyi_kun_pitikin": false,
+            "kysyi_turhaan": false,
+            "gold_toistuvia": 3,
+            "keksitty_toisto_loppu": 0
+          }
+        ]
+      }
+    ],
+    "b": [
+      {
+        "polku": "b",
+        "kierros": 1,
+        "tanaan": "2026-08-21",
+        "malli": "gemma4-26b",
+        "llama_url_isanta": "isomankeli",
+        "kuvat": [
+          {
+            "kuva": 3,
+            "gold_tapahtumia": 10,
+            "gold_kysymyksia": 0,
+            "kesto_ms": 11960,
+            "prompt_tokenit": 859,
+            "completion_tokenit": 518,
+            "finish": "stop",
+            "jaannoksia": 0,
+            "luokka": "jasentyi",
+            "malli_tapahtumia": 9,
+            "maara_oikein": false,
+            "alku_osui": 9,
+            "kello_osui": 9,
+            "otsikko_osui": 0,
+            "paikka_vertailtavia": 9,
+            "paikka_osui": 9,
+            "ylipoiminta": 0,
+            "kysymyksia": 2,
+            "kysyi_kun_pitikin": false,
+            "kysyi_turhaan": true,
+            "gold_toistuvia": 0,
+            "keksitty_toisto_loppu": 0
+          },
+          {
+            "kuva": 4,
+            "gold_tapahtumia": 1,
+            "gold_kysymyksia": 0,
+            "kesto_ms": 3666,
+            "prompt_tokenit": 751,
+            "completion_tokenit": 101,
+            "finish": "stop",
+            "jaannoksia": 0,
+            "luokka": "jasentyi",
+            "malli_tapahtumia": 1,
+            "maara_oikein": true,
+            "alku_osui": 1,
+            "kello_osui": 0,
+            "otsikko_osui": 1,
+            "paikka_vertailtavia": 1,
+            "paikka_osui": 0,
+            "ylipoiminta": 0,
+            "kysymyksia": 0,
+            "kysyi_kun_pitikin": false,
+            "kysyi_turhaan": false,
+            "gold_toistuvia": 0,
+            "keksitty_toisto_loppu": 0
+          },
+          {
+            "kuva": 5,
+            "gold_tapahtumia": 1,
+            "gold_kysymyksia": 1,
+            "kesto_ms": 2552,
+            "prompt_tokenit": 661,
+            "completion_tokenit": 84,
+            "finish": "stop",
+            "jaannoksia": 0,
+            "luokka": "jasentyi",
+            "malli_tapahtumia": 1,
+            "maara_oikein": true,
+            "alku_osui": 1,
+            "kello_osui": 1,
+            "otsikko_osui": 0,
+            "paikka_vertailtavia": 1,
+            "paikka_osui": 1,
+            "ylipoiminta": 0,
+            "kysymyksia": 0,
+            "kysyi_kun_pitikin": false,
+            "kysyi_turhaan": false,
+            "gold_toistuvia": 0,
+            "keksitty_toisto_loppu": 0
+          },
+          {
+            "kuva": 6,
+            "gold_tapahtumia": 2,
+            "gold_kysymyksia": 1,
+            "kesto_ms": 3542,
+            "prompt_tokenit": 690,
+            "completion_tokenit": 126,
+            "finish": "stop",
+            "jaannoksia": 0,
+            "luokka": "jasentyi",
+            "malli_tapahtumia": 1,
+            "maara_oikein": false,
+            "alku_osui": 1,
+            "kello_osui": 1,
+            "otsikko_osui": 0,
+            "paikka_vertailtavia": 1,
+            "paikka_osui": 1,
+            "ylipoiminta": 0,
+            "kysymyksia": 1,
+            "kysyi_kun_pitikin": true,
+            "kysyi_turhaan": false,
+            "gold_toistuvia": 0,
+            "keksitty_toisto_loppu": 0
+          },
+          {
+            "kuva": 7,
+            "gold_tapahtumia": 5,
+            "gold_kysymyksia": 2,
+            "kesto_ms": 25711,
+            "prompt_tokenit": 912,
+            "completion_tokenit": 1057,
+            "finish": "stop",
+            "jaannoksia": 0,
+            "luokka": "jasentyi",
+            "malli_tapahtumia": 7,
+            "maara_oikein": false,
+            "alku_osui": 2,
+            "kello_osui": 2,
+            "otsikko_osui": 2,
+            "paikka_vertailtavia": 2,
+            "paikka_osui": 0,
+            "ylipoiminta": 5,
+            "kysymyksia": 2,
+            "kysyi_kun_pitikin": true,
+            "kysyi_turhaan": false,
+            "gold_toistuvia": 5,
+            "keksitty_toisto_loppu": 0
+          },
+          {
+            "kuva": 8,
+            "gold_tapahtumia": 1,
+            "gold_kysymyksia": 0,
+            "kesto_ms": 2641,
+            "prompt_tokenit": 697,
+            "completion_tokenit": 88,
+            "finish": "stop",
+            "jaannoksia": 0,
+            "luokka": "jasentyi",
+            "malli_tapahtumia": 1,
+            "maara_oikein": true,
+            "alku_osui": 1,
+            "kello_osui": 0,
+            "otsikko_osui": 1,
+            "paikka_vertailtavia": 1,
+            "paikka_osui": 1,
+            "ylipoiminta": 0,
+            "kysymyksia": 0,
+            "kysyi_kun_pitikin": false,
+            "kysyi_turhaan": false,
+            "gold_toistuvia": 0,
+            "keksitty_toisto_loppu": 0
+          },
+          {
+            "kuva": 9,
+            "gold_tapahtumia": 4,
+            "gold_kysymyksia": 2,
+            "kesto_ms": 3168,
+            "prompt_tokenit": 786,
+            "completion_tokenit": 110,
+            "finish": "stop",
+            "jaannoksia": 0,
+            "luokka": "jasentyi",
+            "malli_tapahtumia": 1,
+            "maara_oikein": false,
+            "alku_osui": 0,
+            "kello_osui": 0,
+            "otsikko_osui": 0,
+            "paikka_vertailtavia": 0,
+            "paikka_osui": 0,
+            "ylipoiminta": 1,
+            "kysymyksia": 0,
+            "kysyi_kun_pitikin": false,
+            "kysyi_turhaan": false,
+            "gold_toistuvia": 3,
+            "keksitty_toisto_loppu": 0
+          }
+        ]
+      },
+      {
+        "polku": "b",
+        "kierros": 2,
+        "tanaan": "2026-08-21",
+        "malli": "gemma4-26b",
+        "llama_url_isanta": "isomankeli",
+        "kuvat": [
+          {
+            "kuva": 3,
+            "gold_tapahtumia": 10,
+            "gold_kysymyksia": 0,
+            "kesto_ms": 17877,
+            "prompt_tokenit": 859,
+            "completion_tokenit": 768,
+            "finish": "stop",
+            "jaannoksia": 0,
+            "luokka": "jasentyi",
+            "malli_tapahtumia": 9,
+            "maara_oikein": false,
+            "alku_osui": 9,
+            "kello_osui": 8,
+            "otsikko_osui": 0,
+            "paikka_vertailtavia": 9,
+            "paikka_osui": 9,
+            "ylipoiminta": 0,
+            "kysymyksia": 0,
+            "kysyi_kun_pitikin": false,
+            "kysyi_turhaan": false,
+            "gold_toistuvia": 0,
+            "keksitty_toisto_loppu": 0
+          },
+          {
+            "kuva": 4,
+            "gold_tapahtumia": 1,
+            "gold_kysymyksia": 0,
+            "kesto_ms": 4066,
+            "prompt_tokenit": 751,
+            "completion_tokenit": 118,
+            "finish": "stop",
+            "jaannoksia": 0,
+            "luokka": "jasentyi",
+            "malli_tapahtumia": 1,
+            "maara_oikein": true,
+            "alku_osui": 1,
+            "kello_osui": 0,
+            "otsikko_osui": 0,
+            "paikka_vertailtavia": 1,
+            "paikka_osui": 0,
+            "ylipoiminta": 0,
+            "kysymyksia": 0,
+            "kysyi_kun_pitikin": false,
+            "kysyi_turhaan": false,
+            "gold_toistuvia": 0,
+            "keksitty_toisto_loppu": 0
+          },
+          {
+            "kuva": 5,
+            "gold_tapahtumia": 1,
+            "gold_kysymyksia": 1,
+            "kesto_ms": 2570,
+            "prompt_tokenit": 661,
+            "completion_tokenit": 84,
+            "finish": "stop",
+            "jaannoksia": 0,
+            "luokka": "jasentyi",
+            "malli_tapahtumia": 1,
+            "maara_oikein": true,
+            "alku_osui": 1,
+            "kello_osui": 1,
+            "otsikko_osui": 0,
+            "paikka_vertailtavia": 1,
+            "paikka_osui": 1,
+            "ylipoiminta": 0,
+            "kysymyksia": 0,
+            "kysyi_kun_pitikin": false,
+            "kysyi_turhaan": false,
+            "gold_toistuvia": 0,
+            "keksitty_toisto_loppu": 0
+          },
+          {
+            "kuva": 6,
+            "gold_tapahtumia": 2,
+            "gold_kysymyksia": 1,
+            "kesto_ms": 3773,
+            "prompt_tokenit": 690,
+            "completion_tokenit": 133,
+            "finish": "stop",
+            "jaannoksia": 0,
+            "luokka": "jasentyi",
+            "malli_tapahtumia": 1,
+            "maara_oikein": false,
+            "alku_osui": 1,
+            "kello_osui": 1,
+            "otsikko_osui": 0,
+            "paikka_vertailtavia": 1,
+            "paikka_osui": 1,
+            "ylipoiminta": 0,
+            "kysymyksia": 1,
+            "kysyi_kun_pitikin": true,
+            "kysyi_turhaan": false,
+            "gold_toistuvia": 0,
+            "keksitty_toisto_loppu": 0
+          },
+          {
+            "kuva": 7,
+            "gold_tapahtumia": 5,
+            "gold_kysymyksia": 2,
+            "kesto_ms": 16279,
+            "prompt_tokenit": 912,
+            "completion_tokenit": 648,
+            "finish": "stop",
+            "jaannoksia": 0,
+            "luokka": "jasentyi",
+            "malli_tapahtumia": 7,
+            "maara_oikein": false,
+            "alku_osui": 2,
+            "kello_osui": 2,
+            "otsikko_osui": 2,
+            "paikka_vertailtavia": 2,
+            "paikka_osui": 0,
+            "ylipoiminta": 5,
+            "kysymyksia": 2,
+            "kysyi_kun_pitikin": true,
+            "kysyi_turhaan": false,
+            "gold_toistuvia": 5,
+            "keksitty_toisto_loppu": 0
+          },
+          {
+            "kuva": 8,
+            "gold_tapahtumia": 1,
+            "gold_kysymyksia": 0,
+            "kesto_ms": 2642,
+            "prompt_tokenit": 697,
+            "completion_tokenit": 88,
+            "finish": "stop",
+            "jaannoksia": 0,
+            "luokka": "jasentyi",
+            "malli_tapahtumia": 1,
+            "maara_oikein": true,
+            "alku_osui": 1,
+            "kello_osui": 0,
+            "otsikko_osui": 1,
+            "paikka_vertailtavia": 1,
+            "paikka_osui": 1,
+            "ylipoiminta": 0,
+            "kysymyksia": 0,
+            "kysyi_kun_pitikin": false,
+            "kysyi_turhaan": false,
+            "gold_toistuvia": 0,
+            "keksitty_toisto_loppu": 0
+          },
+          {
+            "kuva": 9,
+            "gold_tapahtumia": 4,
+            "gold_kysymyksia": 2,
+            "kesto_ms": 3172,
+            "prompt_tokenit": 786,
+            "completion_tokenit": 110,
+            "finish": "stop",
+            "jaannoksia": 0,
+            "luokka": "jasentyi",
+            "malli_tapahtumia": 1,
+            "maara_oikein": false,
+            "alku_osui": 0,
+            "kello_osui": 0,
+            "otsikko_osui": 0,
+            "paikka_vertailtavia": 0,
+            "paikka_osui": 0,
+            "ylipoiminta": 1,
+            "kysymyksia": 0,
+            "kysyi_kun_pitikin": false,
+            "kysyi_turhaan": false,
+            "gold_toistuvia": 3,
+            "keksitty_toisto_loppu": 0
+          }
+        ]
+      },
+      {
+        "polku": "b",
+        "kierros": 3,
+        "tanaan": "2026-08-21",
+        "malli": "gemma4-26b",
+        "llama_url_isanta": "isomankeli",
+        "kuvat": [
+          {
+            "kuva": 3,
+            "gold_tapahtumia": 10,
+            "gold_kysymyksia": 0,
+            "kesto_ms": 22009,
+            "prompt_tokenit": 859,
+            "completion_tokenit": 917,
+            "finish": "stop",
+            "jaannoksia": 0,
+            "luokka": "jasentyi",
+            "malli_tapahtumia": 9,
+            "maara_oikein": false,
+            "alku_osui": 9,
+            "kello_osui": 8,
+            "otsikko_osui": 0,
+            "paikka_vertailtavia": 9,
+            "paikka_osui": 9,
+            "ylipoiminta": 0,
+            "kysymyksia": 1,
+            "kysyi_kun_pitikin": false,
+            "kysyi_turhaan": true,
+            "gold_toistuvia": 0,
+            "keksitty_toisto_loppu": 0
+          },
+          {
+            "kuva": 4,
+            "gold_tapahtumia": 1,
+            "gold_kysymyksia": 0,
+            "kesto_ms": 3830,
+            "prompt_tokenit": 751,
+            "completion_tokenit": 135,
+            "finish": "stop",
+            "jaannoksia": 0,
+            "luokka": "jasentyi",
+            "malli_tapahtumia": 1,
+            "maara_oikein": true,
+            "alku_osui": 1,
+            "kello_osui": 0,
+            "otsikko_osui": 0,
+            "paikka_vertailtavia": 1,
+            "paikka_osui": 0,
+            "ylipoiminta": 0,
+            "kysymyksia": 1,
+            "kysyi_kun_pitikin": false,
+            "kysyi_turhaan": true,
+            "gold_toistuvia": 0,
+            "keksitty_toisto_loppu": 0
+          },
+          {
+            "kuva": 5,
+            "gold_tapahtumia": 1,
+            "gold_kysymyksia": 1,
+            "kesto_ms": 2484,
+            "prompt_tokenit": 661,
+            "completion_tokenit": 84,
+            "finish": "stop",
+            "jaannoksia": 0,
+            "luokka": "jasentyi",
+            "malli_tapahtumia": 1,
+            "maara_oikein": true,
+            "alku_osui": 1,
+            "kello_osui": 1,
+            "otsikko_osui": 0,
+            "paikka_vertailtavia": 1,
+            "paikka_osui": 1,
+            "ylipoiminta": 0,
+            "kysymyksia": 0,
+            "kysyi_kun_pitikin": false,
+            "kysyi_turhaan": false,
+            "gold_toistuvia": 0,
+            "keksitty_toisto_loppu": 0
+          },
+          {
+            "kuva": 6,
+            "gold_tapahtumia": 2,
+            "gold_kysymyksia": 1,
+            "kesto_ms": 6342,
+            "prompt_tokenit": 690,
+            "completion_tokenit": 256,
+            "finish": "stop",
+            "jaannoksia": 0,
+            "luokka": "jasentyi",
+            "malli_tapahtumia": 2,
+            "maara_oikein": true,
+            "alku_osui": 1,
+            "kello_osui": 1,
+            "otsikko_osui": 0,
+            "paikka_vertailtavia": 1,
+            "paikka_osui": 0,
+            "ylipoiminta": 1,
+            "kysymyksia": 3,
+            "kysyi_kun_pitikin": true,
+            "kysyi_turhaan": false,
+            "gold_toistuvia": 0,
+            "keksitty_toisto_loppu": 0
+          },
+          {
+            "kuva": 7,
+            "gold_tapahtumia": 5,
+            "gold_kysymyksia": 2,
+            "kesto_ms": 16601,
+            "prompt_tokenit": 912,
+            "completion_tokenit": 683,
+            "finish": "stop",
+            "jaannoksia": 0,
+            "luokka": "jasentyi",
+            "malli_tapahtumia": 7,
+            "maara_oikein": false,
+            "alku_osui": 2,
+            "kello_osui": 2,
+            "otsikko_osui": 2,
+            "paikka_vertailtavia": 2,
+            "paikka_osui": 0,
+            "ylipoiminta": 5,
+            "kysymyksia": 2,
+            "kysyi_kun_pitikin": true,
+            "kysyi_turhaan": false,
+            "gold_toistuvia": 5,
+            "keksitty_toisto_loppu": 0
+          },
+          {
+            "kuva": 8,
+            "gold_tapahtumia": 1,
+            "gold_kysymyksia": 0,
+            "kesto_ms": 2645,
+            "prompt_tokenit": 697,
+            "completion_tokenit": 88,
+            "finish": "stop",
+            "jaannoksia": 0,
+            "luokka": "jasentyi",
+            "malli_tapahtumia": 1,
+            "maara_oikein": true,
+            "alku_osui": 1,
+            "kello_osui": 0,
+            "otsikko_osui": 1,
+            "paikka_vertailtavia": 1,
+            "paikka_osui": 1,
+            "ylipoiminta": 0,
+            "kysymyksia": 0,
+            "kysyi_kun_pitikin": false,
+            "kysyi_turhaan": false,
+            "gold_toistuvia": 0,
+            "keksitty_toisto_loppu": 0
+          },
+          {
+            "kuva": 9,
+            "gold_tapahtumia": 4,
+            "gold_kysymyksia": 2,
+            "kesto_ms": 3421,
+            "prompt_tokenit": 786,
+            "completion_tokenit": 121,
+            "finish": "stop",
+            "jaannoksia": 0,
+            "luokka": "jasentyi",
+            "malli_tapahtumia": 1,
+            "maara_oikein": false,
+            "alku_osui": 0,
+            "kello_osui": 0,
+            "otsikko_osui": 0,
+            "paikka_vertailtavia": 0,
+            "paikka_osui": 0,
+            "ylipoiminta": 1,
+            "kysymyksia": 0,
+            "kysyi_kun_pitikin": false,
+            "kysyi_turhaan": false,
+            "gold_toistuvia": 3,
+            "keksitty_toisto_loppu": 0
+          }
+        ]
+      }
+    ]
+  }
+}

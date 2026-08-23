@@ -22,14 +22,26 @@ if (!existsSync(KARTTA)) {
 }
 const kartta = JSON.parse(readFileSync(KARTTA, 'utf8'));
 
+/**
+ * Tietoisesti julkiset muodot (kartan `sallitut`): GitHub-tunnus esiintyy repon omassa URLissa,
+ * eikä sitä voi pseudonymisoida ilman että kloonausohje menee rikki. Sallittu muoto ei vaienna
+ * vartaloa muualta — vain täsmälleen tämän merkkijonon.
+ */
+const sallitut = new Set((kartta.sallitut ?? []).map((x) => x.toLowerCase()));
+
 /** Kartan vartalot: perheen ja paikkojen oikeat nimet kaikkine taivutuksineen. */
 const vartalot = (kartta.vartalot_skannerille ?? []).map((v) => ({
 	nimi: 'nimi tai osoite kartasta',
 	// Sanaraja pakollinen: paljas osajono-osuma poimii suomen sanoja sattumalta ('tools'
 	// sisältää seuran nimen) ja hukuttaa oikeat löydöt kohinaan. Unicode-lookaround, koska
 	// JS:n \b on ASCII eikä tunnista ä:tä sanamerkiksi.
+	// Vartalo on VARSI, ei valmis sana: 'Aatoks' kattaa 'Aatokselle'/'Aatoksesta'. Siksi
+	// sanaraja vaaditaan vain vasemmalta ja oikealle sallitaan taivutuspääte. Oikea raja
+	// molemmin puolin oli hiljainen aukko: lyhyt varsi ei osunut yhteenkään taivutukseen,
+	// ja skanneri oli vihreä vaikka nimi oli tekstissä (§R126). Vasen raja riittää R115:n
+	// osajonokohinaa vastaan ('tools' ei ala seuran nimellä).
 	kuvio: /^[\p{L}]+$/u.test(v)
-		? new RegExp(`(?<![\\p{L}\\p{N}_])${v}(?![\\p{L}\\p{N}_])`, 'giu')
+		? new RegExp(`(?<![\\p{L}\\p{N}_])${v}[\\p{L}]*`, 'giu')
 		: new RegExp(v.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'gi'),
 	// Skanneri ei tulosta osumaa sellaisenaan: raportti menisi lokiin ja CI-outputtiin.
 	peita: true,
@@ -45,6 +57,57 @@ const saannot = [
 	{ nimi: 'avainmateriaali', kuvio: /-----BEGIN [A-Z ]*PRIVATE KEY-----/g },
 	{ nimi: 'JSON-avaimen kenttä', kuvio: /"private_key"\s*:/g },
 ];
+
+/**
+ * Roikkuvat viitteet paikallisiin tiedostoihin (§V32). `.gitignore`en merkitty tiedosto ei ole
+ * lukijan nähtävissä, joten julkinen dokumentti ei saa osoittaa siihen polulla. Poimitaan vain
+ * ne ignore-rivit jotka nimeävät YHDEN tiedoston seuratussa hakemistossa (sisältää `/`, on
+ * tiedostopääte, ei jokerimerkkiä) — `data/`, `.env` ja `*.db` ovat geneerisiä ja niistä
+ * puhutaan dokumenteissa täysin laillisesti. Sääntö on ilmiöpohjainen: se kattaa myös tulevat
+ * ignoretut tiedostot ilman että tätä skriptiä muutetaan.
+ */
+function paikallisetTiedostot() {
+	if (!existsSync('.gitignore')) return [];
+	return readFileSync('.gitignore', 'utf8')
+		.split('\n')
+		.map((r) => r.trim())
+		.filter((r) => r && !r.startsWith('#') && !r.startsWith('!'))
+		.filter((r) => !r.includes('*') && r.includes('/') && !r.endsWith('/') && /\.[a-z0-9]+$/i.test(r));
+}
+
+for (const paikallinen of paikallisetTiedostot()) {
+	saannot.push({
+		nimi: 'viittaus paikalliseen tiedostoon (lukija ei näe sitä)',
+		kuvio: new RegExp(paikallinen.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'g'),
+		vain_muut_tiedostot: true,
+	});
+}
+
+/**
+ * Sokean portin sääntö (SPEC V6 §T51, §V41). Skanneri lukee tekstiä: kuvan, PDF:n tai muun
+ * binäärin sisällölle se on **sokea**, joten vihreä tulos ei kerro niistä mitään. Sokeus ei saa
+ * näyttää puhtaudelta ⇒ binääri jota git ei ignoroi on itsessään löytö, riippumatta siitä mitä
+ * sen sisällä on. Ilmiöpohjainen: sääntö ei nimeä yhtäkään hakemistoa, joten se kattaa myös
+ * tulevat kuvat. Poikkeuksen tekeminen = tietoinen `.gitignore`-rivi tai `sallitut_binaarit`.
+ */
+const BINAARIPAATTEET = /\.(jpg|jpeg|png|gif|webp|heic|heif|bmp|tiff?|avif|pdf|docx?|xlsx?|pptx?|zip|gz|db|sqlite3?|gguf|mp4|mov|wav|mp3)$/i;
+const sallitutBinaarit = new Set(kartta.sallitut_binaarit ?? []);
+
+/** Kysytään gitiltä kerralla, mitkä poluista ovat ignoroituja — ei omaa ignore-tulkintaa. */
+function ignoroidut(polut) {
+	if (polut.length === 0) return new Set();
+	try {
+		const ulos = execSync('git check-ignore --stdin', {
+			input: polut.join('\n'),
+			encoding: 'utf8',
+			stdio: ['pipe', 'pipe', 'ignore'],
+		});
+		return new Set(ulos.split('\n').filter(Boolean));
+	} catch (e) {
+		// exit 1 = ei yhtään ignoroitua; se ei ole virhe.
+		return new Set((e.stdout ?? '').split('\n').filter(Boolean));
+	}
+}
 
 function* tiedostot(hakemisto) {
 	for (const nimi of readdirSync(hakemisto)) {
@@ -74,14 +137,31 @@ function lueTeksti(polku) {
 }
 
 const loydot = [];
-for (const [polku, sisalto] of skannattavat()) {
+
+const skannattu = skannattavat();
+{
+	const binaarit = skannattu
+		.map(([p]) => p.replace(/^\.\//, ''))
+		.filter((p) => BINAARIPAATTEET.test(p) && !sallitutBinaarit.has(p));
+	// Staged-ajossa git on jo suodattanut ignoroidut pois; työpuuajossa kysytään gitiltä.
+	const ohitetut = STAGED ? new Set() : ignoroidut(binaarit);
+	for (const p of binaarit) {
+		if (ohitetut.has(p)) continue;
+		loydot.push(`${p}:0  binääri jonka sisältöä portti ei näe (kuva/PDF/kanta) — pseudonymisointi ei yllä pikseleihin`);
+	}
+}
+
+for (const [polku, sisalto] of skannattu) {
 	if (!sisalto) continue;
 	const rivit = sisalto.split('\n');
-	for (const { nimi, kuvio, peita } of [...vartalot, ...saannot]) {
+	for (const { nimi, kuvio, peita, vain_muut_tiedostot } of [...vartalot, ...saannot]) {
+		// `.gitignore` itse on ainoa paikka jossa paikallisen tiedoston polku saa esiintyä.
+		if (vain_muut_tiedostot && polku.replace(/^\.\//, '') === '.gitignore') continue;
 		for (let i = 0; i < rivit.length; i++) {
 			kuvio.lastIndex = 0;
 			const osuma = kuvio.exec(rivit[i]);
 			if (!osuma) continue;
+			if (sallitut.has(osuma[0].toLowerCase())) continue;
 			const nayta = peita ? `${osuma[0].slice(0, 2)}…` : osuma[0];
 			loydot.push(`${polku}:${i + 1}  ${nimi}: ${nayta}`);
 		}
@@ -94,5 +174,5 @@ if (loydot.length === 0) {
 }
 console.error(`julkaisutarkistus: ${loydot.length} löytöä — ÄLÄ commitoi.\n`);
 for (const l of [...new Set(loydot)].sort()) console.error('  ' + l);
-console.error('\nKorjaa lisäämällä muoto karttaan ja ajamalla `node scripts/skrubbaa.mjs --kirjoita`.');
+console.error('\nKorjaa: nimi/osoite → lisää muoto karttaan ja aja `node scripts/skrubbaa.mjs --kirjoita`.\nViittaus paikalliseen tiedostoon → poista polku tekstistä; `.gitignore` on sen ainoa sallittu esiintymä.');
 process.exit(1);

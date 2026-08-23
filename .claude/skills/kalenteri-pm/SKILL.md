@@ -39,7 +39,7 @@ visiota, se **pakottaa sen**:
   "mitä tapahtuu kun malli ei tiedä". Oikea vastaus on tarkentava kysymys, ei paras arvaus.
 - **Pieni erä kerrallaan.** Eka putki → helpot casetit → chat → integraatiot. Uusi vaihe ei ala
   ennen kuin edellisen testit ovat vihreitä.
-- **Vanha WhatsApp-botti on ideapankki, ei malli** (`docs/vanha-botti.md`). Featurea saa lainata,
+- **Vanha WhatsApp-botti on ideapankki, ei malli.** Featurea saa lainata,
   toteutustapaa ei. Jos taski kuuluisi "tehdään kuten vanhassa", kirjoita se uusiksi omilla
   ehdoilla ja perustele miksi tapa on hyvä *tässä*.
 

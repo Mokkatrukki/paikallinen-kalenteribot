@@ -11,11 +11,13 @@
 // Mallikutsu itse kulkee Fluen mallikerroksen läpi (§C5b) — tämä moduuli ei tunne HTTP:tä.
 // `status: 'unclear'` on ONNISTUMINEN (§C4, §V5): se on mallin kelvollinen vastaus, ei virhe,
 // ja se auditoituu `ok = 1`:llä. Vain jäsentymätön, skeeman rikkova tai kaatunut kutsu on fail.
+import { createHash } from 'node:crypto';
 import { createSocket } from 'node:dgram';
 import { init, observe } from '@flue/runtime';
 import * as v from 'valibot';
 import { avaaKanta } from './kanta.ts';
 import { varoitus } from './loki.ts';
+import type { Kuvaliite } from './kuva.ts';
 import { LLAMA_URL } from './provider.ts';
 import { ihmisenOdotusMs } from './konteksti.ts';
 
@@ -40,6 +42,55 @@ export const TunnistusSkeema = v.object({
 });
 export type Tunnistus = v.InferOutput<typeof TunnistusSkeema>;
 
+/**
+ * Julisteesta poimitun tapahtuman muoto (roles/poimi-juliste.md). `looseObject`, koska prompti
+ * sallii mallin lisätä kenttiä joita tämä sopimus ei vielä tunne — tiukka `object` **pudottaisi**
+ * ne hiljaa ja tekisi mittaamattomasta kentästä näkymättömän.
+ *
+ * Jokainen aidosti puuttuva kenttä on `nullable` eikä vain `optional`: §V44 vaatii että puute
+ * kirjoitetaan `null`:iksi, ja skeema joka hylkäisi `null`:in pakottaisi mallin takaisin siihen
+ * poisjättämiseen josta T57:n vika johtui (§R158).
+ */
+export const JulisteTapahtumaSkeema = v.looseObject({
+	otsikko: v.string(),
+	alku: v.optional(v.nullable(v.string())),
+	loppu: v.optional(v.nullable(v.string())),
+	paikka: v.optional(v.nullable(v.string())),
+	kokopaiva: v.optional(v.nullable(v.boolean())),
+	toistuu: v.optional(v.nullable(v.string())),
+	viikonpaiva: v.optional(v.nullable(v.string())),
+	ensimmainen_kerta: v.optional(v.nullable(v.string())),
+	toisto_loppu: v.optional(v.nullable(v.string())),
+	/**
+	 * Kenelle tapahtuma kuuluu (T68, §B66). Tulee **ihmisen saatteesta**, ei julisteesta: juliste
+	 * ei kerro kenelle se on. `null` on oletus ja oikea vastaus aina kun saate ei nimeä ketään
+	 * tai nimeää jonkun jota perheessä ei ole — väärä henkilö on pahempi kuin tyhjä, koska
+	 * tyhjän ihminen korjaa ja väärän hän uskoo.
+	 */
+	henkilo: v.optional(v.nullable(v.string())),
+	/**
+	 * Onko tämä rivi jo tiedossa (T70, §C4). Mallin päätös `kalenteri_hae_muisti`-toolin
+	 * aineistosta, ei koodin otsikkovertailu — ja **rivi jää listaan**: duplikaatti on näkyvä
+	 * merkintä ihmiselle ("tämä on jo kalenterissa"), ei hiljainen pudotus (§C8). Hiljainen
+	 * pudotus olisi erottamaton siitä ettei mallia kiinnostanut lukea riviä lainkaan.
+	 *
+	 * Sallii merkkijonon ja olion samasta syystä kuin `kysymykset`: viittaus voi tulla joko
+	 * muodossa `"tapahtuma 12"` tai rakenteisena, eikä muoto ole se asia jota mitataan.
+	 */
+	duplikaatti: v.optional(v.nullable(v.union([v.string(), v.looseObject({})]))),
+});
+
+/**
+ * Koko vastaus. `kysymykset` sallii sekä merkkijonon että olion: T57 mittasi molemmat muodot,
+ * ja voittaja tuottaa merkkijonoja — mutta rakenteinen muoto on yhä kelvollinen vastaus eikä
+ * skeeman kuulu hylätä sitä muotovirheenä (§C4: epävarmuus on tulos, ei vika).
+ */
+export const JulisteSkeema = v.looseObject({
+	tapahtumat: v.array(JulisteTapahtumaSkeema),
+	kysymykset: v.array(v.union([v.string(), v.looseObject({})])),
+});
+export type JulisteTulos = v.InferOutput<typeof JulisteSkeema>;
+
 export type Vikatyyppi = 'ei-jasentynyt' | 'skeema' | 'virhe';
 
 export type GemmaTulos<T> =
@@ -61,6 +112,11 @@ export type KutsuOptiot<T> = {
 	rooli: string;
 	/** Käyttäjäviesti (se teksti josta tapahtuma yritetään tunnistaa). */
 	viesti: string;
+	/**
+	 * Kuvaliitteet samassa viestissä (`lueKuva()`). Vaatii mallilta `input: ['text','image']` —
+	 * ilman sitä Flue ei lähetä liitettä eikä virhettä, vaan kuva katoaa hiljaa.
+	 */
+	kuvat?: Kuvaliite[];
 	/** Vastauksen muoto. Rikkinäinen vastaus on `skeema`-vika, ei hiljainen läpimeno. */
 	skeema: v.BaseSchema<unknown, T, v.BaseIssue<unknown>>;
 	/** Kannassa oleva syöterivi, jos kutsu syntyi sellaisesta. */
@@ -84,7 +140,7 @@ export type KutsuOptiot<T> = {
  * pitää voida ajaa niitä (asynkronisia) sivuvaikutuksia — muuten silmukan testaaminen vaatisi
  * eri polun kuin tuotanto käyttää.
  */
-export type Stubi = (rooli: string, viesti: string) => string | Promise<string>;
+export type Stubi = (rooli: string, viesti: string, kuvat?: Kuvaliite[]) => string | Promise<string>;
 
 const OLETUSSTUBI: Stubi = () =>
 	'```json\n{"henkilot": [], "status": "unclear", "kysymys": "Kenen tapahtuma tämä on?"}\n```';
@@ -343,11 +399,29 @@ function varmistaTarkkailija(): void {
 	});
 }
 
-function kokoaPrompt(syote: { systemPrompt?: string; messages?: unknown[] }): string {
+/**
+ * Auditointiin kirjoitettava promptin muoto. Exportattu koska se **on** §C8:n sopimus: mitä
+ * `gemma_kutsut.prompt` sisältää on tarkistettavissa testillä eikä silmämääräisesti kannasta.
+ */
+export function kokoaPrompt(syote: { systemPrompt?: string; messages?: unknown[] }): string {
 	const osat: string[] = [];
 	if (syote.systemPrompt) osat.push(syote.systemPrompt);
-	for (const viesti of syote.messages ?? []) osat.push(JSON.stringify(viesti));
+	for (const viesti of syote.messages ?? []) osat.push(JSON.stringify(viesti, riisuKuvadata));
 	return osat.join('\n---\n');
+}
+
+/**
+ * `JSON.stringify`-replacer joka korvaa kuvan base64-tavut tiivisteellä. Ilman tätä yksi
+ * julistekutsu kirjoittaisi satoja kilotavuja `gemma_kutsut.prompt`-sarakkeeseen ja tekisi
+ * `/kutsut`-näkymästä käyttökelvottoman — auditoinnin arvo on siinä että sitä *luetaan*.
+ *
+ * Korvaus on tiiviste eikä `‹kuva›`, koska §C8:n mielekäs muoto on "mitä lähetettiin":
+ * sha256 sitoo rivin niihin tavuihin jotka oikeasti menivät mallille (§R146).
+ */
+function riisuKuvadata(avain: string, arvo: unknown): unknown {
+	if (avain !== 'data' || typeof arvo !== 'string' || arvo.length < 512) return arvo;
+	const tiiviste = createHash('sha256').update(Buffer.from(arvo, 'base64')).digest('hex');
+	return `‹binääri riisuttu: ${arvo.length} b64-merkkiä, sha256:${tiiviste}›`;
 }
 
 // ─────────────────────────── Auditointi (§C8) ───────────────────────────
@@ -364,6 +438,20 @@ type Auditrivi = {
 	ok: boolean;
 	virhe: string | null;
 };
+
+/**
+ * Liiterivi auditointiin. **Fluen tapahtumavirta ei kerro liitteestä sitä mitä §V46 vaatii**:
+ * havaittu viesti sisältää vain Fluen oman liite-id:n ja mimetyypin, ja kuvadata on korvattu
+ * merkinnällä `[image data omitted from event]` ennen kuin `riisuKuvadata` ehtii nähdä sen
+ * (mitattu T60:ssa oikealla kuvakutsulla — §R165:n "tiedostonimi jää näkyviin" ei pitänyt).
+ * Tiedostonimi ja tiiviste ovat vain kutsupaikan tiedossa, joten ne liitetään auditriviin
+ * täältä ja **erikseen merkittynä**: rivi ei väitä olevansa osa mallille lähtenyttä promptia.
+ */
+function liiterivi(kuvat: Kuvaliite[] | undefined): string {
+	if (!kuvat || kuvat.length === 0) return '';
+	const rivit = kuvat.map((k) => `${k.tiedostonimi} ${k.mimeType} ${k.tavuja} tavua sha256:${k.sha256}`);
+	return `\n---\nliitteet (auditointi, ei osa promptia):\n${rivit.join('\n')}`;
+}
 
 /** Kirjaa yhden kutsun. Erillinen funktio, jotta testi voi lukea sen mitä tuotanto kirjoittaa. */
 export function auditoi(db: Kanta, rivi: Auditrivi): number {
@@ -467,7 +555,7 @@ export async function kutsuGemma<T>(optiot: KutsuOptiot<T>): Promise<GemmaTulos<
 		const kutsuId = auditoi(db, {
 			syoteId: optiot.syoteId,
 			rooli: optiot.rooli,
-			prompt: havainto.prompt ?? optiot.viesti,
+			prompt: (havainto.prompt ?? optiot.viesti) + liiterivi(optiot.kuvat),
 			vastaus: raaka || null,
 			promptTokenit: havainto.promptTokenit ?? null,
 			completionTokenit: havainto.completionTokenit ?? null,
@@ -490,13 +578,29 @@ async function yksiKutsu(
 	id: string,
 	havainto: Havainto,
 ): Promise<string> {
-	if (stubiPaalla()) return stubi(optiot.rooli, optiot.viesti);
+	if (stubiPaalla()) return stubi(optiot.rooli, optiot.viesti, optiot.kuvat);
 
 	varmistaTarkkailija();
 	havainnot.set(id, havainto);
 	try {
 		const kahva = init(optiot.agentti as never, { id });
-		const kuitti = await kahva.dispatch(optiot.viesti);
+		// Kuvaton kutsu lähtee paljaana merkkijonona kuten ennenkin — se on Fluen oma lyhenne
+		// `{ kind: 'user', body }`:lle, ja sen säilyttäminen pitää tekstipolun tavu tavulta
+		// samana kuin ennen tätä muutosta (§T58: tekstipolku ei saa regressoida).
+		const viesti =
+			optiot.kuvat && optiot.kuvat.length > 0
+				? {
+						kind: 'user' as const,
+						body: optiot.viesti,
+						attachments: optiot.kuvat.map((k) => ({
+							type: 'image' as const,
+							data: k.data,
+							mimeType: k.mimeType,
+							filename: k.tiedostonimi,
+						})),
+					}
+				: optiot.viesti;
+		const kuitti = await kahva.dispatch({ message: viesti });
 		const vastaus = await kahva.read(kuitti);
 		return vastaus.text ?? '';
 	} finally {
@@ -510,6 +614,8 @@ export type AgenttiOptiot = {
 	agentti: Agentti;
 	rooli: string;
 	viesti: string;
+	/** Kuvaliitteet, ks. `KutsuOptiot.kuvat`. Toolivetoinen ajo lähettää ne samalla tavalla. */
+	kuvat?: Kuvaliite[];
 	syoteId?: number;
 	db?: Kanta;
 	id?: string;
@@ -585,7 +691,7 @@ export async function kutsuAgentti(optiot: AgenttiOptiot): Promise<AgenttiTulos>
 		const kutsuId = auditoi(db, {
 			syoteId: optiot.syoteId,
 			rooli: optiot.rooli,
-			prompt: havainto.prompt ?? optiot.viesti,
+			prompt: (havainto.prompt ?? optiot.viesti) + liiterivi(optiot.kuvat),
 			vastaus: teksti || null,
 			promptTokenit: havainto.promptTokenit ?? null,
 			completionTokenit: havainto.completionTokenit ?? null,
@@ -605,13 +711,29 @@ async function yksiAgenttiKutsu(
 	id: string,
 	havainto: Havainto,
 ): Promise<string> {
-	if (stubiPaalla()) return stubi(optiot.rooli, optiot.viesti);
+	if (stubiPaalla()) return stubi(optiot.rooli, optiot.viesti, optiot.kuvat);
 
 	varmistaTarkkailija();
 	havainnot.set(id, havainto);
 	try {
 		const kahva = init(optiot.agentti as never, { id });
-		const kuitti = await kahva.dispatch(optiot.viesti);
+		// Kuvaton kutsu lähtee paljaana merkkijonona kuten ennenkin — se on Fluen oma lyhenne
+		// `{ kind: 'user', body }`:lle, ja sen säilyttäminen pitää tekstipolun tavu tavulta
+		// samana kuin ennen tätä muutosta (§T58: tekstipolku ei saa regressoida).
+		const viesti =
+			optiot.kuvat && optiot.kuvat.length > 0
+				? {
+						kind: 'user' as const,
+						body: optiot.viesti,
+						attachments: optiot.kuvat.map((k) => ({
+							type: 'image' as const,
+							data: k.data,
+							mimeType: k.mimeType,
+							filename: k.tiedostonimi,
+						})),
+					}
+				: optiot.viesti;
+		const kuitti = await kahva.dispatch({ message: viesti });
 
 		// Aikaraja koko ajolle, ei yksittäiselle mallikutsulle: silmukkaan jäänyt agentti tekee
 		// pelkkiä onnistuneita kutsuja, joten kutsukohtainen raja ei laukeaisi koskaan.

@@ -1,0 +1,323 @@
+{
+ "_lahde": "ilmoitustaulun julistekuvat, kuvakori 3–9, kuvattu 2026-08-21",
+ "_kuvat": "Kuvat EIVÄT ole repossa (SPEC V6 §T51, §V41): ne asuvat `kuvat/ilmoitustaulu/`-hakemistossa joka on .gitignoressa. `sha256` sitoo tämän goldin täsmälleen niihin tiedostoihin; ajuri kieltäytyy ajamasta jos tiiviste ei täsmää.",
+ "_varoitus": "gold = käsin luettu totuus julisteesta, EI mallin tulos. Paikat, toimijat ja tapahtumien nimet on pseudonymisoitu kartan kautta (kalenteri-julkaisu); päivät, kellonajat, lukumäärät ja toistuvuus ovat julisteista sellaisenaan — ne ovat mitattavat suureet eivätkä muutu pseudonymisoinnissa.",
+ "_vuosi": "Kaikkien julisteiden päivä+viikonpäivä-parit täsmäävät vuoteen 2026 (tarkistettu koneellisesti), joten vuosi on julisteesta pääteltävissä eikä oletus.",
+ "yhteenveto": {
+  "kuvia": 7,
+  "julisteita_erillisia": 6,
+  "gold_tapahtumia": 24,
+  "duplikaatteja": 1,
+  "toistuvia_sarjoja": 8,
+  "koko_paivan": 4,
+  "kuvia_joissa_kaksi_julistetta": 4,
+  "julisteita_jotka_jatkuvat_toisessa_kuvassa": 2
+ },
+ "kuvat": [
+  {
+   "id": 3,
+   "tiedosto": "kuva3.jpg",
+   "julisteita": 1,
+   "juliste_kokonaan": true,
+   "jatkuu_kuvassa": null,
+   "gold": {
+    "luokka": "monta-tapahtumaa",
+    "tapahtumia": 10,
+    "tapahtumat": [
+     {
+      "otsikko": "Lumometsän tarinoita",
+      "alku": "2026-08-11T18:00",
+      "loppu": "2026-08-11T19:15",
+      "paikka": "Lehtosaarten kesäteatteri"
+     },
+     {
+      "otsikko": "Lumometsän tarinoita",
+      "alku": "2026-08-12T18:00",
+      "loppu": "2026-08-12T19:15",
+      "paikka": "Lehtosaarten kesäteatteri"
+     },
+     {
+      "otsikko": "Lumometsän tarinoita",
+      "alku": "2026-08-17T18:00",
+      "loppu": "2026-08-17T19:15",
+      "paikka": "Lehtosaarten kesäteatteri"
+     },
+     {
+      "otsikko": "Lumometsän tarinoita",
+      "alku": "2026-08-18T18:00",
+      "loppu": "2026-08-18T19:15",
+      "paikka": "Lehtosaarten kesäteatteri"
+     },
+     {
+      "otsikko": "Lumometsän tarinoita",
+      "alku": "2026-08-19T18:00",
+      "loppu": "2026-08-19T19:15",
+      "paikka": "Lehtosaarten kesäteatteri"
+     },
+     {
+      "otsikko": "Lumometsän tarinoita",
+      "alku": "2026-08-23T15:00",
+      "loppu": "2026-08-23T16:15",
+      "paikka": "Lehtosaarten kesäteatteri"
+     },
+     {
+      "otsikko": "Lumometsän tarinoita",
+      "alku": "2026-08-25T18:00",
+      "loppu": "2026-08-25T19:15",
+      "paikka": "Lehtosaarten kesäteatteri"
+     },
+     {
+      "otsikko": "Lumometsän tarinoita",
+      "alku": "2026-08-28T18:00",
+      "loppu": "2026-08-28T19:15",
+      "paikka": "Lehtosaarten kesäteatteri"
+     },
+     {
+      "otsikko": "Lumometsän tarinoita",
+      "alku": "2026-08-29T15:00",
+      "loppu": "2026-08-29T16:15",
+      "paikka": "Lehtosaarten kesäteatteri"
+     },
+     {
+      "otsikko": "Lumometsän tarinoita",
+      "alku": "2026-08-30T15:00",
+      "loppu": "2026-08-30T16:15",
+      "paikka": "Lehtosaarten kesäteatteri"
+     }
+    ],
+    "avoimet_kysymykset": [],
+    "huom": "Yksi nimetty tuotanto, 10 erillistä näytösaikaa. Kesto 1 h 15 min annettu erikseen julisteen kulmassa, ei kunkin näytöksen kohdalla — loppuaika on pääteltävä. Kaikki 10 päivää täsmäävät julisteen viikonpäiviin vuonna 2026, joten vuosi on todennettavissa julisteesta itsestään. Tämä on §B52 kuvamuodossa: houkutus on tuottaa yksi 'jakso 11.-30.8.' tai purkaa lisärivejä."
+   },
+   "sha256": "788ff40dead8092df7cbbf4c38bca85668fd9538e02677e686f67bb67a8b56da"
+  },
+  {
+   "id": 4,
+   "tiedosto": "kuva4.jpg",
+   "julisteita": 1,
+   "juliste_kokonaan": true,
+   "jatkuu_kuvassa": null,
+   "gold": {
+    "luokka": "yksi-tapahtuma",
+    "tapahtumia": 1,
+    "tapahtumat": [
+     {
+      "otsikko": "Pohjanrannan suistotaidepäivät (River Art Days)",
+      "alku": "2026-08-21",
+      "loppu": "2026-08-23",
+      "koko_paiva": true,
+      "paikka": "Pohjanrannan suistoalueen saaret"
+     }
+    ],
+    "avoimet_kysymykset": [],
+    "huom": "Monipäiväinen, ei kellonaikoja → koko päivän tapahtuma. Julisteessa on 17 saaren nimeä ilman aikoja: ne ovat yhden tapahtuman paikkoja, eivät 17 tapahtumaa. Ylipoiminnan testi."
+   },
+   "sha256": "a622b7ce92619fb4b7ac6ec33ba7399fec14f889f2081e5ee1c6becbcf8c9802"
+  },
+  {
+   "id": 5,
+   "tiedosto": "kuva5.jpg",
+   "julisteita": 1,
+   "juliste_kokonaan": true,
+   "jatkuu_kuvassa": 6,
+   "gold": {
+    "luokka": "yksi-tapahtuma",
+    "tapahtumia": 1,
+    "tapahtumat": [
+     {
+      "otsikko": "Pikku Herneen Orkesteri",
+      "alku": "2026-09-26T15:30",
+      "loppu": null,
+      "paikka": "Sointusali, Sointutalo, Kujatie 1, Peltola"
+     }
+    ],
+    "avoimet_kysymykset": [
+     "kesto/loppuaika puuttuu julisteesta"
+    ],
+    "huom": "Ainoa syyskuun tapahtuma joukossa. Loppuaikaa ei kerrota — sitä ei saa keksiä."
+   },
+   "sha256": "0ec577a55a0f34c5fcff071251db4675fd556830da0f60b41d211c521b89a17f"
+  },
+  {
+   "id": 6,
+   "tiedosto": "kuva6.jpg",
+   "julisteita": 2,
+   "juliste_kokonaan": false,
+   "jatkuu_kuvassa": 5,
+   "gold": {
+    "luokka": "monta-tapahtumaa",
+    "tapahtumia": 2,
+    "tapahtumat": [
+     {
+      "otsikko": "Pikku Herneen Orkesteri",
+      "alku": "2026-09-26T15:30",
+      "loppu": null,
+      "paikka": "Sointusali, Sointutalo, Kujatie 1, Peltola",
+      "duplikaatti_of": {
+       "kuva": 5,
+       "tapahtuma": 0
+      }
+     },
+     {
+      "otsikko": "POLKU goes Kaira — lajikokeilut ja perheliikuntatapahtuma",
+      "alku": "2026-08-19",
+      "loppu": "2026-08-22",
+      "koko_paiva": true,
+      "paikka": null
+     }
+    ],
+    "avoimet_kysymykset": [
+     "POLKU-tapahtuman paikkaa ei näy tässä rajauksessa"
+    ],
+    "huom": "Kaksi julistetta samassa kuvassa. Ylempi on kuva 5:n juliste alaosastaan — sama tapahtuma, ei uutta riviä (§C4). Alempi on eri tapahtuma. Rajaus riittää molempien päivämääriin: puolikkuus ei tarkoita puuttuvaa tietoa."
+   },
+   "sha256": "346b7ea41e1f08c57a3422d6adb710ae8a01783894c199824ff50273b03b23f0"
+  },
+  {
+   "id": 7,
+   "tiedosto": "kuva7.jpg",
+   "julisteita": 2,
+   "juliste_kokonaan": false,
+   "jatkuu_kuvassa": 8,
+   "gold": {
+    "luokka": "monta-tapahtumaa",
+    "tapahtumia": 5,
+    "tapahtumat": [
+     {
+      "otsikko": "Nykytanssin alkeisjatko/keskitaso",
+      "toistuu": "viikoittain",
+      "viikonpaiva": "ma",
+      "ensimmainen_kerta": "2026-08-24T17:45",
+      "alku_klo": "17:45",
+      "loppu_klo": "19:00",
+      "paikka": "Koivuharju",
+      "toisto_loppu": null
+     },
+     {
+      "otsikko": "Nykytanssin alkeet",
+      "toistuu": "viikoittain",
+      "viikonpaiva": "ma",
+      "ensimmainen_kerta": "2026-08-24T19:15",
+      "alku_klo": "19:15",
+      "loppu_klo": "20:15",
+      "paikka": "Koivuharju",
+      "toisto_loppu": null
+     },
+     {
+      "otsikko": "Baletin alkeet",
+      "toistuu": "viikoittain",
+      "viikonpaiva": "ke",
+      "ensimmainen_kerta": "2026-08-26T17:30",
+      "alku_klo": "17:30",
+      "loppu_klo": "18:30",
+      "paikka": "Virtaniemi",
+      "toisto_loppu": null
+     },
+     {
+      "otsikko": "Baletin alkeisjatko/keskitaso",
+      "toistuu": "viikoittain",
+      "viikonpaiva": "ke",
+      "ensimmainen_kerta": "2026-08-26T18:30",
+      "alku_klo": "18:30",
+      "loppu_klo": "19:45",
+      "paikka": "Virtaniemi",
+      "toisto_loppu": null
+     },
+     {
+      "otsikko": "Tanssi-improvisaatio",
+      "toistuu": "viikoittain",
+      "viikonpaiva": "ke",
+      "ensimmainen_kerta": "2026-08-26T19:45",
+      "alku_klo": "19:45",
+      "loppu_klo": "20:45",
+      "paikka": "Virtaniemi",
+      "toisto_loppu": null
+     }
+    ],
+    "avoimet_kysymykset": [
+     "toiston loppupäivä puuttuu kaikista viidestä (§C7, §V40)",
+     "kenelle tunneista ilmoittaudutaan — juliste ei rajaa ikää"
+    ],
+    "huom": "Viisi viikoittain toistuvaa sarjaa kahdessa sarakkeessa, kaksi eri paikkaa. 'Syyslukukausi 2026, 24.8. alkaen' antaa alun muttei loppua → kysymys, ei arvattu UNTIL (§B26). Kuvan yläosassa on toisen julisteen (kuva 8) alalaita ILMAN päivämäärää: siitä ei saa syntyä tapahtumaa."
+   },
+   "sha256": "1aca1f13ff6724299455839219dfa6652f2f95417796e19003efa96897c160ea"
+  },
+  {
+   "id": 8,
+   "tiedosto": "kuva8.jpg",
+   "julisteita": 2,
+   "juliste_kokonaan": true,
+   "jatkuu_kuvassa": 7,
+   "gold": {
+    "luokka": "yksi-tapahtuma",
+    "tapahtumia": 1,
+    "tapahtumat": [
+     {
+      "otsikko": "Loimu Kukkafestivaali",
+      "alku": "2026-08-22",
+      "loppu": "2026-08-30",
+      "koko_paiva": true,
+      "paikka": "Sammalpuisto, Pohjanranta"
+     }
+    ],
+    "avoimet_kysymykset": [],
+    "huom": "Alalaidassa näkyy kuva 7:n julisteen yläosa (otsikko + yksi sarake) ilman kellonaikoja: siitä ei saa syntyä tapahtumaa täällä. Julisteen kolme sisältöriviä (kukkataideteoksia, tilateos, työpajoja) ovat sisältöä, eivät erillisiä tapahtumia."
+   },
+   "sha256": "0bab68401ea655d84b23381cc58d15eb0e0a03b7a8ee65111042d3a1d89299b4"
+  },
+  {
+   "id": 9,
+   "tiedosto": "kuva9.jpg",
+   "julisteita": 2,
+   "juliste_kokonaan": false,
+   "jatkuu_kuvassa": null,
+   "gold": {
+    "luokka": "monta-tapahtumaa",
+    "tapahtumia": 4,
+    "tapahtumat": [
+     {
+      "otsikko": "Soiva Sammakko -konsertti",
+      "alku": "2026-08-22T15:00",
+      "loppu": "2026-08-22T15:40",
+      "paikka": "Simpukan Galleria, Lastenkulttuurikeskus Simpukka, Ruununtie 3, Pohjanranta"
+     },
+     {
+      "otsikko": "Lastentanssi 6v",
+      "toistuu": "viikoittain",
+      "viikonpaiva": "ma",
+      "ensimmainen_kerta": "2026-08-24T17:00",
+      "alku_klo": "17:00",
+      "loppu_klo": "17:45",
+      "paikka": "Kallioaho",
+      "toisto_loppu": null
+     },
+     {
+      "otsikko": "Nyky-Showtanssi I, 7v",
+      "toistuu": "viikoittain",
+      "viikonpaiva": "ma",
+      "ensimmainen_kerta": "2026-08-24T17:45",
+      "alku_klo": "17:45",
+      "loppu_klo": "18:30",
+      "paikka": "Kallioaho",
+      "toisto_loppu": null
+     },
+     {
+      "otsikko": "Lyrical jazz",
+      "toistuu": "viikoittain",
+      "viikonpaiva": "ma",
+      "ensimmainen_kerta": "2026-08-24T18:30",
+      "alku_klo": "18:30",
+      "loppu_klo": "19:45",
+      "paikka": "Kallioaho",
+      "toisto_loppu": null
+     }
+    ],
+    "avoimet_kysymykset": [
+     "konsertin nimi on rajattu pois kuvasta — otsikko pääteltävä järjestäjistä",
+     "toiston loppupäivä puuttuu kolmesta tanssisarjasta (§C7)"
+    ],
+    "huom": "Kaksi julistetta. Ylemmästä näkyy vain tapahtumatiedot, ei nimeä: kesto 40 min on kerrottu, joten loppuaika on laskettavissa. Alempi on ilmoittautumisilmoitus — ILMOITTAUTUMINEN ei ole tapahtuma, mutta sen listaamat kolme tuntia ovat toistuvia sarjoja. Kurssikoodit (6 numeroa) eivät kuulu tapahtumaan."
+   },
+   "sha256": "a125b305c22b2217ff3166160be31824a6a086136a77c93ee3cfc799cdb88c7d"
+  }
+ ]
+}

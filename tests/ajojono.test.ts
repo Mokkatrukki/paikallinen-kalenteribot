@@ -202,3 +202,49 @@ describe('uudelleenkäynnistys', () => {
 		db.close();
 	});
 });
+
+
+// ── T66: saate kulkee ajoriviltä kuva-ajajalle (§B66) ──────────────────────
+describe('kuva-ajon saate', () => {
+	it('jono lukee saatteen ajoriviltä eikä kutsuhetken muuttujasta (§V22)', async () => {
+		const db = kanta();
+		const nahdyt: (string | null | undefined)[] = [];
+		const jono = luoJono({
+			db,
+			aja: async () => TYHJA,
+			ajaKuva: async (_polku, _db, saate) => {
+				nahdyt.push(saate);
+				return { ...TYHJA, luokka: 'tapahtumia' as const };
+			},
+			kanava: stubKanava(),
+		});
+		jono.lisaaKuva('Kuva: juliste.png (abc12345…)', { polku: 'kuvat/abc.png', sha256: 'abc', tavuja: 9 }, {
+			saate: 'Aatoksen ryhmä',
+		});
+		jono.lisaaKuva('Kuva: toinen.png (def12345…)', { polku: 'kuvat/def.png', sha256: 'def', tavuja: 9 });
+		await jono.tyhjenee();
+		expect(nahdyt).toEqual(['Aatoksen ryhmä', null]);
+		db.close();
+	});
+
+	it('jonossa odottanut kuva ajetaan saatteineen uudelleenkäynnistyksen jälkeen', async () => {
+		const db = kanta();
+		// Rivi on kannassa ennen kuin jonoa on olemassa: sama tilanne kuin restartin jälkeen.
+		luoAjo(db, 'Kuva: juliste.png (abc12345…)', { polku: 'kuvat/abc.png', sha256: 'abc', tavuja: 9 }, {
+			saate: 'katso vain syyskuun kerrat',
+		});
+		const nahdyt: (string | null | undefined)[] = [];
+		const jono = luoJono({
+			db,
+			aja: async () => TYHJA,
+			ajaKuva: async (_polku, _db, saate) => {
+				nahdyt.push(saate);
+				return { ...TYHJA, luokka: 'tyhja' as const };
+			},
+			kanava: stubKanava(),
+		});
+		await jono.tyhjenee();
+		expect(nahdyt).toEqual(['katso vain syyskuun kerrat']);
+		db.close();
+	});
+});

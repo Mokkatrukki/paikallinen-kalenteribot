@@ -2,7 +2,7 @@
 import { describe, expect, it } from 'vitest';
 import { execSync } from 'node:child_process';
 import { avaaKanta } from '../src/kanta.ts';
-import { escape, kaynnistaSivu, muotoilePvm, type AjoYhteenveto } from '../src/sivu.ts';
+import { escape, kaynnistaSivu, KUVA_RAJA, muotoilePvm, type AjoYhteenveto } from '../src/sivu.ts';
 import { sivuKanava, type Kanava } from '../src/kanava.ts';
 import { haePerhe, haePerheHallinta, kylvaPerhe, lisaaNimimuoto } from '../src/perhe.ts';
 import { luoTapahtumaPortista } from '../src/putki.ts';
@@ -678,5 +678,528 @@ describe('T36: perhenäkymä', () => {
 			.split('\n')
 			.filter(Boolean);
 		expect(osumat).toEqual(['src/perhe.ts']);
+	});
+});
+
+// ── T61: kuvan lataus chatista ──────────────────────────────────────────────
+//
+// Testit ajavat oman tmp-hakemistonsa (`KALENTERI_KUVAT_DIR`) eivätkä koskaan repon `kuvat/`:ia:
+// ignoroimaton binääri repossa olisi julkaisuportin löytö (§V41), ja testi joka jättää kuvia
+// työpuuhun tuottaa juuri sellaisia.
+import { mkdtempSync, readdirSync, readFileSync, rmSync, existsSync } from 'node:fs';
+import { join } from 'node:path';
+import { tmpdir } from 'node:os';
+import { haeAjo } from '../src/ajot.ts';
+
+/** Pienin kelvollinen PNG (1×1). Oikeaa kuvaa ei tarvita — talletus ei tulkitse pikseleitä. */
+const PNG = Buffer.from(
+	'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==',
+	'base64',
+);
+
+function kuvakansio(): string {
+	const hakemisto = mkdtempSync(join(tmpdir(), 'kalenteri-kuvat-'));
+	process.env.KALENTERI_KUVAT_DIR = hakemisto;
+	return hakemisto;
+}
+
+/** Rakentaa multipart-rungon käsin: testi ei saa nojata samaan koodiin jota se testaa. */
+function multipart(osat: { nimi: string; arvo: string | Buffer; tiedostonimi?: string; tyyppi?: string }[]) {
+	const erotin = '----kalenteritesti12345';
+	const palat: Buffer[] = [];
+	for (const o of osat) {
+		const disp = o.tiedostonimi === undefined
+			? `form-data; name="${o.nimi}"`
+			: `form-data; name="${o.nimi}"; filename="${o.tiedostonimi}"`;
+		const tyyppi = o.tyyppi ? `\r\nContent-Type: ${o.tyyppi}` : '';
+		palat.push(Buffer.from(`--${erotin}\r\nContent-Disposition: ${disp}${tyyppi}\r\n\r\n`));
+		palat.push(Buffer.isBuffer(o.arvo) ? o.arvo : Buffer.from(o.arvo));
+		palat.push(Buffer.from('\r\n'));
+	}
+	palat.push(Buffer.from(`--${erotin}--\r\n`));
+	return { runko: Buffer.concat(palat), tyyppi: `multipart/form-data; boundary=${erotin}` };
+}
+
+function laheta(url: string, osat: Parameters<typeof multipart>[0]) {
+	const { runko, tyyppi } = multipart(osat);
+	return fetch(new URL('/syote', url), {
+		method: 'POST',
+		headers: { 'content-type': tyyppi },
+		body: runko,
+		redirect: 'manual',
+	});
+}
+
+describe('T61: kuvan lataus chatista', () => {
+	it('tallentaa kuvan levylle, jonouttaa työn ja näyttää rivin virrassa', async () => {
+		const hakemisto = kuvakansio();
+		const db = kanta();
+		const ajetut: string[] = [];
+		// Stubattu kuva-ajo: testi ei kutsu mallia eikä verkkoa (§C7).
+		const s = await kaynnistaSivu({
+			db,
+			portti: 0,
+			osoite: '127.0.0.1',
+			ajaKuva: async (polku) => {
+				ajetut.push(polku);
+				return { ok: true, luokka: 'tapahtumia', teksti: 'Luin kuvasta 2 tapahtumaa.', luodut: [], siirretyt: [], kestoMs: 5 };
+			},
+		});
+
+		const vastaus = await laheta(s.url, [
+			{ nimi: 'teksti', arvo: '' },
+			{ nimi: 'kuva', arvo: PNG, tiedostonimi: 'ilmoitustaulu.png', tyyppi: 'image/png' },
+		]);
+		// Ajoa ei odoteta pyynnössä: vastaus on ohjaus takaisin chattiin (§V22, §C4).
+		expect(vastaus.status).toBe(303);
+
+		// (a) Kuva on levyllä sha256-nimellä, samoilla tavuilla kuin lähetettiin.
+		const tiedostot = readdirSync(hakemisto);
+		expect(tiedostot).toHaveLength(1);
+		expect(tiedostot[0]).toMatch(/^[0-9a-f]{64}\.png$/);
+		expect(readFileSync(join(hakemisto, tiedostot[0]!))).toEqual(PNG);
+
+		// (b) Työ on jonossa kannassa — ei muistissa. Viite osoittaa levylle tallennettuun.
+		const ajo = haeAjo(db, 1)!;
+		expect(ajo.kuva).not.toBeNull();
+		expect(ajo.kuva!.polku).toContain(ajo.kuva!.sha256);
+		expect(ajo.kuva!.tavuja).toBe(PNG.byteLength);
+
+		// (c) Rivi näkyy virrassa: tiedostonimi + tiiviste, **ei** base64:ää (§V48).
+		const sivu = await (await fetch(s.url)).text();
+		expect(sivu).toContain('ilmoitustaulu.png');
+		expect(sivu).toContain(ajo.kuva!.sha256.slice(0, 8));
+		expect(sivu).not.toContain(PNG.toString('base64'));
+
+		// Jono ajaa työn T60:n funktiolla, levyllä olevaa polkua vasten.
+		await kunnes(() => ajetut.length === 1);
+		expect(ajetut[0]).toContain(ajo.kuva!.sha256);
+		await kunnes(async () => (await (await fetch(s.url)).text()).includes('Luin kuvasta 2 tapahtumaa.'));
+
+		await s.sulje();
+		db.close();
+		rmSync(hakemisto, { recursive: true, force: true });
+	});
+
+	it('sama kuva kahdesti on sama tiedosto, mutta oma ajonsa', async () => {
+		const hakemisto = kuvakansio();
+		const db = kanta();
+		const s = await kaynnistaSivu({ db, portti: 0, osoite: '127.0.0.1', ajaKuva: async () => TYHJA });
+		for (const nimi of ['eka.png', 'toka.png']) {
+			await laheta(s.url, [{ nimi: 'kuva', arvo: PNG, tiedostonimi: nimi, tyyppi: 'image/png' }]);
+		}
+		// Nimi on sisällön tiiviste: uudelleenlataus ei kasvata hakemistoa.
+		expect(readdirSync(hakemisto)).toHaveLength(1);
+		// Ajo on silti kaksi: §C4 yksi kuva = yksi ajo, eikä jono niputa niitä.
+		expect(db.prepare('SELECT COUNT(*) c FROM ajot').get()!.c).toBe(2);
+		await s.sulje();
+		db.close();
+		rmSync(hakemisto, { recursive: true, force: true });
+	});
+
+	it('liian iso runko on näkyvä virhe eikä katkaisu (§V50)', async () => {
+		const hakemisto = kuvakansio();
+		const db = kanta();
+		const s = await kaynnistaSivu({ db, portti: 0, osoite: '127.0.0.1', ajaKuva: async () => TYHJA });
+		const iso = Buffer.alloc(KUVA_RAJA + 1_000, 7);
+		const vastaus = await laheta(s.url, [
+			{ nimi: 'kuva', arvo: iso, tiedostonimi: 'iso.png', tyyppi: 'image/png' },
+		]);
+		expect(vastaus.headers.get('location')).toBe('/?virhe=iso');
+		// Katkaisu näyttäisi onnistuneelta pyynnöltä jonka kuva on rikki: mitään ei jää levylle
+		// eikä jonoon.
+		expect(readdirSync(hakemisto)).toHaveLength(0);
+		expect(db.prepare('SELECT COUNT(*) c FROM ajot').get()!.c).toBe(0);
+		// Ihminen näkee syyn sivulla, ei tyhjää chattia.
+		const sivu = await (await fetch(`${s.url}?virhe=iso`)).text();
+		expect(sivu).toContain('liian iso');
+		expect(haeLoki(db).some((r) => r.viesti.includes('ylitti rungon rajan'))).toBe(true);
+		await s.sulje();
+		db.close();
+		rmSync(hakemisto, { recursive: true, force: true });
+	});
+
+	it('tuntematon tiedostotyyppi ei päädy levylle eikä jonoon', async () => {
+		const hakemisto = kuvakansio();
+		const db = kanta();
+		const s = await kaynnistaSivu({ db, portti: 0, osoite: '127.0.0.1', ajaKuva: async () => TYHJA });
+		const vastaus = await laheta(s.url, [
+			{ nimi: 'kuva', arvo: Buffer.from('%PDF-1.4'), tiedostonimi: 'juliste.pdf', tyyppi: 'application/pdf' },
+		]);
+		expect(vastaus.headers.get('location')).toBe('/?virhe=tyyppi');
+		// Tyyppi tarkistetaan ennen kirjoitusta: hakemistoon ei jää tiedostoa jota ajo ei osaisi lukea.
+		expect(readdirSync(hakemisto)).toHaveLength(0);
+		expect(db.prepare('SELECT COUNT(*) c FROM ajot').get()!.c).toBe(0);
+		expect(await (await fetch(`${s.url}?virhe=tyyppi`)).text()).toContain('JPEG, PNG tai WebP');
+		await s.sulje();
+		db.close();
+		rmSync(hakemisto, { recursive: true, force: true });
+	});
+
+	it('tekstisyöte toimii yhä — sekä multipartina että urlencodedina', async () => {
+		const hakemisto = kuvakansio();
+		const db = kanta();
+		const ajetut: string[] = [];
+		const s = await palvelin(db, async (teksti) => {
+			ajetut.push(teksti);
+			return TYHJA;
+		});
+		// Uusi lomake lähettää multipartina myös pelkän tekstin.
+		await laheta(s.url, [{ nimi: 'teksti', arvo: 'Aatokselle hammaslääkäri torstaina' }]);
+		// Vanha polku (`<noscript>`, curl) lähettää yhä urlencodedina eikä saa rikkoutua.
+		await lomake(s.url, '/syote', { teksti: 'Nellille jalkapallo lauantaina' });
+		await kunnes(() => ajetut.length === 2);
+		expect(ajetut).toEqual(['Aatokselle hammaslääkäri torstaina', 'Nellille jalkapallo lauantaina']);
+		// Kumpikaan ei ole kuva-ajo eikä jättänyt mitään levylle.
+		expect(readdirSync(hakemisto)).toHaveLength(0);
+		expect(haeAjo(db, 1)!.kuva).toBeNull();
+		await s.sulje();
+		db.close();
+		rmSync(hakemisto, { recursive: true, force: true });
+	});
+
+	it('tyhjä tiedostokenttä ei ole lataus eikä virhe', async () => {
+		const hakemisto = kuvakansio();
+		const db = kanta();
+		const ajetut: string[] = [];
+		const s = await palvelin(db, async (teksti) => {
+			ajetut.push(teksti);
+			return TYHJA;
+		});
+		// Selain lähettää tyhjän osan silloinkin kun ihminen ei valinnut tiedostoa.
+		await laheta(s.url, [
+			{ nimi: 'teksti', arvo: 'pelkkää tekstiä' },
+			{ nimi: 'kuva', arvo: Buffer.alloc(0), tiedostonimi: '', tyyppi: 'application/octet-stream' },
+		]);
+		await kunnes(() => ajetut.length === 1);
+		expect(readdirSync(hakemisto)).toHaveLength(0);
+		await s.sulje();
+		db.close();
+		rmSync(hakemisto, { recursive: true, force: true });
+	});
+
+	it('kuva säilyy levyllä kun ajo kaatuu (§V49)', async () => {
+		const hakemisto = kuvakansio();
+		const db = kanta();
+		const s = await kaynnistaSivu({
+			db,
+			portti: 0,
+			osoite: '127.0.0.1',
+			ajaKuva: async () => {
+				throw new Error('connection error: isomankeli nukkuu');
+			},
+		});
+		await laheta(s.url, [{ nimi: 'kuva', arvo: PNG, tiedostonimi: 'juliste.png', tyyppi: 'image/png' }]);
+		await kunnes(() => haeAjo(db, 1)?.tila === 'kaatui');
+		const ajo = haeAjo(db, 1)!;
+		// Uudelleenajo (T62) tarvitsee sekä viitteen rivillä että tavut levyllä — nukkuva kone
+		// on odotettu tila, ei syy vaatia uutta latausta puhelimesta.
+		expect(ajo.kuva).not.toBeNull();
+		expect(existsSync(join(hakemisto, `${ajo.kuva!.sha256}.png`))).toBe(true);
+		await s.sulje();
+		db.close();
+		rmSync(hakemisto, { recursive: true, force: true });
+	});
+
+	it('lomakkeessa on tiedostokenttä joka avaa puhelimen kameran', async () => {
+		const db = kanta();
+		const s = await palvelin(db);
+		const sivu = await (await fetch(s.url)).text();
+		expect(sivu).toContain('enctype="multipart/form-data"');
+		// `accept="image/*"` on se mikä puhelimessa tarjoaa kameran tiedostoselaimen rinnalla.
+		expect(sivu).toContain('type="file" name="kuva" accept="image/*"');
+		await s.sulje();
+		db.close();
+	});
+});
+
+// ── T62: epäonnistuminen näkyy ja on toistettavissa ─────────────────────────
+//
+// Kolme näkyvää luokkaa (§V47) tulevat ajokerrokselta valmiina — testi stubbaa luokan eikä
+// päättele sitä sivulla (§C2). Testattava asia on **näkyykö se ihmiselle ja pääseekö samaa
+// kuvaa ajamaan uudelleen ilman uutta latausta** (§C8, §V49).
+describe('T62: epäonnistunut kuva-ajo virrassa', () => {
+	async function lataaKuva(
+		db: Kanta,
+		ajaKuva: (polku: string) => Promise<AjoYhteenveto>,
+		ajetut: string[] = [],
+	) {
+		const s = await kaynnistaSivu({
+			db,
+			portti: 0,
+			osoite: '127.0.0.1',
+			ajaKuva: async (polku) => {
+				ajetut.push(polku);
+				return await ajaKuva(polku);
+			},
+		});
+		await laheta(s.url, [{ nimi: 'kuva', arvo: PNG, tiedostonimi: 'juliste.png', tyyppi: 'image/png' }]);
+		return s;
+	}
+
+	it('tyhjä ajo näkyy ihmisen kielellä ja tarjoaa uudelleenajon', async () => {
+		const hakemisto = kuvakansio();
+		const db = kanta();
+		const s = await lataaKuva(db, async () => ({
+			ok: true,
+			luokka: 'tyhja',
+			teksti: 'En saanut tästä kuvasta yhtään tapahtumaa irti.',
+			luodut: [],
+			siirretyt: [],
+			kestoMs: 5,
+		}));
+		await kunnes(() => haeAjo(db, 1)?.tila === 'valmis');
+		// Luokka on kannassa, ei jonon muistissa: sivun uudelleenlataus näyttää saman.
+		expect(haeAjo(db, 1)!.luokka).toBe('tyhja');
+		const sivu = await (await fetch(s.url)).text();
+		expect(sivu).toContain('En saanut tästä kuvasta yhtään tapahtumaa irti.');
+		expect(sivu).toContain('action="/uudelleen"');
+		expect(sivu).toContain('Yritä uudelleen');
+		await s.sulje();
+		db.close();
+		rmSync(hakemisto, { recursive: true, force: true });
+	});
+
+	it('virhe kertoo nukkuvasta koneesta eri tavalla kuin rikkinäisestä tiedostosta', async () => {
+		const hakemisto = kuvakansio();
+		const db = kanta();
+		const s = await lataaKuva(db, async () => ({
+			ok: false,
+			luokka: 'virhe',
+			teksti: 'En saanut yhteyttä malliin — isomankeli voi nukkua. Kuva on tallessa, yritä uudelleen hetken päästä.',
+			luodut: [],
+			siirretyt: [],
+			kestoMs: 5,
+		}));
+		await kunnes(() => haeAjo(db, 1)?.tila === 'valmis');
+		expect(haeAjo(db, 1)!.luokka).toBe('virhe');
+		const sivu = await (await fetch(s.url)).text();
+		expect(sivu).toContain('isomankeli voi nukkua');
+		// Sama rivi ei saa väittää tiedostoa rikkinäiseksi: syy erottaa nämä kaksi (§C8).
+		expect(sivu).not.toContain('En osaa lukea tämän tyyppistä tiedostoa');
+		expect(sivu).toContain('Yritä uudelleen');
+		await s.sulje();
+		db.close();
+		rmSync(hakemisto, { recursive: true, force: true });
+	});
+
+	it('kaatunut kuva-ajo on yhtä lailla näkyvä virhe ja uudelleenajettava (§V47)', async () => {
+		const hakemisto = kuvakansio();
+		const db = kanta();
+		const s = await lataaKuva(db, async () => {
+			throw new Error('connection error: isomankeli nukkuu');
+		});
+		await kunnes(() => haeAjo(db, 1)?.tila === 'kaatui');
+		expect(haeAjo(db, 1)!.luokka).toBe('virhe');
+		const sivu = await (await fetch(s.url)).text();
+		expect(sivu).toContain('Yritä uudelleen');
+		await s.sulje();
+		db.close();
+		rmSync(hakemisto, { recursive: true, force: true });
+	});
+
+	it('uudelleenajo ajaa saman levyllä olevan kuvan ilman uutta latausta (§V49)', async () => {
+		const hakemisto = kuvakansio();
+		const db = kanta();
+		const ajetut: string[] = [];
+		let luokka: 'virhe' | 'tapahtumia' = 'virhe';
+		const s = await lataaKuva(
+			db,
+			async () =>
+				luokka === 'virhe'
+					? { ok: false, luokka: 'virhe', teksti: 'Kuvan ajo ei onnistunut.', luodut: [], siirretyt: [], kestoMs: 1 }
+					: { ok: true, luokka: 'tapahtumia', teksti: 'Luin kuvasta 2 tapahtumaa.', luodut: [], siirretyt: [], kestoMs: 1 },
+			ajetut,
+		);
+		await kunnes(() => haeAjo(db, 1)?.tila === 'valmis');
+		luokka = 'tapahtumia';
+
+		const vastaus = await lomake(s.url, '/uudelleen', { id: '1' });
+		expect(vastaus.status).toBe(303);
+		await kunnes(() => haeAjo(db, 2)?.tila === 'valmis');
+
+		// Uusi ajo, sama kuva: ei uutta tiedostoa levylle eikä uutta latausta selaimesta.
+		expect(readdirSync(hakemisto)).toHaveLength(1);
+		expect(ajetut).toHaveLength(2);
+		expect(ajetut[0]).toBe(ajetut[1]);
+		const uusi = haeAjo(db, 2)!;
+		expect(uusi.uudelleenAjosta).toBe(1);
+		expect(uusi.kuva!.sha256).toBe(haeAjo(db, 1)!.kuva!.sha256);
+		expect(uusi.luokka).toBe('tapahtumia');
+
+		// Vanha epäonnistuminen jää historiaan, mutta nappia ei enää tarjota: sama kuva ei saa
+		// lähteä ajoon kolmatta kertaa vahingossa.
+		const sivu = await (await fetch(s.url)).text();
+		expect(sivu).toContain('Luin kuvasta 2 tapahtumaa.');
+		expect(sivu).toContain('Kuvan ajo ei onnistunut.');
+		expect(sivu).not.toContain('Yritä uudelleen');
+		await s.sulje();
+		db.close();
+		rmSync(hakemisto, { recursive: true, force: true });
+	});
+
+	it('uudelleenajo ilman tiedostoa on näkyvä virhe, ei uusi epäonnistuva ajo', async () => {
+		const hakemisto = kuvakansio();
+		const db = kanta();
+		const s = await lataaKuva(db, async () => ({
+			ok: false,
+			luokka: 'virhe',
+			teksti: 'Kuvan ajo ei onnistunut.',
+			luodut: [],
+			siirretyt: [],
+			kestoMs: 1,
+		}));
+		await kunnes(() => haeAjo(db, 1)?.tila === 'valmis');
+		// Kuva katoaa levyltä (siivous, hakemiston vaihto): viite jää riville.
+		rmSync(join(hakemisto, `${haeAjo(db, 1)!.kuva!.sha256}.png`));
+
+		const vastaus = await lomake(s.url, '/uudelleen', { id: '1' });
+		expect(vastaus.headers.get('location')).toBe('/?virhe=puuttuu');
+		expect(haeAjo(db, 2)).toBeUndefined();
+		const sivu = await (await fetch(`${s.url}?virhe=puuttuu`)).text();
+		expect(sivu).toContain('Kuvaa ei löydy enää levyltä');
+		await s.sulje();
+		db.close();
+		rmSync(hakemisto, { recursive: true, force: true });
+	});
+
+	it('pitkä odotus kertoo herätyksestä eikä näytä jumilta (§B64)', async () => {
+		const db = kanta();
+		const s = await palvelin(db);
+		// Kuva-ajo kesken jo minuutin: nukkuvan isomankelin herätys on juuri tämä tila.
+		db.prepare(
+			"INSERT INTO ajot (teksti, kuva_polku, kuva_sha256, kuva_tavuja, tila, alkoi_at) VALUES ('Kuva: juliste.png (abc12345…)', 'kuvat/abc.png', 'abc', 10, 'kesken', datetime('now', '-60 seconds'))",
+		).run();
+		const virta = await (await fetch(`${s.url}virta`)).text();
+		expect(virta).toContain('Luen kuvaa');
+		expect(virta).toContain('herätys on käynnissä');
+		expect(virta).toContain('Kuva on tallessa');
+
+		// Tuore ajo ei saa näyttää nukkuvalta: hereillä oleva kone vastaa sekunneissa.
+		db.prepare("UPDATE ajot SET alkoi_at = datetime('now')").run();
+		const tuore = await (await fetch(`${s.url}virta`)).text();
+		expect(tuore).toContain('Luen kuvaa');
+		expect(tuore).not.toContain('herätys on käynnissä');
+		await s.sulje();
+		db.close();
+	});
+});
+
+// ── T65: kuva + saateteksti ovat yksi ajo (§B66) ───────────────────────────
+//
+// Ennen tätä sama lähetys tuotti kaksi ajoa: teksti tekstiputkeen ilman kuvaa ja kuva mallille
+// ilman tarkennusta. Testattava asia on että **lähetys = työ**, ja että saate säilyy kone-kenttänä
+// näyttötekstin rinnalla eikä sen sisässä.
+describe('T65: kuvan saateteksti chatista', () => {
+	it('kuva + teksti on yksi ajo jonka saate on se teksti', async () => {
+		const hakemisto = kuvakansio();
+		const db = kanta();
+		const tekstiajot: string[] = [];
+		const s = await kaynnistaSivu({
+			db,
+			portti: 0,
+			osoite: '127.0.0.1',
+			aja: async (teksti) => {
+				tekstiajot.push(teksti);
+				return TYHJA;
+			},
+			ajaKuva: async () => ({ ok: true, luokka: 'tapahtumia', teksti: 'Luin kuvasta 1 tapahtuman.', luodut: [], siirretyt: [], kestoMs: 1 }),
+		});
+		await laheta(s.url, [
+			{ nimi: 'teksti', arvo: 'tämä on Aatoksen ryhmän juttu' },
+			{ nimi: 'kuva', arvo: PNG, tiedostonimi: 'ilmoitustaulu.png', tyyppi: 'image/png' },
+		]);
+		await kunnes(() => haeAjo(db, 1)?.tila === 'valmis');
+
+		// Yksi ajo, ei kaksi: saate ei ole oma työnsä eikä päädy tekstiputkeen.
+		expect(db.prepare('SELECT COUNT(*) c FROM ajot').get()!.c).toBe(1);
+		expect(tekstiajot).toEqual([]);
+		const ajo = haeAjo(db, 1)!;
+		expect(ajo.kuva).not.toBeNull();
+		expect(ajo.saate).toBe('tämä on Aatoksen ryhmän juttu');
+		// Näyttöteksti pysyy kuvarivinä: saate on sen rinnalla, ei sen sisässä.
+		expect(ajo.teksti).toContain('ilmoitustaulu.png');
+		expect(ajo.teksti).not.toContain('Aatoksen');
+
+		// Virrassa ihminen näkee molemmat.
+		const sivu = await (await fetch(s.url)).text();
+		expect(sivu).toContain('ilmoitustaulu.png');
+		expect(sivu).toContain('tämä on Aatoksen ryhmän juttu');
+		await s.sulje();
+		db.close();
+		rmSync(hakemisto, { recursive: true, force: true });
+	});
+
+	it('pelkkä kuva jättää saatteen nulliksi, pelkkä teksti on yhä tekstiajo', async () => {
+		const hakemisto = kuvakansio();
+		const db = kanta();
+		const tekstiajot: string[] = [];
+		const s = await kaynnistaSivu({
+			db,
+			portti: 0,
+			osoite: '127.0.0.1',
+			aja: async (teksti) => {
+				tekstiajot.push(teksti);
+				return TYHJA;
+			},
+			ajaKuva: async () => TYHJA,
+		});
+		await laheta(s.url, [{ nimi: 'kuva', arvo: PNG, tiedostonimi: 'juliste.png', tyyppi: 'image/png' }]);
+		await laheta(s.url, [{ nimi: 'teksti', arvo: 'Nellille jalkapallo lauantaina' }]);
+		await kunnes(() => tekstiajot.length === 1);
+		expect(haeAjo(db, 1)!.saate).toBeNull();
+		expect(haeAjo(db, 2)!.kuva).toBeNull();
+		expect(tekstiajot).toEqual(['Nellille jalkapallo lauantaina']);
+		await s.sulje();
+		db.close();
+		rmSync(hakemisto, { recursive: true, force: true });
+	});
+
+	it('uudelleenajo ajaa saman kuvan ja saman saatteen (T62 + T65)', async () => {
+		const hakemisto = kuvakansio();
+		const db = kanta();
+		const s = await kaynnistaSivu({
+			db,
+			portti: 0,
+			osoite: '127.0.0.1',
+			ajaKuva: async () => ({ ok: false, luokka: 'virhe', teksti: 'Kuvan ajo ei onnistunut.', luodut: [], siirretyt: [], kestoMs: 1 }),
+		});
+		await laheta(s.url, [
+			{ nimi: 'teksti', arvo: 'Aatoksen ryhmä' },
+			{ nimi: 'kuva', arvo: PNG, tiedostonimi: 'juliste.png', tyyppi: 'image/png' },
+		]);
+		await kunnes(() => haeAjo(db, 1)?.tila === 'valmis');
+		await lomake(s.url, '/uudelleen', { id: '1' });
+		await kunnes(() => haeAjo(db, 2)?.tila === 'valmis');
+		// Sama kuva ilman saatetta olisi eri työ kuin alkuperäinen.
+		expect(haeAjo(db, 2)!.saate).toBe('Aatoksen ryhmä');
+		expect(haeAjo(db, 2)!.kuva!.sha256).toBe(haeAjo(db, 1)!.kuva!.sha256);
+		expect(readdirSync(hakemisto)).toHaveLength(1);
+		await s.sulje();
+		db.close();
+		rmSync(hakemisto, { recursive: true, force: true });
+	});
+
+	it('saate on dataa eikä merkkausta', async () => {
+		const hakemisto = kuvakansio();
+		const db = kanta();
+		const s = await kaynnistaSivu({
+			db,
+			portti: 0,
+			osoite: '127.0.0.1',
+			ajaKuva: async () => TYHJA,
+		});
+		await laheta(s.url, [
+			{ nimi: 'teksti', arvo: '<img src=x onerror="alert(1)"> <script>paha()</script>' },
+			{ nimi: 'kuva', arvo: PNG, tiedostonimi: 'juliste.png', tyyppi: 'image/png' },
+		]);
+		await kunnes(() => haeAjo(db, 1)?.tila === 'valmis');
+		const sivu = await (await fetch(s.url)).text();
+		expect(sivu).not.toContain('<img src=x');
+		expect(sivu).not.toContain('<script>paha()');
+		expect(sivu).toContain('&lt;img src=x');
+		await s.sulje();
+		db.close();
+		rmSync(hakemisto, { recursive: true, force: true });
 	});
 });

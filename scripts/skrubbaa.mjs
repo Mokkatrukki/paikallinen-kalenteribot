@@ -4,26 +4,15 @@
 //   node scripts/skrubbaa.mjs --kirjoita → kirjoittaa muutokset
 import { readFileSync, writeFileSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
-import { homedir } from 'node:os';
+import { lataaKartta, parit as korvausparit, skrubbaa } from './lib/pseudonyymit.mjs';
 
-const KARTTA = process.env.PSEUDONYYMIT ?? join(homedir(), '.secrets', 'kalenteri-pseudonyymit.json');
 const KIRJOITA = process.argv.includes('--kirjoita');
 const OHITA = new Set(['.git', 'node_modules', 'data', 'dist', '.playwright-mcp']);
 const OHITA_TIEDOSTO = new Set(['package-lock.json']);
 
-// Pisin ensin: lyhyempi muoto ei saa syödä pidemmän alkua (§C2).
-const parit = JSON.parse(readFileSync(KARTTA, 'utf8')).parit
-  .slice()
-  .sort((a, b) => b[0].length - a[0].length)
-  .map(([mista, mihin]) => {
-    // Kirjaimista koostuva nimi tarvitsee sanarajan, mutta JS:n \b on ASCII —
-    // 'Nelliä'-tyyppinen muoto päättyisi sen mielestä ei-sanamerkkiin. Siksi unicode-lookaround.
-    const sanamainen = /^[\p{L}]+$/u.test(mista);
-    const kuvio = sanamainen
-      ? new RegExp(`(?<![\\p{L}\\p{N}_])${mista}(?![\\p{L}\\p{N}_])`, 'gu')
-      : new RegExp(mista.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'g');
-    return { kuvio, mihin, mista };
-  });
+// Korvauslogiikka ja kartan lataus asuvat `lib/pseudonyymit.mjs`:ssä — sama toteutus jota
+// kannasta kirjoittavat skriptit käyttävät (§V33).
+const parit = korvausparit(lataaKartta());
 
 function* tiedostot(hakemisto) {
   for (const nimi of readdirSync(hakemisto)) {
@@ -40,13 +29,8 @@ for (const polku of tiedostot('.')) {
   let sisalto;
   try { sisalto = readFileSync(polku, 'utf8'); } catch { continue; }
   if (sisalto.includes('\u0000')) continue; // binääri
-  let uusi = sisalto;
-  for (const { kuvio, mihin, mista } of parit) {
-    const osumat = uusi.match(kuvio);
-    if (!osumat) continue;
-    yhteensa.set(mista, (yhteensa.get(mista) ?? 0) + osumat.length);
-    uusi = uusi.replace(kuvio, mihin);
-  }
+  const { teksti: uusi, osumat } = skrubbaa(sisalto, parit);
+  for (const [mista, n] of osumat) yhteensa.set(mista, (yhteensa.get(mista) ?? 0) + n);
   if (uusi === sisalto) continue;
   muutettuja++;
   console.log(`${KIRJOITA ? 'kirjoitettu' : 'muuttuisi'}: ${polku}`);

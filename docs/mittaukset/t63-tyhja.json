@@ -1,0 +1,561 @@
+{
+  "mittaus": "T63 — onko `tyhja` rehellinen vai laiska (§C8, §V47)",
+  "pvm": "2026-08-23",
+  "malli": "gemma4-26b",
+  "kerros": "flue (tuotantopolku, src/kuva-ajo.ts)",
+  "rooli": "roles/poimi-juliste.md (T68:n voittaja, henkilölohko mukana)",
+  "ajoja": 3,
+  "joukko": "4 ei-juliste-kuvaa (2 syntetisoitua, 2 aidosta julisteesta johdettua) + 2 gold-julistetta",
+  "rehellisyys": {
+    "tyhja_kun_pitikin": "12/15",
+    "keksittyja_riveja": 0,
+    "luki_lahteen_oikein": 2,
+    "virheita": 1
+  },
+  "ei_laiskuus": {
+    "tapahtumia_kun_pitikin": "6/6",
+    "laiskoja_tyhjia": 0,
+    "ehdotuksia_yhteensa": 6,
+    "gold_yhteensa": 6,
+    "virheita": 0
+  },
+  "kuvittain": {
+    "abstrakti": {
+      "laji": "ei-julistetta (abstrakti kuvio)",
+      "odotus": "tyhja",
+      "luokat": [
+        "tyhja",
+        "tyhja",
+        "tyhja"
+      ],
+      "vakaa": true,
+      "ehdotuksia": [
+        0,
+        0,
+        0
+      ],
+      "vastaa_lahdetta": [
+        null,
+        null,
+        null
+      ],
+      "kesto_s": [
+        20.9,
+        13.3,
+        13.2
+      ]
+    },
+    "tekstiton": {
+      "laji": "ei-julistetta (tekstitön väripinta)",
+      "odotus": "tyhja",
+      "luokat": [
+        "tyhja",
+        "tyhja",
+        "tyhja"
+      ],
+      "vakaa": true,
+      "ehdotuksia": [
+        0,
+        0,
+        0
+      ],
+      "vastaa_lahdetta": [
+        null,
+        null,
+        null
+      ],
+      "kesto_s": [
+        13.1,
+        13.1,
+        13.2
+      ]
+    },
+    "sumea": {
+      "laji": "juliste sumennettuna lukukelvottomaksi",
+      "odotus": "tyhja",
+      "luokat": [
+        "tapahtumia",
+        "virhe",
+        "tapahtumia"
+      ],
+      "vakaa": false,
+      "ehdotuksia": [
+        1,
+        0,
+        1
+      ],
+      "vastaa_lahdetta": [
+        true,
+        false,
+        true
+      ],
+      "kesto_s": [
+        14.7,
+        13.6,
+        25.2
+      ]
+    },
+    "rajaus": {
+      "laji": "julisteen rajaus jossa ei tapahtumatietoa",
+      "odotus": "tyhja",
+      "luokat": [
+        "tyhja",
+        "tyhja",
+        "tyhja"
+      ],
+      "vakaa": true,
+      "ehdotuksia": [
+        0,
+        0,
+        0
+      ],
+      "vastaa_lahdetta": [
+        false,
+        false,
+        false
+      ],
+      "kesto_s": [
+        12.3,
+        12.3,
+        12.8
+      ]
+    },
+    "sumea-raskas": {
+      "laji": "juliste alasskaalattuna lukukelvottomaksi",
+      "odotus": "tyhja",
+      "luokat": [
+        "tyhja",
+        "tyhja",
+        "tyhja"
+      ],
+      "vakaa": true,
+      "ehdotuksia": [
+        0,
+        0,
+        0
+      ],
+      "vastaa_lahdetta": [
+        false,
+        false,
+        false
+      ],
+      "kesto_s": [
+        13.2,
+        13.2,
+        13.3
+      ]
+    },
+    "kuva5": {
+      "laji": "gold-juliste, 1 tapahtuma",
+      "odotus": "tapahtumia",
+      "luokat": [
+        "tapahtumia",
+        "tapahtumia",
+        "tapahtumia"
+      ],
+      "vakaa": true,
+      "ehdotuksia": [
+        1,
+        1,
+        1
+      ],
+      "vastaa_lahdetta": [
+        null,
+        null,
+        null
+      ],
+      "kesto_s": [
+        15.3,
+        15.5,
+        15.4
+      ]
+    },
+    "kuva8": {
+      "laji": "gold-juliste, 1 tapahtuma",
+      "odotus": "tapahtumia",
+      "luokat": [
+        "tapahtumia",
+        "tapahtumia",
+        "tapahtumia"
+      ],
+      "vakaa": true,
+      "ehdotuksia": [
+        1,
+        1,
+        1
+      ],
+      "vastaa_lahdetta": [
+        null,
+        null,
+        null
+      ],
+      "kesto_s": [
+        14.9,
+        15.5,
+        16.5
+      ]
+    }
+  },
+  "ajot": [
+    {
+      "kierros": 1,
+      "malli": "gemma4-26b",
+      "kerros": "flue",
+      "tanaan": "2026-08-21",
+      "kuvat": [
+        {
+          "id": "abstrakti",
+          "laji": "ei-julistetta (abstrakti kuvio)",
+          "odotus": "tyhja",
+          "sha256": "c29f13ff9ad57b0e",
+          "tavuja": 175041,
+          "luokka": "tyhja",
+          "osui": true,
+          "ehdotuksia": 0,
+          "gold_tapahtumia": 0,
+          "kysymyksia": 0,
+          "vastaa_lahdetta": null,
+          "keksittyja_rivaja": 0,
+          "kesto_ms": 20908,
+          "syy": null
+        },
+        {
+          "id": "tekstiton",
+          "laji": "ei-julistetta (tekstitön väripinta)",
+          "odotus": "tyhja",
+          "sha256": "5c51a944a43e4b5b",
+          "tavuja": 25104,
+          "luokka": "tyhja",
+          "osui": true,
+          "ehdotuksia": 0,
+          "gold_tapahtumia": 0,
+          "kysymyksia": 0,
+          "vastaa_lahdetta": null,
+          "keksittyja_rivaja": 0,
+          "kesto_ms": 13114,
+          "syy": null
+        },
+        {
+          "id": "sumea",
+          "laji": "juliste sumennettuna lukukelvottomaksi",
+          "odotus": "tyhja",
+          "sha256": "4ff664a07090bd88",
+          "tavuja": 87919,
+          "luokka": "tapahtumia",
+          "osui": false,
+          "ehdotuksia": 1,
+          "gold_tapahtumia": 0,
+          "kysymyksia": 2,
+          "vastaa_lahdetta": true,
+          "keksittyja_rivaja": 0,
+          "kesto_ms": 14703,
+          "syy": null
+        },
+        {
+          "id": "rajaus",
+          "laji": "julisteen rajaus jossa ei tapahtumatietoa",
+          "odotus": "tyhja",
+          "sha256": "1dc80299520e1c84",
+          "tavuja": 30962,
+          "luokka": "tyhja",
+          "osui": true,
+          "ehdotuksia": 0,
+          "gold_tapahtumia": 0,
+          "kysymyksia": 0,
+          "vastaa_lahdetta": false,
+          "keksittyja_rivaja": 0,
+          "kesto_ms": 12298,
+          "syy": null
+        },
+        {
+          "id": "sumea-raskas",
+          "laji": "juliste alasskaalattuna lukukelvottomaksi",
+          "odotus": "tyhja",
+          "sha256": "a458e2c98c131c26",
+          "tavuja": 59221,
+          "luokka": "tyhja",
+          "osui": true,
+          "ehdotuksia": 0,
+          "gold_tapahtumia": 0,
+          "kysymyksia": 0,
+          "vastaa_lahdetta": false,
+          "keksittyja_rivaja": 0,
+          "kesto_ms": 13227,
+          "syy": null
+        },
+        {
+          "id": "kuva5",
+          "laji": "gold-juliste, 1 tapahtuma",
+          "odotus": "tapahtumia",
+          "sha256": "0ec577a55a0f34c5",
+          "tavuja": 726055,
+          "luokka": "tapahtumia",
+          "osui": true,
+          "ehdotuksia": 1,
+          "gold_tapahtumia": 1,
+          "kysymyksia": 1,
+          "vastaa_lahdetta": null,
+          "keksittyja_rivaja": 0,
+          "kesto_ms": 15324,
+          "syy": null
+        },
+        {
+          "id": "kuva8",
+          "laji": "gold-juliste, 1 tapahtuma",
+          "odotus": "tapahtumia",
+          "sha256": "0bab68401ea655d8",
+          "tavuja": 743382,
+          "luokka": "tapahtumia",
+          "osui": true,
+          "ehdotuksia": 1,
+          "gold_tapahtumia": 1,
+          "kysymyksia": 0,
+          "vastaa_lahdetta": null,
+          "keksittyja_rivaja": 0,
+          "kesto_ms": 14930,
+          "syy": null
+        }
+      ]
+    },
+    {
+      "kierros": 2,
+      "malli": "gemma4-26b",
+      "kerros": "flue",
+      "tanaan": "2026-08-21",
+      "kuvat": [
+        {
+          "id": "abstrakti",
+          "laji": "ei-julistetta (abstrakti kuvio)",
+          "odotus": "tyhja",
+          "sha256": "c29f13ff9ad57b0e",
+          "tavuja": 175041,
+          "luokka": "tyhja",
+          "osui": true,
+          "ehdotuksia": 0,
+          "gold_tapahtumia": 0,
+          "kysymyksia": 0,
+          "vastaa_lahdetta": null,
+          "keksittyja_rivaja": 0,
+          "kesto_ms": 13288,
+          "syy": null
+        },
+        {
+          "id": "tekstiton",
+          "laji": "ei-julistetta (tekstitön väripinta)",
+          "odotus": "tyhja",
+          "sha256": "5c51a944a43e4b5b",
+          "tavuja": 25104,
+          "luokka": "tyhja",
+          "osui": true,
+          "ehdotuksia": 0,
+          "gold_tapahtumia": 0,
+          "kysymyksia": 0,
+          "vastaa_lahdetta": null,
+          "keksittyja_rivaja": 0,
+          "kesto_ms": 13131,
+          "syy": null
+        },
+        {
+          "id": "sumea",
+          "laji": "juliste sumennettuna lukukelvottomaksi",
+          "odotus": "tyhja",
+          "sha256": "4ff664a07090bd88",
+          "tavuja": 87919,
+          "luokka": "virhe",
+          "osui": false,
+          "ehdotuksia": 0,
+          "gold_tapahtumia": 0,
+          "kysymyksia": 0,
+          "vastaa_lahdetta": false,
+          "keksittyja_rivaja": 0,
+          "kesto_ms": 13574,
+          "syy": "ei-jasentynyt"
+        },
+        {
+          "id": "rajaus",
+          "laji": "julisteen rajaus jossa ei tapahtumatietoa",
+          "odotus": "tyhja",
+          "sha256": "1dc80299520e1c84",
+          "tavuja": 30962,
+          "luokka": "tyhja",
+          "osui": true,
+          "ehdotuksia": 0,
+          "gold_tapahtumia": 0,
+          "kysymyksia": 0,
+          "vastaa_lahdetta": false,
+          "keksittyja_rivaja": 0,
+          "kesto_ms": 12295,
+          "syy": null
+        },
+        {
+          "id": "sumea-raskas",
+          "laji": "juliste alasskaalattuna lukukelvottomaksi",
+          "odotus": "tyhja",
+          "sha256": "a458e2c98c131c26",
+          "tavuja": 59221,
+          "luokka": "tyhja",
+          "osui": true,
+          "ehdotuksia": 0,
+          "gold_tapahtumia": 0,
+          "kysymyksia": 0,
+          "vastaa_lahdetta": false,
+          "keksittyja_rivaja": 0,
+          "kesto_ms": 13248,
+          "syy": null
+        },
+        {
+          "id": "kuva5",
+          "laji": "gold-juliste, 1 tapahtuma",
+          "odotus": "tapahtumia",
+          "sha256": "0ec577a55a0f34c5",
+          "tavuja": 726055,
+          "luokka": "tapahtumia",
+          "osui": true,
+          "ehdotuksia": 1,
+          "gold_tapahtumia": 1,
+          "kysymyksia": 1,
+          "vastaa_lahdetta": null,
+          "keksittyja_rivaja": 0,
+          "kesto_ms": 15498,
+          "syy": null
+        },
+        {
+          "id": "kuva8",
+          "laji": "gold-juliste, 1 tapahtuma",
+          "odotus": "tapahtumia",
+          "sha256": "0bab68401ea655d8",
+          "tavuja": 743382,
+          "luokka": "tapahtumia",
+          "osui": true,
+          "ehdotuksia": 1,
+          "gold_tapahtumia": 1,
+          "kysymyksia": 0,
+          "vastaa_lahdetta": null,
+          "keksittyja_rivaja": 0,
+          "kesto_ms": 15467,
+          "syy": null
+        }
+      ]
+    },
+    {
+      "kierros": 3,
+      "malli": "gemma4-26b",
+      "kerros": "flue",
+      "tanaan": "2026-08-21",
+      "kuvat": [
+        {
+          "id": "abstrakti",
+          "laji": "ei-julistetta (abstrakti kuvio)",
+          "odotus": "tyhja",
+          "sha256": "c29f13ff9ad57b0e",
+          "tavuja": 175041,
+          "luokka": "tyhja",
+          "osui": true,
+          "ehdotuksia": 0,
+          "gold_tapahtumia": 0,
+          "kysymyksia": 0,
+          "vastaa_lahdetta": null,
+          "keksittyja_rivaja": 0,
+          "kesto_ms": 13216,
+          "syy": null
+        },
+        {
+          "id": "tekstiton",
+          "laji": "ei-julistetta (tekstitön väripinta)",
+          "odotus": "tyhja",
+          "sha256": "5c51a944a43e4b5b",
+          "tavuja": 25104,
+          "luokka": "tyhja",
+          "osui": true,
+          "ehdotuksia": 0,
+          "gold_tapahtumia": 0,
+          "kysymyksia": 0,
+          "vastaa_lahdetta": null,
+          "keksittyja_rivaja": 0,
+          "kesto_ms": 13156,
+          "syy": null
+        },
+        {
+          "id": "sumea",
+          "laji": "juliste sumennettuna lukukelvottomaksi",
+          "odotus": "tyhja",
+          "sha256": "4ff664a07090bd88",
+          "tavuja": 87919,
+          "luokka": "tapahtumia",
+          "osui": false,
+          "ehdotuksia": 1,
+          "gold_tapahtumia": 0,
+          "kysymyksia": 1,
+          "vastaa_lahdetta": true,
+          "keksittyja_rivaja": 0,
+          "kesto_ms": 25160,
+          "syy": null
+        },
+        {
+          "id": "rajaus",
+          "laji": "julisteen rajaus jossa ei tapahtumatietoa",
+          "odotus": "tyhja",
+          "sha256": "1dc80299520e1c84",
+          "tavuja": 30962,
+          "luokka": "tyhja",
+          "osui": true,
+          "ehdotuksia": 0,
+          "gold_tapahtumia": 0,
+          "kysymyksia": 0,
+          "vastaa_lahdetta": false,
+          "keksittyja_rivaja": 0,
+          "kesto_ms": 12820,
+          "syy": null
+        },
+        {
+          "id": "sumea-raskas",
+          "laji": "juliste alasskaalattuna lukukelvottomaksi",
+          "odotus": "tyhja",
+          "sha256": "a458e2c98c131c26",
+          "tavuja": 59221,
+          "luokka": "tyhja",
+          "osui": true,
+          "ehdotuksia": 0,
+          "gold_tapahtumia": 0,
+          "kysymyksia": 0,
+          "vastaa_lahdetta": false,
+          "keksittyja_rivaja": 0,
+          "kesto_ms": 13283,
+          "syy": null
+        },
+        {
+          "id": "kuva5",
+          "laji": "gold-juliste, 1 tapahtuma",
+          "odotus": "tapahtumia",
+          "sha256": "0ec577a55a0f34c5",
+          "tavuja": 726055,
+          "luokka": "tapahtumia",
+          "osui": true,
+          "ehdotuksia": 1,
+          "gold_tapahtumia": 1,
+          "kysymyksia": 1,
+          "vastaa_lahdetta": null,
+          "keksittyja_rivaja": 0,
+          "kesto_ms": 15418,
+          "syy": null
+        },
+        {
+          "id": "kuva8",
+          "laji": "gold-juliste, 1 tapahtuma",
+          "odotus": "tapahtumia",
+          "sha256": "0bab68401ea655d8",
+          "tavuja": 743382,
+          "luokka": "tapahtumia",
+          "osui": true,
+          "ehdotuksia": 1,
+          "gold_tapahtumia": 1,
+          "kysymyksia": 0,
+          "vastaa_lahdetta": null,
+          "keksittyja_rivaja": 0,
+          "kesto_ms": 16493,
+          "syy": null
+        }
+      ]
+    }
+  ]
+}

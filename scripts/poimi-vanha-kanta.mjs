@@ -10,11 +10,18 @@
  * Lukee vanhan kannan READ-ONLY ja yhdistää siihen käsin tehdyn gold-luokittelun
  * (tests/fixtures/gold-luokat.json). Kirjoittaa tests/fixtures/vanhat-viestit.json.
  * Ei koske tämän projektin kantaan (KALENTERI_DB_PATH) millään tavalla.
+ *
+ * Kanta sisältää oikeat nimet (SPEC V4 §C1) — siksi tulos **pseudonymisoidaan tässä** kartan
+ * kautta ja kirjoitus estyy jos yksikin vartalo jää jäljelle (§V33, B47). Portti, ei ohje:
+ * puuttuva kartta kaataa ajon eikä ohita skrubbausta hiljaa.
+ *
+ *   ULOS=/tmp/koeajo.json  → kirjoittaa muualle kuin fixtureen (verifiointiajo)
  */
 import { DatabaseSync } from 'node:sqlite';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
+import { lataaKartta, parit as korvausparit, skrubbaa, jaannokset } from './lib/pseudonyymit.mjs';
 
 const juuri = join(dirname(fileURLToPath(import.meta.url)), '..');
 const vanhaPolku = process.env.VANHA_DB_PATH;
@@ -107,7 +114,19 @@ const fixture = {
   viestit: rivit,
 };
 
-const ulos = join(juuri, 'tests/fixtures/vanhat-viestit.json');
-writeFileSync(ulos, JSON.stringify(fixture, null, 2) + '\n');
-console.log(`kirjoitettu ${ulos}`);
+// --- Pseudonymisointi ennen kirjoitusta (§V33) ---
+const kartta = lataaKartta(); // puuttuva kartta → heittää, kirjoitusta ei tapahdu
+const { teksti: skrubattu, osumat } = skrubbaa(JSON.stringify(fixture, null, 2) + '\n', korvausparit(kartta));
+const jaa = jaannokset(skrubattu, kartta);
+if (jaa.length > 0) {
+  console.error(
+    `Skrubbaus jätti ${jaa.length} vartaloa jäljelle (${jaa.join(', ')}) — EI kirjoitettu.\n` +
+      'Lisää puuttuvat taivutusmuodot karttaan ja aja uudelleen.'
+  );
+  process.exit(1);
+}
+
+const ulos = process.env.ULOS ?? join(juuri, 'tests/fixtures/vanhat-viestit.json');
+writeFileSync(ulos, skrubattu);
+console.log(`kirjoitettu ${ulos} — ${[...osumat.values()].reduce((a, b) => a + b, 0)} pseudonymisointia`);
 console.log(JSON.stringify(fixture.yhteenveto, null, 2));

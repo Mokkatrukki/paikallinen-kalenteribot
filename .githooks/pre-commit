@@ -1,0 +1,11 @@
+#!/bin/sh
+# Julkaisuportti committia edeltävänä porttina (SPEC V5 §T50, §V28).
+# Ilman tätä "aja tarkista ennen committia" on ohje, ei portti — ja julkinen historia ei unohda.
+#
+# Asennus: npm run hookit   (git config core.hooksPath .githooks)
+# Ohitus vain tietoisesti:  git commit --no-verify
+node scripts/julkaisutarkistus.mjs --staged || {
+	echo ""
+	echo "Commit estetty. Korjaa löydöt tai ohita tietoisesti: git commit --no-verify"
+	exit 1
+}

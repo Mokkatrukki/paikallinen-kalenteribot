@@ -52,7 +52,12 @@ setProvider(
 					thinkingFormat: 'chat-template',
 					chatTemplateKwargs: { enable_thinking: resolveThinking() },
 				},
-				input: ['text'],
+				// Vision on päällä: llama-server ajetaan `--mmproj mmproj-F16.gguf --no-mmproj-offload`
+				// (enkooderi CPU:lle, painot ennallaan — §R148). Tarkistettavissa `GET /props` →
+				// `modalities.vision`. Julistus oli `['text']` vielä T54:n ja T57:n mittausten aikaan,
+				// mikä pakotti ne suoraan HTTP-kutsuun Flue-polun ohi (§R157) — julistus ei siis ole
+				// kosmetiikkaa vaan se mikä ratkaisee pääseekö kuva kutsukerroksen läpi.
+				input: ['text', 'image'],
 				cost: { input: 0, output: 0, cacheRead: 0, cacheWrite: 0 },
 				contextWindow: 65536,
 				maxTokens: 8192,

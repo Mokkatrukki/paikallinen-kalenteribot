@@ -189,7 +189,7 @@ Vaiheen valmistuminen = edellisten vaiheiden testit yhä vihreitä.
 
 ## Mitä vanhasta WhatsApp-botista otetaan
 
-Ks. `docs/vanha-botti.md`. Vanha botti on **ideapankki, ei referenssitoteutus** — sen rakenteissa
+Vanha botti on **ideapankki, ei referenssitoteutus** — sen rakenteissa
 ja tavoissa on ongelmia, joten featuret otetaan suolan kanssa ja toteutetaan itsenäisesti fiksummin.
 Otetaan *mitä se yritti tehdä* (monitapahtumaparsinta, viikkonumerot, create-vs-update, putken
 näyttävä admin, kuvasyöte) ja jätetään *miten se sen teki* (pilvi-Gemini, ngrok + Meta-API, Google

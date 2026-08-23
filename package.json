@@ -12,12 +12,14 @@
     "typecheck": "tsc --noEmit",
     "v23": "node --env-file-if-exists=.env scripts/tarkista-v23.mjs",
     "kutsu": "node --env-file-if-exists=.env --experimental-strip-types scripts/gemma-kutsu.mjs",
+    "juliste": "node --env-file-if-exists=.env --experimental-strip-types scripts/juliste-kutsu.mjs",
     "ics": "node --env-file-if-exists=.env --experimental-strip-types scripts/ics.mjs",
     "lisaa": "node --env-file-if-exists=.env --experimental-strip-types src/cli.ts",
     "sivu": "node --env-file-if-exists=.env --experimental-strip-types scripts/sivu.mjs",
     "kylva": "node --env-file-if-exists=.env --experimental-strip-types scripts/kylva.mjs",
     "vie": "node --env-file-if-exists=.env --experimental-strip-types scripts/vie-gcal.mjs",
-    "tarkista": "node scripts/julkaisutarkistus.mjs"
+    "tarkista": "node scripts/julkaisutarkistus.mjs",
+    "hookit": "git config core.hooksPath .githooks && echo \"pre-commit -portti asennettu\""
   },
   "keywords": [
     "kalenteri",

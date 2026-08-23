@@ -13,10 +13,25 @@ import { vieIcs } from './ics.ts';
 import { sivuKanava, type Kanava } from './kanava.ts';
 import { poistaTapahtuma } from './tapahtumat.ts';
 import { BACKEND, jonossa, laukaiseVienti, poistoJonossa } from './vienti.ts';
-import { luoJono, type AjoYhteenveto, type Jono } from './ajojono.ts';
-import { haeAjo, haeKeskustelu, type Ajo, type KeskusteluRivi, type Rooli } from './ajot.ts';
-import { haeLoki, info, lokinLahteet, nielty, type LokiRivi, type Taso } from './loki.ts';
+import { luoJono, type AjoYhteenveto, type Jono, type KuvaAjaja } from './ajojono.ts';
 import {
+	haeAjo,
+	haeKeskustelu,
+	haeKuvaAjot,
+	type Ajo,
+	type KeskusteluRivi,
+	type KuvaAjonTila,
+	type Rooli,
+} from './ajot.ts';
+import { haeLoki, info, lokinLahteet, nielty, varoitus, type LokiRivi, type Taso } from './loki.ts';
+import { haeAvoimet, haeRatkaistut, type Ehdotus } from './ehdotukset.ts';
+import { hylkaaEhdotus, kuittaaEhdotus, type KuittausMuutokset } from './kuittaus.ts';
+import { VIIKONPAIVAT, type Loppuehto, type Taajuus, type Viikonpaiva } from './toisto.ts';
+import { boundary, jasennaMultipart, lueTavut, RunkoLiianIso } from './multipart.ts';
+import { kuvanPolku, kuvaRivi, talletaKuva, TuntematonKuvatyyppi } from './kuvatalletus.ts';
+import { existsSync } from 'node:fs';
+import {
+	haePerhe,
 	haePerheHallinta,
 	lisaaHenkilo,
 	lisaaNimimuoto,
@@ -40,6 +55,26 @@ type Kanta = ReturnType<typeof avaaKanta>;
 
 export const OLETUS_PORTTI = 8124;
 
+/**
+ * Kuvarungon raja (§V50). Puhelimen kamerakuva on tyypillisesti 2–8 MB, joten raja on väljä
+ * mutta olemassa: rajaton lataus on tapa täyttää sekä muisti että levy. Rajan ylitys on
+ * **näkyvä virhe, ei katkaisu** — kesken luettu runko näyttäisi onnistuneelta pyynnöltä jonka
+ * kuva on rikki, ja vika löytyisi vasta ajosta.
+ */
+export const KUVA_RAJA = 12_000_000;
+
+/**
+ * Latauksen virheet ihmisen kielellä. Nämä syntyvät **ennen** ajoa eivätkä ole §V47:n
+ * ajoluokkia: kuva ei päässyt jonoon lainkaan, joten siitä ei ole ajoa josta kertoa.
+ */
+const LATAUSVIRHEET: Record<string, string> = {
+	iso: `Kuva oli liian iso (raja ${Math.round(KUVA_RAJA / 1_000_000)} MB) eikä mennyt läpi. Kokeile pienempää tai rajaa kuva tiukemmin.`,
+	tyyppi: 'En osaa lukea tämän tyyppistä tiedostoa. Lähetä JPEG, PNG tai WebP.',
+	// Uudelleenajo ilman tiedostoa (T62): kuva on siivottu tai hakemisto vaihtunut. Tämä on eri
+	// asia kuin epäonnistunut ajo — uutta yritystä ei ole mistä tehdä, ja se pitää sanoa.
+	puuttuu: 'Kuvaa ei löydy enää levyltä, joten en voi ajaa sitä uudelleen. Lähetä kuva uudestaan.',
+};
+
 export type SivuOptiot = {
 	portti?: number;
 	osoite?: string;
@@ -51,6 +86,11 @@ export type SivuOptiot = {
 	 * `ajaViesti`, eli **sama polku kuin CLI:llä**, ei sivun omaa versiota.
 	 */
 	aja?: (teksti: string, db: Kanta, kanava: Kanava) => Promise<AjoYhteenveto>;
+	/**
+	 * Kuva-ajo. Injektoitu samasta syystä kuin `aja` — oletuksena `src/kuva-ajo.ts`:n
+	 * `ajaKuvatiedosto`, eli **sama polku** jota T60 mittasi, ei sivun omaa versiota.
+	 */
+	ajaKuva?: KuvaAjaja;
 };
 
 // Ajon yhteenveto asuu jonon kanssa (`src/ajojono.ts`); sivu vain renderöi sen.
@@ -92,18 +132,32 @@ button { font: inherit; padding: .65rem 1.1rem; min-height: 2.75rem; white-space
 /* ── Chat ── */
 .virta { display: flex; flex-direction: column; gap: .5rem; padding: .5rem 0 1rem; }
 .puhe { max-width: 90%; padding: .5rem .7rem; border-radius: .8rem; background: var(--syva); white-space: pre-wrap; }
+.puhe .saate { display: block; padding-top: .25rem; font-size: .9rem; opacity: .85; font-style: italic; }
 .puhe .kuka { display: block; font-size: .7rem; text-transform: uppercase; letter-spacing: .04em; opacity: .6; }
 .puhe.ihminen, .puhe.vastaus { align-self: flex-end; background: var(--oma); }
 .puhe.kysymys { border: 1px solid currentColor; }
 .puhe.jarjestelma { align-self: center; max-width: 100%; background: none; font-size: .8rem; opacity: .7; text-align: center; padding: .2rem; }
 .tila { font-size: .85rem; opacity: .8; padding: .3rem 0; }
 .tila.kesken::before { content: "⏳ "; }
+/* Herätys näkyy omalla merkillään: "kesken" ja "kesken koska kone nukkuu" ovat eri tilanteita
+   ihmiselle, vaikka koodille sama odotus (§B64). */
+.tila.kesken.heratys::before { content: "🛏 "; }
+/* Epäonnistunut kuva-ajo erottuu virrasta reunuksella, ei värillä: sivu on sekä vaalea että
+   tumma, eikä punainen tarkoita kummassakaan samaa. */
+.puhe.epaonnistui { border: 1px solid currentColor; }
+.uudelleen { display: flex; flex-wrap: wrap; gap: .4rem .6rem; align-items: center; padding-top: .5rem; }
+.uudelleen small { opacity: .65; font-size: .75rem; flex: 1 1 8rem; min-width: 0; }
 /* Syötekenttä alalaidassa ja pysyy siellä kun virta on pitkä. */
 .kirjoita { position: sticky; bottom: 0; background: Canvas; padding: .5rem 0 .3rem; border-top: 1px solid var(--raja); display: flex; flex-direction: column; gap: .4rem; }
 .kirjoita textarea { width: 100%; font: inherit; padding: .6rem; border-radius: .5rem; border: 1px solid var(--raja); background: Canvas; color: inherit; }
 .kirjoita .rivi { display: flex; gap: .5rem; align-items: center; justify-content: space-between; }
 .kirjoita .rivi small { flex: 1 1 auto; min-width: 0; }
 .kirjoita small { opacity: .65; font-size: .75rem; }
+/* Tiedostokenttä napin näköisenä: selaimen oma tiedostovalitsin on eri kokoinen joka selaimessa
+   eikä yllä kosketusrajaan puhelimessa (§R100). Input on labelin sisällä läpinäkyvänä koko sen
+   alalta — ei display:none, joka veisi näppäimistöfokuksen. */
+.kuvanappi { position: relative; display: inline-flex; align-items: center; gap: .3rem; min-height: 2.75rem; padding: .65rem .9rem; white-space: nowrap; cursor: pointer; border-radius: .5rem; border: 1px solid var(--raja); background: var(--syva); }
+.kuvanappi input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
 
 /* ── Tapahtumat ── */
 ul.tapahtumat { list-style: none; padding: 0; margin: 0; }
@@ -143,6 +197,24 @@ th { white-space: nowrap; }
 .rivilomake button { flex: 0 0 auto; }
 details.lisaa > summary { cursor: pointer; font-size: .85rem; opacity: .8; padding: .5rem 0; min-height: 2.75rem; }
 .virhe { border: 1px solid currentColor; border-radius: .5rem; padding: .5rem .7rem; margin: .4rem 0; }
+/* ── Ehdotukset ── */
+/* Duplikaattimerkintä on **näkyvä** (§C8): rivi jää listaan ja ihminen päättää. Reunus eikä
+   väri, samasta syystä kuin epäonnistunut kuva-ajo — sivu on sekä vaalea että tumma. */
+.kortti.dup { border-left: 3px solid currentColor; padding-left: .6rem; }
+.dupmerkki { border: 1px solid currentColor; border-radius: .5rem; padding: 0 .4rem; font-size: .75rem; }
+/* Hylkäysnappi on kortin oma toiminto, ei rivin sisäinen ✕: poista-luokan 2.5 rem jäi
+   mitattuna 40 px:ään eli alle kosketusrajan (§R100, mitattu 390 px:llä). */
+.kortti > form .poista { min-height: 2.75rem; }
+.kysymykset { list-style: none; margin: .3rem 0 0; padding: 0; font-size: .85rem; opacity: .85; }
+.kysymykset li::before { content: "❓ "; }
+.kentta { display: flex; flex-direction: column; gap: .2rem; flex: 1 1 10rem; min-width: 0; font-size: .8rem; }
+.kentta input, .kentta select { font: inherit; min-height: 2.75rem; padding: .3rem .5rem; border-radius: .5rem; border: 1px solid var(--raja); background: Canvas; color: inherit; }
+/* Kenttä ei veny rivin korkuiseksi: rivilomakkeen flex-kasvatus koskee kenttäpylvästä, ei sen
+   sisällä olevaa syötettä. Ilman tätä yksi pitkä kenttä venytti kaikki naapurit 100 px:n
+   laatikoiksi (mitattu 390 px:llä). */
+.kentta input, .kentta select { flex: 0 0 auto; }
+.henkilovalinta { display: flex; flex-wrap: wrap; gap: .4rem; padding: .3rem 0; }
+.henkilovalinta label { display: inline-flex; align-items: center; gap: .3rem; min-height: 2.75rem; border: 1px solid var(--raja); border-radius: .6rem; padding: .15rem .6rem; font-size: .85rem; }
 /* ── Loki ── */
 .suodatin { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; padding: .3rem 0 .8rem; }
 .suodatin label { display: flex; gap: .3rem; align-items: center; font-size: .85rem; }
@@ -160,6 +232,7 @@ pre { white-space: pre-wrap; word-break: break-word; background: var(--syva); pa
 
 const NAVI: [string, string][] = [
 	['/', 'Chat'],
+	['/ehdotukset', 'Ehdotukset'],
 	['/tulevat', 'Tulevat'],
 	['/menneet', 'Menneet'],
 	['/perhe', 'Perhe'],
@@ -295,9 +368,45 @@ function kulunut(aikaleima: string | null): number {
 	return ms === null ? 0 : Math.max(0, Math.round((Date.now() - ms) / 1000));
 }
 
-function puheenvuoro(r: KeskusteluRivi): string {
+/**
+ * Kuinka kauan ajo saa olla kesken ennen kuin herätys sanotaan ääneen (§B64). Mitattu tarve:
+ * nukkuva isomankeli vastaa vasta minuuttien päästä, ja siihen asti chat näyttää jumilta —
+ * "Gemma miettii" 3 minuutin ajan on erottamaton rikki menneestä sivusta. Kynnys on reilusti
+ * yli tavallisen tekstiajon alkuviiveen, jotta hereillä oleva kone ei koskaan näytä nukkuvalta.
+ */
+const HERATYS_S = 25;
+
+/**
+ * Puheenvuoro virrassa. `kuvaAjo` annettuna rivi kuuluu kuva-ajoon: mallin vastaus saa luokan
+ * mukaisen merkin ja **epäonnistuminen saa uudelleenajonapin** (§C8, §V49). Nappi on rivin
+ * vieressä eikä sivun laidassa, koska virrassa voi olla monta kuvaa eikä "yritä uudelleen"
+ * kerro yksinään mitä.
+ */
+function puheenvuoro(r: KeskusteluRivi, kuvaAjo?: KuvaAjonTila): string {
 	const kuka = ROOLI_NIMI[r.rooli];
-	return `<div class="puhe ${r.rooli}">${kuka ? `<span class="kuka">${escape(kuka)}</span>` : ''}${escape(r.teksti)}</div>`;
+	const epaonnistui =
+		r.rooli !== 'ihminen' && (kuvaAjo?.luokka === 'tyhja' || kuvaAjo?.luokka === 'virhe');
+	// Saate ihmisen oman rivin alle: se on osa samaa lähetystä kuin kuva (§B66), ja ilman sitä
+	// virrassa näkyisi pelkkä tiedostonimi vaikka ihminen kirjoitti tarkennuksen. Ei mukana
+	// ajoriville tallennetussa näyttötekstissä — se on kone-kenttä (`ajot.saate`, migraatio 011).
+	const saate =
+		r.rooli === 'ihminen' && kuvaAjo?.saate
+			? `<span class="saate">${escape(kuvaAjo.saate)}</span>`
+			: '';
+	const luokat = `puhe ${r.rooli}${epaonnistui ? ` epaonnistui ${kuvaAjo!.luokka}` : ''}`;
+	// Nappi vain kerran per kuva-ajo: ajettu uusiksi tarkoittaa että tulos on jo jossain
+	// virrassa alempana, ja toinen nappi ajaisi saman kuvan kolmannen kerran huomaamatta.
+	const uudelleen =
+		epaonnistui && !kuvaAjo!.uudelleenAjettu
+			? `<form class="uudelleen" method="post" action="/uudelleen"><input type="hidden" name="id" value="${kuvaAjo!.id}"><button>Yritä uudelleen</button><small>Sama kuva, uusi ajo — ei uutta latausta.</small></form>`
+			: '';
+	// T56: onnistunut kuva-ajo päättyy **polkuun päätökseen**. Ilman linkkiä virta kertoo että
+	// ehdotuksia syntyi mutta ei mihin ne menivät, ja kuvan matka loppuisi siihen (§C8).
+	const kuittaa =
+		r.rooli !== 'ihminen' && kuvaAjo?.luokka === 'tapahtumia'
+			? `<p class="uudelleen"><a href="/ehdotukset">Kuittaa ehdotukset →</a></p>`
+			: '';
+	return `<div class="${luokat}">${kuka ? `<span class="kuka">${escape(kuka)}</span>` : ''}${escape(r.teksti)}${saate}${uudelleen}${kuittaa}</div>`;
 }
 
 /**
@@ -316,9 +425,28 @@ function vastausLomake(kysymys: { id: number; kysymys: string; vaihtoehdot?: str
 </form>`;
 }
 
+/**
+ * Kesken olevan ajon rivi. Kaksi asiaa erikseen: **mitä tehdään** (teksti vs. kuva) ja
+ * **odottaako se konetta** (§B64). Herätys on se mekanismi joka saa ajon lopulta onnistumaan,
+ * joten sitä ei lyhennetä eikä ohiteta — se vain sanotaan ääneen kun se alkaa maksaa aikaa.
+ */
+function keskenTeksti(kesken: Ajo): string {
+	const s = kulunut(kesken.alkoi_at);
+	const mita = kesken.kuva ? `Luen kuvaa (${s} s) — Gemma katsoo julistetta.` : `Ajo kesken (${s} s) — Gemma miettii.`;
+	const herays =
+		s >= HERATYS_S
+			? ' Isomankeli ei vastannut heti: herätys on käynnissä ja se voi kestää pari minuuttia. Kuva on tallessa.'
+			: ' Isomankeli herätetään tarvittaessa.';
+	return escape(mita + herays);
+}
+
 function tilaRivi(kesken: Ajo | null, jonossa: Ajo[]): string {
 	const osat: string[] = [];
-	if (kesken) osat.push(`<p class="tila kesken">Ajo kesken (${kulunut(kesken.alkoi_at)} s) — Gemma miettii. Isomankeli herätetään tarvittaessa.</p>`);
+	if (kesken) {
+		osat.push(
+			`<p class="tila kesken${kulunut(kesken.alkoi_at) >= HERATYS_S ? ' heratys' : ''}">${keskenTeksti(kesken)}</p>`,
+		);
+	}
 	if (jonossa.length) {
 		osat.push(
 			`<p class="tila">Jonossa (${jonossa.length}): ${jonossa.map((a) => escape(a.teksti)).join(' · ')}</p>`,
@@ -334,12 +462,16 @@ function tilaRivi(kesken: Ajo | null, jonossa: Ajo[]): string {
 function virranSisalto(db: Kanta, jono: Jono<ReturnType<typeof sivuKanava>>): { html: string; ajossa: boolean } {
 	const { kesken, jonossa } = jono.tila();
 	const rivit = haeKeskustelu(db, { raja: VIRTA_RAJA });
+	// Luokka luetaan **ajoriviltä** (migraatio 010), ei jonon muistista: virta renderöityy myös
+	// prosessin uudelleenkäynnistyksen jälkeen ja toisen selaimen pyynnöstä, ja §C8:n näkyvän
+	// epäonnistumisen pitää selvitä molemmista.
+	const kuvaAjot = haeKuvaAjot(db, [...new Set(rivit.map((r) => r.ajo_id).filter((id): id is number => id !== null))]);
 	const kysymys = jono.kanava.avoin();
 	const tyhja = rivit.length === 0 ? `<p class="tila">Ei viestejä vielä. Kirjoita esimerkiksi: ${escape(esimerkki(db))}</p>` : '';
 	return {
 		html:
 			tyhja +
-			rivit.map(puheenvuoro).join('') +
+			rivit.map((r) => puheenvuoro(r, r.ajo_id === null ? undefined : kuvaAjot.get(r.ajo_id))).join('') +
 			// Vastauskenttä heti kysymyksen alle, tilarivi vasta sen jälkeen: kysymyksen ja sen
 			// kentän väliin ei kuulu mitään muuta.
 			(kysymys ? vastausLomake(kysymys) : '') +
@@ -394,18 +526,39 @@ const POLL_SKRIPTI = `<script>
 })();
 </script>`;
 
-function chatSivu(db: Kanta, jono: Jono<ReturnType<typeof sivuKanava>>): string {
+/**
+ * Valitun kuvan nimi napin päälle. Ilman tätä ihminen ei näe puhelimessa valitsiko hän
+ * tiedoston vai ei — ja lähettää tyhjän lomakkeen luullen lähettävänsä kuvan. Ei pakollinen
+ * toiminnalle: ilman JS:ää lomake toimii, nappi vain lukee yhä "Kuva".
+ */
+const KUVA_SKRIPTI = `<script>
+(() => {
+	const kentta = document.querySelector('.kuvanappi input');
+	if (!kentta) return;
+	kentta.addEventListener('change', () => {
+		const nimi = kentta.closest('.kuvanappi').querySelector('[data-kuvanimi]');
+		nimi.textContent = kentta.files && kentta.files[0] ? kentta.files[0].name : 'Kuva';
+	});
+})();
+</script>`;
+
+function chatSivu(db: Kanta, jono: Jono<ReturnType<typeof sivuKanava>>, latausvirhe?: string): string {
 	const { html: sisalto, ajossa } = virranSisalto(db, jono);
 	const kysymysAuki = jono.kanava.avoin() !== null;
 	// Uusi viesti on aina lähetettävissä, myös ajon aikana: se menee jonoon (T32).
+	// `enctype` on multipart myös silloin kun ihminen lähettää pelkkää tekstiä: kaksi lomaketta
+	// tarkoittaisi kahta polkua samaan kenttään, ja §C8:n mukaan kuva tulee **samasta** kentästä.
 	const kirjoita = kysymysAuki
 		? ''
-		: `<form class="kirjoita" method="post" action="/syote">
+		: `<form class="kirjoita" method="post" action="/syote" enctype="multipart/form-data">
 <textarea name="teksti" rows="2" placeholder="${escape(esimerkki(db))}"></textarea>
-<div class="rivi"><button>Lähetä</button><small>Ajo voi kestää minuutteja.</small></div></form>`;
+<div class="rivi"><label class="kuvanappi">📷 <span data-kuvanimi>Kuva</span><input type="file" name="kuva" accept="image/*"></label><button>Lähetä</button><small>Ajo voi kestää minuutteja.</small></div></form>`;
+	// Latausvirhe on **virran ulkopuolella**: poll vaihtaa vain `#virta`n sisällön, joten
+	// bannerin pitää olla sen ulkopuolella tai se katoaisi kolmen sekunnin päästä itsestään.
+	const ilmoitus = latausvirhe ? `<p class="virhe">${escape(latausvirhe)}</p>` : '';
 	return sivu(
 		'Chat',
-		`<div class="virta" id="virta" data-ajossa="${ajossa ? '1' : '0'}">${sisalto}</div>${kirjoita}`,
+		`${ilmoitus}<div class="virta" id="virta" data-ajossa="${ajossa ? '1' : '0'}">${sisalto}</div>${kirjoita}`,
 		{
 			polku: '/',
 			otsikkoNakyy: false,
@@ -413,7 +566,7 @@ function chatSivu(db: Kanta, jono: Jono<ReturnType<typeof sivuKanava>>): string 
 			// pyyhkisi kesken kirjoitetun vastauksen (§B38:n mittaus). JS-polulla tätä rajoitusta
 			// ei tarvita, koska poll ohittaa kierroksen kun kenttä on käytössä.
 			paa: ajossa && !kysymysAuki ? '<noscript><meta http-equiv="refresh" content="5"></noscript>' : '',
-			loppu: POLL_SKRIPTI,
+			loppu: POLL_SKRIPTI + KUVA_SKRIPTI,
 		},
 	);
 }
@@ -452,20 +605,98 @@ export function kaynnistaSivu(optiot: SivuOptiot = {}): Promise<Palvelin> {
 	// Jono omistaa ajon elinkaaren ja kirjaa sen kantaan; sivu vain lukee tilan ja renderöi.
 	// Viimeisin yhteenveto näytetään seuraavalla sivulatauksella (POST → 303 → GET), jotta
 	// selaimen päivitys ei aja viestiä uudestaan.
-	const jono = luoJono({ db, aja, kanava });
+	const jono = luoJono({ db, aja, ajaKuva: optiot.ajaKuva, kanava });
 
 	const server = createServer(async (pyynto, vastaus) => {
 		const url = new URL(pyynto.url ?? '/', 'http://sivu');
 		const polku = url.pathname;
 		try {
 			if (pyynto.method === 'POST' && polku === '/syote') {
-				const runko = await lueRunko(pyynto);
-				const teksti = (runko.get('teksti') ?? '').trim();
 				// Ajoa EI odoteta tässä pyynnössä (§C4): ajo kestää sekunneista minuutteihin ja
 				// malli voi kysyä kesken ajon. Viesti on kannassa ennen kuin vastaus lähtee, joten
 				// se ajetaan vaikka selain suljettaisiin heti — tai vaikka prosessi käynnistyisi
 				// uudelleen (§V22).
-				if (teksti) jono.lisaa(teksti);
+				const erotin = boundary(pyynto.headers['content-type']);
+				if (erotin === null) {
+					// Vanha urlencoded-polku: `<noscript>`, curl ja vanha välimuistissa oleva
+					// lomake lähettävät yhä näin. Tekstisyöte ei saa rikkoutua kuvan takia.
+					const runko = await lueRunko(pyynto);
+					const teksti = (runko.get('teksti') ?? '').trim();
+					if (teksti) jono.lisaa(teksti);
+					ohjaa(vastaus, '/');
+					return;
+				}
+
+				let osat;
+				try {
+					osat = jasennaMultipart(await lueTavut(pyynto, KUVA_RAJA), erotin);
+				} catch (e) {
+					if (!(e instanceof RunkoLiianIso)) throw e;
+					// §V50: raja on näkyvä virhe eikä katkaisu. Ihminen näkee bannerin, lokista
+					// selviää jälkikäteen kuinka paljon yli mentiin.
+					varoitus(db, 'sivu', 'Lataus ylitti rungon rajan', { data: { raja: e.raja } });
+					ohjaa(vastaus, '/?virhe=iso');
+					return;
+				}
+
+				const tiedosto = osat.tiedostot.find((t) => t.kentta === 'kuva' && t.tavut.length > 0);
+				// Sama lomake, sama lähetys ⇒ **sama työ** (§B66). Kuvan kanssa lähetetty teksti on
+				// kuvan saate eikä oma ajonsa: ihminen kirjoitti sen katsoessaan juuri sitä kuvaa,
+				// ja erillisenä ajona se päätyisi tekstiputkeen ilman kuvaa ja kuva mallille ilman
+				// tarkennusta. §C4 pitää yhä — yksi kuva = yksi ajo, saate ei ole toinen työ.
+				const teksti = (osat.kentat.get('teksti') ?? '').trim();
+				if (tiedosto) {
+					try {
+						// Kuva levylle **ennen** kuin vastaus lähtee selaimeen: jonossa oleva ajo
+						// ilman tiedostoa olisi työ jota ei voi tehdä eikä toistaa (§V22, §V49).
+						const kuva = talletaKuva(tiedosto.tavut, tiedosto.tiedostonimi, tiedosto.mimeType);
+						// Näyttöteksti riville, saate omaan kenttäänsä (migraatio 011): sivu ei
+						// tulkitse saatetta eikä poimi siitä mitään — malli päättää (§C2).
+						jono.lisaaKuva(kuvaRivi(tiedosto.tiedostonimi, kuva.sha256), kuva, { saate: teksti });
+					} catch (e) {
+						if (!(e instanceof TuntematonKuvatyyppi)) throw e;
+						// Tyyppi tarkistetaan ennen kirjoitusta, joten levylle ei jäänyt mitään.
+						varoitus(db, 'sivu', 'Tuntematon kuvatyyppi latauksessa', {
+							data: { tiedostonimi: tiedosto.tiedostonimi, mimeType: tiedosto.mimeType },
+						});
+						ohjaa(vastaus, '/?virhe=tyyppi');
+						return;
+					}
+				}
+
+				// Teksti ilman kuvaa on yhä tavallinen tekstiajo — se polku ei muutu.
+				if (!tiedosto && teksti) jono.lisaa(teksti);
+				ohjaa(vastaus, '/');
+				return;
+			}
+
+			if (pyynto.method === 'POST' && polku === '/uudelleen') {
+				// T62: sama kuva, uusi ajo. Nukkuva isomankeli on odotettu tila eikä käyttäjän
+				// virhe (§V49) — uudelleenajo lukee tavut levyltä eikä vaadi uutta latausta
+				// puhelimesta. Ajoa ei odoteta tässäkään pyynnössä (§C4).
+				const runko = await lueRunko(pyynto);
+				const id = Number(runko.get('id'));
+				const ajo = Number.isInteger(id) ? haeAjo(db, id) : undefined;
+				if (!ajo?.kuva) {
+					ohjaa(vastaus, '/?virhe=puuttuu');
+					return;
+				}
+				// Levyn tarkistus ennen jonoa: viite ilman tiedostoa tuottaisi jonoon ajon joka
+				// epäonnistuu uudestaan samasta syystä, ja ihminen näkisi vain toisen virheen.
+				if (!existsSync(kuvanPolku(ajo.kuva))) {
+					varoitus(db, 'sivu', 'Uudelleenajon kuvaa ei ole levyllä', {
+						ajoId: ajo.id,
+						data: { polku: ajo.kuva.polku, sha256: ajo.kuva.sha256 },
+					});
+					ohjaa(vastaus, '/?virhe=puuttuu');
+					return;
+				}
+				// Sama kuva **ja** sama saate (T64): ilman saatetta toisto ajaisi eri työn kuin
+				// alkuperäinen — saman kuvan ilman sitä tarkennusta joka kertoi mitä lukea.
+				jono.lisaaKuva(`${ajo.teksti} — uudelleen`, ajo.kuva, {
+					uudelleenAjosta: ajo.id,
+					saate: ajo.saate,
+				});
 				ohjaa(vastaus, '/');
 				return;
 			}
@@ -518,6 +749,55 @@ export function kaynnistaSivu(optiot: SivuOptiot = {}): Promise<Palvelin> {
 				return;
 			}
 
+			if (pyynto.method === 'POST' && polku === '/ehdotus') {
+				const runko = await lueRunko(pyynto);
+				const id = Number(runko.get('id'));
+				const toimi = runko.get('toimi');
+				if (!Number.isInteger(id)) {
+					ohjaa(vastaus, '/ehdotukset');
+					return;
+				}
+				try {
+					if (toimi === 'hylkaa') {
+						// Hylkäys **säilyttää rivin** (VISION: korjausmuisti on arvokkain
+						// yksittäinen datapiste) — sivu ei poista mitään, se siirtää tilan.
+						hylkaaEhdotus(db, id);
+						info(db, 'sivu', `Ehdotus ${id} hylättiin`, { data: { ehdotusId: id } });
+						ohjaa(vastaus, '/ehdotukset');
+						return;
+					}
+					const tulos = kuittaaEhdotus(db, id, kuittausMuutokset(runko));
+					if (!tulos.ok) {
+						// `ok:false` on **kysymys ihmiselle**, ei virhe (§C7, §V40): puuttuva päivä
+						// tai rakenteeton toistosääntö palautuu samalle kortille täydennettäväksi.
+						info(db, 'sivu', `Kuittaus ${id} vaatii täydennystä`, {
+							data: { ehdotusId: id, syy: tulos.syy },
+						});
+						ohjaa(vastaus, `/ehdotukset?id=${id}&virhe=${encodeURIComponent(tulos.syy)}#e${id}`);
+						return;
+					}
+					info(db, 'sivu', `Ehdotus ${id} kuitattiin tapahtumaksi ${tulos.tapahtuma.id}`, {
+						data: { ehdotusId: id, tapahtumaId: tulos.tapahtuma.id },
+					});
+					// Kuittaus on kirjoitus kalenteriin ⇒ sama vientipolku kuin muillakin
+					// kirjoituksilla; ei odoteta (§C4) muttei myöskään heitetä pois (§V23).
+					laukaiseVienti(db).catch((e) =>
+						nielty(db, 'sivu', 'Vienti kuittauksen jälkeen epäonnistui', e, {
+							data: { tapahtumaId: tulos.tapahtuma.id },
+						}),
+					);
+					ohjaa(vastaus, '/ehdotukset');
+				} catch (e) {
+					// Heitto on varattu mahdottomalle (tuntematon id, jo ratkaistu rivi):
+					// ihmiselle se kuuluu listan viereen eikä 500-sivulle (§V23 lokirivi silti).
+					nielty(db, 'sivu', 'Ehdotuksen käsittely hylättiin', e, {
+						data: { ehdotusId: id, toimi },
+					});
+					ohjaa(vastaus, `/ehdotukset?id=${id}&virhe=${encodeURIComponent((e as Error).message)}`);
+				}
+				return;
+			}
+
 			if (pyynto.method === 'POST' && polku === '/vienti') {
 				// Käsin laukaisu: jono ajetaan nyt eikä vasta seuraavasta kirjoituksesta.
 				info(db, 'sivu', 'Vienti laukaistiin käsin');
@@ -532,7 +812,7 @@ export function kaynnistaSivu(optiot: SivuOptiot = {}): Promise<Palvelin> {
 			}
 
 			if (polku === '/') {
-				html(vastaus, chatSivu(db, jono));
+				html(vastaus, chatSivu(db, jono, LATAUSVIRHEET[url.searchParams.get('virhe') ?? '']));
 				return;
 			}
 
@@ -548,6 +828,11 @@ export function kaynnistaSivu(optiot: SivuOptiot = {}): Promise<Palvelin> {
 						'x-ajossa': ajossa ? '1' : '0',
 					})
 					.end(sisalto);
+				return;
+			}
+
+			if (polku === '/ehdotukset') {
+				html(vastaus, sivu('Ehdotukset', ehdotuksetNakyma(db, url.searchParams), { polku: '/ehdotukset' }));
 				return;
 			}
 
@@ -645,6 +930,167 @@ export function kaynnistaSivu(optiot: SivuOptiot = {}): Promise<Palvelin> {
 			});
 		});
 	});
+}
+
+/**
+ * Kuittausnäkymä (T56): kuvasta luetut rivit odottavat **ihmisen** päätöstä (§C3). Näkymän
+ * tehtävä on näyttää kolme asiaa joita ilman päätöstä ei voi tehdä: mistä kuvasta rivi tuli,
+ * mitä malli luki kenttä kentältä, ja mitkä kentät jäivät auki.
+ *
+ * **Sivu ei kuittaa itse**: `kuittaaEhdotus` (`src/kuittaus.ts`) on ainoa polku ehdotuksesta
+ * tapahtumaksi, ja se kulkee `src/putki.ts`:n portin läpi (§V1). Tämä tiedosto purkaa lomakkeen
+ * ja näyttää tuloksen.
+ */
+function ehdotusKortti(e: Ehdotus, perhe: { nimi: string }[], virhe?: string): string {
+	const alku = e.alku ?? e.ensimmainenKerta ?? '';
+	const kuva = e.kuva
+		? `<span class="merkki" title="${escape(e.kuva.polku)}">🖼 ${escape(e.kuva.polku.split('/').pop() ?? '')}</span>`
+		: '';
+	const ajo = e.ajoId ? `<a href="/ajo/${e.ajoId}">ajo ${e.ajoId}</a>` : '';
+	// §C8: duplikaatti on merkintä eikä pudotus eikä oma tilansa — rivi on avoin, ja se mihin
+	// malli viittasi näkyy sellaisenaan. Ihminen näkee "tämä on jo kalenterissa" ja päättää.
+	const dup = e.duplikaatti
+		? `<p class="dupmerkki">⚠ Malli merkitsi tämän jo tiedossa olevaksi: ${escape(e.duplikaatti)}</p>`
+		: '';
+	const kysymykset = e.kysymykset.length
+		? `<ul class="kysymykset">${e.kysymykset
+				.map((k) => `<li>${escape(typeof k === 'string' ? k : JSON.stringify(k))}</li>`)
+				.join('')}</ul>`
+		: '';
+	// "Mitä malli luki" kokonaisuudessaan, myös ne kentät joita kuittaus ei vie tapahtumaan:
+	// `paikka` on niistä tärkein (§B72), ja piilotettuna se näyttäisi siltä ettei malli lukenut
+	// sitä lainkaan.
+	const luetut: [string, unknown][] = [
+		['paikka', e.paikka],
+		['kokopäivä', e.kokopaiva],
+		['toistuu', e.toistuu],
+		['viikonpäivä', e.viikonpaiva],
+		['ensimmäinen kerta', e.ensimmainenKerta],
+		['toiston loppu', e.toistoLoppu],
+		['henkilö', e.henkilo],
+	];
+	const luettuTaulu = `<details class="lisaa"><summary>Mitä malli luki</summary><div class="kentat"><table>${luetut
+		.map(
+			([nimi, arvo]) =>
+				`<tr><th>${escape(nimi)}</th><td>${arvo === null || arvo === undefined ? '<span class="tyhja">null</span>' : escape(String(arvo))}</td></tr>`,
+		)
+		.join('')}</table></div></details>`;
+
+	// Henkilö on **pakollinen osa kuittausta** eikä lisätieto (§B69): saatteen nimetessä jonkun
+	// kenttä jäi silti tyhjäksi 16/62 tapahtumassa, joten ihmisen on voitava lisätä hänet tässä.
+	const valitut = new Set(e.henkilo ? [e.henkilo] : []);
+	const henkilot = perhe
+		.map(
+			(h) =>
+				`<label><input type="checkbox" name="henkilot" value="${escape(h.nimi)}"${valitut.has(h.nimi) ? ' checked' : ''}> ${escape(h.nimi)}</label>`,
+		)
+		.join('');
+	const tuntematon =
+		e.henkilo && !perhe.some((h) => h.nimi === e.henkilo)
+			? `<p class="tyhja">Malli kirjoitti henkilöksi ${escape(e.henkilo)} — häntä ei ole perheessä.</p>`
+			: '';
+
+	// Toistokentät näkyvät vain kun malli luki sarjan. Koodi **ei** käännä mallin
+	// "viikoittain"-tekstiä säännöksi (§C2, §V40): teksti näytetään ja rakenne tulee ihmiseltä.
+	const toisto = e.toistuu
+		? `<fieldset><legend>Toisto — malli luki: ${escape(e.toistuu)}${e.viikonpaiva ? ` (${escape(e.viikonpaiva)})` : ''}</legend>
+<div class="rivilomake">
+<label class="kentta">Taajuus<select name="taajuus"><option value="">— ei toistoa —</option>${(['DAILY', 'WEEKLY', 'MONTHLY', 'YEARLY'] as Taajuus[])
+				.map((t) => `<option value="${t}"${t === 'WEEKLY' ? ' selected' : ''}>${t}</option>`)
+				.join('')}</select></label>
+<label class="kentta">Väli<input type="number" name="vali" min="1" value="1"></label>
+</div>
+<div class="henkilovalinta">${VIIKONPAIVAT.map(
+				(v) => `<label><input type="checkbox" name="viikonpaivat" value="${v}"> ${v}</label>`,
+			).join('')}</div>
+<div class="rivilomake">
+<label class="kentta">Loppuehto<select name="loppuehto"><option value="pvm">päivään asti</option><option value="kertoja">kertaa</option><option value="kuukausia">kuukautta</option></select></label>
+<label class="kentta">Arvo<input name="loppuarvo" value="${escape(e.toistoLoppu ?? '')}" placeholder="2026-12-31 tai 10"></label>
+</div></fieldset>`
+		: '';
+
+	const virheruutu = virhe ? `<p class="virhe">${escape(virhe)}</p>` : '';
+
+	return `<li class="kortti${e.duplikaatti ? ' dup' : ''}" id="e${e.id}">
+<div class="paa"><b>${escape(e.otsikko)}</b>${alku ? `<span class="aika">${escape(alku)}</span>` : '<span class="merkki">ei päivää</span>'}${kuva}${ajo}</div>
+${dup}${kysymykset}${luettuTaulu}${virheruutu}
+<form method="post" action="/ehdotus"><input type="hidden" name="toimi" value="kuittaa"><input type="hidden" name="id" value="${e.id}">
+<div class="rivilomake">
+<label class="kentta">Otsikko<input name="otsikko" value="${escape(e.otsikko)}" required></label>
+<label class="kentta">Alku<input name="alku" value="${escape(alku)}" placeholder="2026-09-26T15:30" required></label>
+<label class="kentta">Loppu<input name="loppu" value="${escape(e.loppu ?? '')}" placeholder="tyhjä = ei loppuaikaa"></label>
+</div>
+<div class="henkilovalinta">${henkilot}</div>${tuntematon}
+<div class="rivilomake"><label class="kentta">Kuvaus<input name="kuvaus" value="" placeholder="vapaa lisätieto"></label></div>
+${toisto}
+<div class="rivilomake"><button>Kuittaa kalenteriin</button></div></form>
+<form method="post" action="/ehdotus"><input type="hidden" name="toimi" value="hylkaa"><input type="hidden" name="id" value="${e.id}">
+<button class="poista" title="Hylkää — rivi jää talteen">🗑 Hylkää</button></form>
+</li>`;
+}
+
+/** Ratkaistu rivi yhtenä rivinä: mitä siitä tuli ja milloin. */
+function ratkaistuRivi(e: Ehdotus): string {
+	const tila =
+		e.tila === 'kuitattu'
+			? `<a href="/tapahtuma/${e.tapahtumaId}">kuitattu → tapahtuma ${e.tapahtumaId}</a>`
+			: 'hylätty';
+	return `<li><span class="otsikko">${escape(e.otsikko)}</span><span class="aika">${escape(e.alku ?? '—')}</span><span class="merkki">${tila}</span></li>`;
+}
+
+function ehdotuksetNakyma(db: Kanta, haku: URLSearchParams): string {
+	const avoimet = haeAvoimet(db);
+	const ratkaistut = haeRatkaistut(db, 30);
+	const perhe = haePerhe(db).henkilot.map((h) => ({ nimi: h.nimi }));
+	const virheId = Number(haku.get('id'));
+	const virhe = haku.get('virhe') ?? undefined;
+	const lista = avoimet.length
+		? `<ul class="kortit">${avoimet
+				.map((e) => ehdotusKortti(e, perhe, e.id === virheId ? virhe : undefined))
+				.join('')}</ul>`
+		: '<p class="tyhja">Ei avoimia ehdotuksia. Lähetä kuva chatissa.</p>';
+	// Hylätty rivi **jää näkyviin**: korjausmuisti on arvokkain yksittäinen datapiste, eikä se
+	// ole muistia jos se on vain kannassa.
+	const historia = ratkaistut.length
+		? `<h2>Ratkaistut</h2><ul class="tapahtumat">${ratkaistut.map(ratkaistuRivi).join('')}</ul>`
+		: '';
+	return `<p class="tyhja">Kuvasta ei synny tapahtumaa vaan ehdotus — kuittaus on se hetki jolloin rivi menee kalenteriin.</p>${lista}${historia}`;
+}
+
+/**
+ * Lomake → `KuittausMuutokset`. Sivu **ei tulkitse** mallin kenttiä: jokainen arvo tulee
+ * ihmiseltä, myös toistosääntö (§V40). Tyhjä kenttä on tyhjä eikä poissa — `loppu: null`
+ * tarkoittaa "ei loppuaikaa", ei "älä koske".
+ */
+function kuittausMuutokset(runko: URLSearchParams): KuittausMuutokset {
+	const teksti = (nimi: string) => (runko.get(nimi) ?? '').trim();
+	const muutokset: KuittausMuutokset = {
+		otsikko: teksti('otsikko'),
+		alku: teksti('alku'),
+		loppu: teksti('loppu') || null,
+		henkilot: runko.getAll('henkilot').filter((h) => h.trim() !== ''),
+		kuvaus: teksti('kuvaus') || null,
+	};
+	const taajuus = teksti('taajuus') as Taajuus | '';
+	if (taajuus) {
+		const arvo = teksti('loppuarvo');
+		const laji = teksti('loppuehto');
+		const loppuehto: Loppuehto =
+			laji === 'kertoja'
+				? { laji: 'kertoja', kertoja: Number(arvo) }
+				: laji === 'kuukausia'
+					? { laji: 'kuukausia', kuukausia: Number(arvo) }
+					: { laji: 'pvm', pvm: arvo };
+		muutokset.toisto = {
+			saanto: {
+				taajuus,
+				viikonpaivat: runko.getAll('viikonpaivat') as Viikonpaiva[],
+				vali: Number(teksti('vali')) || 1,
+			},
+			loppuehto,
+		};
+	}
+	return muutokset;
 }
 
 /**
@@ -974,10 +1420,15 @@ function ajoSivu(db: Kanta, id: number): string | null {
 		['alkoi', ajo.alkoi_at ?? '—'],
 		['päättyi', ajo.paattyi_at ?? '—'],
 		['kesto', kesto],
+		['luokka', ajo.luokka ?? '—'],
+		['uudelleenajo ajosta', ajo.uudelleenAjosta === null ? '—' : `#${ajo.uudelleenAjosta}`],
 		['virhe', ajo.virhe ?? '—'],
 	];
 	const taulu = kentat.map(([k, v]) => `<tr><th>${escape(k)}</th><td>${escape(v)}</td></tr>`).join('');
 	const puheet = haeKeskustelu(db, { ajoId: id });
+	// Sama renderöinti kuin chatissa: kuva-ajon luokka ja uudelleenajonappi kuuluvat myös tänne,
+	// koska tämä on se sivu jolta epäonnistumista tullaan katsomaan jälkikäteen (§C8).
+	const kuvaAjo = haeKuvaAjot(db, [id]).get(id);
 	const lokit = haeLoki(db, { ajoId: id, raja: LOKI_RAJA });
 	const lokiOsa = lokit.length
 		? `<div class="vieritin"><table><tr><th>aika</th><th>taso</th><th>lähde</th><th>viesti</th><th>ajo</th></tr>
@@ -986,7 +1437,7 @@ ${lokit.map(lokiRivi).join('')}</table></div>`
 	return sivu(
 		`Ajo #${id}`,
 		`<div class="vieritin kentat"><table>${taulu}</table></div>
-<h2>Keskustelu</h2><div class="virta">${puheet.map(puheenvuoro).join('') || '<p>Ei puheenvuoroja.</p>'}</div>
+<h2>Keskustelu</h2><div class="virta">${puheet.map((r) => puheenvuoro(r, kuvaAjo)).join('') || '<p>Ei puheenvuoroja.</p>'}</div>
 <h2>Koneen jälki</h2>${lokiOsa}`,
 		{ polku: '/loki' },
 	);

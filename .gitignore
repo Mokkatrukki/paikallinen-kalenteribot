@@ -14,3 +14,13 @@ data/
 # oikeaa dataa eivätkä kuulu julkiseen repoon.
 .playwright-mcp/
 docs/vanha-botti.md
+
+# Kuvasyötteen lähdekuvat (SPEC V6 §T51, käyttäjän päätös 2026-08-21). Julkaisuportti skannaa
+# tekstiä; kuvapikseleihin se on sokea eikä pseudonymisointi yllä niihin. Kuvat elävät siis
+# paikallisesti, ja repoon menee vain niistä johdettu pseudonymisoitu gold.
+kuvat/
+
+# Mittausten raaka-ajot: koonta committoidaan, kierrokset eivät (ne ovat toistettavissa
+# ajurilla ja sisältävät ajokohtaista kohinaa).
+docs/mittaukset/*-raaka/
+docs/mittaukset/*-raaka-*/

@@ -200,3 +200,135 @@ describe('loki', () => {
 		expect(() => info(db, 'sivu', 'kanta on kiinni')).not.toThrow();
 	});
 });
+
+describe('migraatio 009: kuvaviite ajorivillä', () => {
+	it('lisää kuvasarakkeet ajot-tauluun', () => {
+		const db = kanta();
+		const sarakkeet = db
+			.prepare('SELECT name FROM pragma_table_info(?)')
+			.all('ajot')
+			.map((r) => String(r.name));
+		for (const s of ['kuva_polku', 'kuva_sha256', 'kuva_tavuja']) expect(sarakkeet).toContain(s);
+		db.close();
+	});
+
+	it('on idempotentti: toinen ajo ei muuta skeemaa eikä heitä', () => {
+		const db = kanta();
+		const ennen = db.prepare('SELECT name, sql FROM sqlite_master ORDER BY name').all();
+		expect(ajaMigraatiot(db)).toEqual([]);
+		expect(db.prepare('SELECT versio FROM schema_migrations WHERE versio = 9').all().length).toBe(1);
+		expect(db.prepare('SELECT name, sql FROM sqlite_master ORDER BY name').all()).toEqual(ennen);
+		db.close();
+	});
+
+	it('tekstiajon kuvaviite on null — vanha kutsumuoto ei muutu', () => {
+		const db = kanta();
+		const ajo = luoAjo(db, 'Aatokselle hammaslääkäri torstaina');
+		expect(ajo.kuva).toBeNull();
+		expect(haeAjo(db, ajo.id)!.kuva).toBeNull();
+		db.close();
+	});
+
+	it('kuva-ajo kantaa viitteen ja säilyttää tekstin ihmiselle näytettävänä', () => {
+		const db = kanta();
+		const kuva = { polku: 'kuvat/abc123.jpg', sha256: 'abc123', tavuja: 45678 };
+		const ajo = luoAjo(db, 'Kuva: ilmoitustaulu.jpg', kuva);
+		expect(ajo.kuva).toEqual(kuva);
+		// Teksti on yhä se mitä virta renderöi: viite on kone-kenttä sen rinnalla, ei korvaaja.
+		expect(ajo.teksti).toBe('Kuva: ilmoitustaulu.jpg');
+		expect(haeKeskustelu(db, { ajoId: ajo.id })[0]!.teksti).toBe('Kuva: ilmoitustaulu.jpg');
+		// Jonosta nostettaessa viite tulee mukana — muuten jono ei tietäisi mitä ajaa.
+		expect(seuraavaJonosta(db)!.kuva).toEqual(kuva);
+		db.close();
+	});
+
+	it('viite säilyy rivillä myös kun ajo kaatuu (§V49)', () => {
+		const db = kanta();
+		const kuva = { polku: 'kuvat/def456.png', sha256: 'def456', tavuja: 12 };
+		const ajo = luoAjo(db, 'Kuva: juliste.png', kuva);
+		aloitaAjo(db, ajo.id);
+		paataAjo(db, ajo.id, 'kaatui', 'isomankeli nukkuu');
+		const jalkeen = haeAjo(db, ajo.id)!;
+		expect(jalkeen.tila).toBe('kaatui');
+		// Uudelleenajo lukee viitteen rivistä eikä vaadi uutta latausta puhelimesta.
+		expect(jalkeen.kuva).toEqual(kuva);
+		db.close();
+	});
+
+	it('kantaan ei kirjoiteta kuvan tavuja (§V48)', () => {
+		const db = kanta();
+		const sarakkeet = db
+			.prepare('SELECT name FROM pragma_table_info(?)')
+			.all('ajot')
+			.map((r) => String(r.name));
+		// Tiiviste ja koko kelpaavat, sisältö ei: base64-sarake tekisi ajoista lukukelvottoman.
+		expect(sarakkeet).not.toContain('kuva_data');
+		expect(sarakkeet.filter((s) => /data|base64|sisalto/.test(s))).toEqual([]);
+		db.close();
+	});
+
+	it('puolikas kuvaviite ei mene kantaan eikä jätä orpoa riviä', () => {
+		const db = kanta();
+		expect(() => luoAjo(db, 'Kuva', { polku: '', sha256: 'abc', tavuja: 1 })).toThrow(/polun että sha256/);
+		expect(() => luoAjo(db, 'Kuva', { polku: 'kuvat/a.jpg', sha256: '  ', tavuja: 1 })).toThrow();
+		// Portti heittää ennen transaktiota: kantaan ei jää ajoa eikä keskustelurivin puolikasta.
+		expect(db.prepare('SELECT COUNT(*) c FROM ajot').get()!.c).toBe(0);
+		expect(db.prepare('SELECT COUNT(*) c FROM keskustelu').get()!.c).toBe(0);
+		db.close();
+	});
+});
+
+// ── T64: saate omana kenttänään (§B66) ─────────────────────────────────────
+//
+// Saate on **koneelle menevä syöte** ihmiselle näytettävän `teksti`n rinnalla. Testit vartioivat
+// juuri sitä eroa: näyttöteksti ei saa kantaa saatetta eikä saate näyttötekstiä.
+describe('T64: kuvan saateteksti ajorivillä', () => {
+	const KUVA = { polku: 'kuvat/aaa111.jpg', sha256: 'aaa111', tavuja: 999 };
+
+	it('saate säilyy rivillä eikä sekoitu näyttötekstiin', () => {
+		const db = kanta();
+		const ajo = luoAjo(db, 'Kuva: ilmoitustaulu.jpg', KUVA, { saate: 'tämä on Aatoksen juttu' });
+		expect(ajo.saate).toBe('tämä on Aatoksen juttu');
+		expect(ajo.teksti).toBe('Kuva: ilmoitustaulu.jpg');
+		// Virtaan kirjoitettu puheenvuoro on näyttöteksti, ei saate: saate menee mallille (T66).
+		expect(haeKeskustelu(db, { ajoId: ajo.id })[0]!.teksti).toBe('Kuva: ilmoitustaulu.jpg');
+		// Jonosta nostettaessa saate tulee mukana — muuten kutsu tehtäisiin ilman tarkennusta.
+		expect(seuraavaJonosta(db)!.saate).toBe('tämä on Aatoksen juttu');
+		db.close();
+	});
+
+	it('tekstiajolla ja saatteettomalla kuvalla saate on null', () => {
+		const db = kanta();
+		expect(luoAjo(db, 'Aatokselle hammaslääkäri torstaina').saate).toBeNull();
+		expect(luoAjo(db, 'Kuva: juliste.png', KUVA).saate).toBeNull();
+		// Tyhjä kenttä lomakkeessa on sama kuin ei saatetta: tyhjä tarkennus mallille on eri
+		// asia kuin ei tarkennusta, eikä ihminen tarkoittanut kumpaakaan kirjoittaessaan ei mitään.
+		expect(luoAjo(db, 'Kuva: juliste.png', KUVA, { saate: '   ' }).saate).toBeNull();
+		db.close();
+	});
+
+	it('uudelleenajo kantaa saman kuvan ja saman saatteen (T62 + T64)', () => {
+		const db = kanta();
+		const eka = luoAjo(db, 'Kuva: juliste.png', KUVA, { saate: 'Aatoksen ryhmä' });
+		aloitaAjo(db, eka.id);
+		paataAjo(db, eka.id, 'kaatui', 'isomankeli nukkuu');
+		// Uudelleenajo lukee työn riviltä: sama kuva ilman saatetta olisi eri työ.
+		const uusi = luoAjo(db, `${eka.teksti} — uudelleen`, haeAjo(db, eka.id)!.kuva!, {
+			uudelleenAjosta: eka.id,
+			saate: haeAjo(db, eka.id)!.saate,
+		});
+		expect(uusi.kuva).toEqual(KUVA);
+		expect(uusi.saate).toBe('Aatoksen ryhmä');
+		expect(uusi.uudelleenAjosta).toBe(eka.id);
+		db.close();
+	});
+
+	it('saate on tekstiä, ei liitettä (§V48)', () => {
+		const db = kanta();
+		const tyypit = db
+			.prepare('SELECT name, type FROM pragma_table_info(?)')
+			.all('ajot') as { name: string; type: string }[];
+		expect(tyypit.find((t) => t.name === 'saate')?.type).toBe('TEXT');
+		db.close();
+	});
+});
