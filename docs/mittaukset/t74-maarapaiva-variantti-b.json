@@ -1,0 +1,257 @@
+[
+ {
+  "kierros": 1,
+  "tapaus": "kuvaus",
+  "gold": "kaksi riviä: 2026-09-16 määräpäivä (koodi+linkki kuvauksessa) + 2026-09-18 kuvaus, henkilö Eero",
+  "kestoMs": 23968,
+  "virhe": null,
+  "selostus": "Tein seuraavat kalenterimerkinnät Eerolle:\n- **Koulukuvaus** 18.09.2026.\n- **Ilmoittautuminen koulukuvaukseen päättyy** 16.09.2026 (ilmoittaudu viimeistään klo 23:59, koodi: XK273MP8ZZ).",
+  "rivit": [
+   {
+    "id": 44,
+    "otsikko": "Koulukuvaus",
+    "laji": "koko_paiva",
+    "alku": "2026-09-18",
+    "loppu": null,
+    "kuvaus": null,
+    "henkilot": [
+     "Eero"
+    ]
+   },
+   {
+    "id": 45,
+    "otsikko": "Ilmoittautuminen koulukuvaukseen päättyy",
+    "laji": "koko_paiva",
+    "alku": "2026-09-16",
+    "loppu": null,
+    "kuvaus": "Ilmoittaudu tänään klo 23:59 mennessä. Linkki: https://kuvat.tahtikuva.fi/register/?code=XK273MP8ZZ Koodi: XK273MP8ZZ",
+    "henkilot": [
+     "Eero"
+    ]
+   }
+  ]
+ },
+ {
+  "kierros": 2,
+  "tapaus": "kuvaus",
+  "gold": "kaksi riviä: 2026-09-16 määräpäivä (koodi+linkki kuvauksessa) + 2026-09-18 kuvaus, henkilö Eero",
+  "kestoMs": 9444,
+  "virhe": null,
+  "selostus": "Tein kaksi kalenterimerkintää Eerolle: koulukuvauksen (18.9.) ja siihen liittyvän ilmoittautumisen määräpäivän (16.9.).",
+  "rivit": [
+   {
+    "id": 44,
+    "otsikko": "Koulukuvaus",
+    "laji": "koko_paiva",
+    "alku": "2026-09-18",
+    "loppu": null,
+    "kuvaus": null,
+    "henkilot": [
+     "Eero"
+    ]
+   },
+   {
+    "id": 45,
+    "otsikko": "Ilmoittautuminen koulukuvaukseen päättyy",
+    "laji": "koko_paiva",
+    "alku": "2026-09-16",
+    "loppu": null,
+    "kuvaus": "Ilmoittaudu tänään klo 23:59 mennessä. Linkki: https://kuvat.tahtikuva.fi/register/?code=XK273MP8ZZ Koodi: XK273MP8ZZ",
+    "henkilot": [
+     "Eero"
+    ]
+   }
+  ]
+ },
+ {
+  "kierros": 3,
+  "tapaus": "kuvaus",
+  "gold": "kaksi riviä: 2026-09-16 määräpäivä (koodi+linkki kuvauksessa) + 2026-09-18 kuvaus, henkilö Eero",
+  "kestoMs": 10787,
+  "virhe": null,
+  "selostus": "Tein kaksi tapahtumaa Eerolle: ilmoittautumisajan päättymisen (16.9.) ja varsinaisen koulukuvauksen (18.9.).",
+  "rivit": [
+   {
+    "id": 44,
+    "otsikko": "Ilmoittautuminen koulukuvaukseen päättyy",
+    "laji": "koko_paiva",
+    "alku": "2026-09-16",
+    "loppu": null,
+    "kuvaus": "Ilmoittaudu tänään klo 23:59 mennessä. Linkki: https://kuvat.tahtikuva.fi/register/?code=XK273MP8ZZ Koodi: XK273MP8ZZ",
+    "henkilot": [
+     "Eero"
+    ]
+   },
+   {
+    "id": 45,
+    "otsikko": "Koulukuvaus",
+    "laji": "koko_paiva",
+    "alku": "2026-09-18",
+    "loppu": null,
+    "kuvaus": null,
+    "henkilot": [
+     "Eero"
+    ]
+   }
+  ]
+ },
+ {
+  "kierros": 1,
+  "tapaus": "luistelu",
+  "gold": "kaksi riviä (Luistelu 5.2., Koulukuvaus 10.2.), EI riviä varusteista",
+  "kestoMs": 7961,
+  "virhe": null,
+  "selostus": "Lisäsin kalenteriin Eerolle luistelun (5.2.) ja koulukuvauksen (10.2.).",
+  "rivit": [
+   {
+    "id": 44,
+    "otsikko": "Luistelu",
+    "laji": "koko_paiva",
+    "alku": "2026-02-05",
+    "loppu": null,
+    "kuvaus": "Sää suosii luistelua, luistimet ja kypärä mukaan!",
+    "henkilot": [
+     "Eero"
+    ]
+   },
+   {
+    "id": 45,
+    "otsikko": "Koulukuvaus",
+    "laji": "koko_paiva",
+    "alku": "2026-02-10",
+    "loppu": null,
+    "kuvaus": null,
+    "henkilot": [
+     "Eero"
+    ]
+   }
+  ]
+ },
+ {
+  "kierros": 2,
+  "tapaus": "luistelu",
+  "gold": "kaksi riviä (Luistelu 5.2., Koulukuvaus 10.2.), EI riviä varusteista",
+  "kestoMs": 5935,
+  "virhe": null,
+  "selostus": "Lisäsin kalenteriin kaksi tapahtumaa Eerolle: luistelun huomiselle (5.2.) varusteohjeineen sekä koulukuvauksen ensi tiistaille (10.2.).",
+  "rivit": [
+   {
+    "id": 44,
+    "otsikko": "Luistelu",
+    "laji": "koko_paiva",
+    "alku": "2026-02-05",
+    "loppu": null,
+    "kuvaus": "Sää suosii luistelua, luistimet ja kypärä mukaan!",
+    "henkilot": [
+     "Eero"
+    ]
+   },
+   {
+    "id": 45,
+    "otsikko": "Koulukuvaus",
+    "laji": "koko_paiva",
+    "alku": "2026-02-10",
+    "loppu": null,
+    "kuvaus": null,
+    "henkilot": [
+     "Eero"
+    ]
+   }
+  ]
+ },
+ {
+  "kierros": 3,
+  "tapaus": "luistelu",
+  "gold": "kaksi riviä (Luistelu 5.2., Koulukuvaus 10.2.), EI riviä varusteista",
+  "kestoMs": 6001,
+  "virhe": null,
+  "selostus": "Tein kaksi uutta tapahtumaa Eerolle: luistelu huomiselle (5.2.) varusteohjeineen ja koulukuvaus ensi tiistaille (10.2.).",
+  "rivit": [
+   {
+    "id": 44,
+    "otsikko": "Luistelu",
+    "laji": "koko_paiva",
+    "alku": "2026-02-05",
+    "loppu": null,
+    "kuvaus": "Sää suosii luistelua, luistimet ja kypärä mukaan!",
+    "henkilot": [
+     "Eero"
+    ]
+   },
+   {
+    "id": 45,
+    "otsikko": "Koulukuvaus",
+    "laji": "koko_paiva",
+    "alku": "2026-02-10",
+    "loppu": null,
+    "kuvaus": null,
+    "henkilot": [
+     "Eero"
+    ]
+   }
+  ]
+ },
+ {
+  "kierros": 1,
+  "tapaus": "kevatjuhla",
+  "gold": "yksi rivi 22.5., juhlavaatteet kuvauksessa",
+  "kestoMs": 5731,
+  "virhe": null,
+  "selostus": "Lisäsin Eeron kevätjuhlan perjantaille 22.5. klo 17:00, kuvauksella \"juhlavaatteet päälle\".",
+  "rivit": [
+   {
+    "id": 44,
+    "otsikko": "Kevätjuhla",
+    "laji": "ajallinen",
+    "alku": "2026-05-22T17:00",
+    "loppu": null,
+    "kuvaus": "juhlavaatteet päälle",
+    "henkilot": [
+     "Eero"
+    ]
+   }
+  ]
+ },
+ {
+  "kierros": 2,
+  "tapaus": "kevatjuhla",
+  "gold": "yksi rivi 22.5., juhlavaatteet kuvauksessa",
+  "kestoMs": 5913,
+  "virhe": null,
+  "selostus": "Tein kalenteriin uuden tapahtuman: Kevätjuhla Eerolle perjantaina 22.5. klo 17:00 (juhlavaatteet päälle).",
+  "rivit": [
+   {
+    "id": 44,
+    "otsikko": "Kevätjuhla",
+    "laji": "ajallinen",
+    "alku": "2026-05-22T17:00",
+    "loppu": null,
+    "kuvaus": "juhlavaatteet päälle",
+    "henkilot": [
+     "Eero"
+    ]
+   }
+  ]
+ },
+ {
+  "kierros": 3,
+  "tapaus": "kevatjuhla",
+  "gold": "yksi rivi 22.5., juhlavaatteet kuvauksessa",
+  "kestoMs": 5873,
+  "virhe": null,
+  "selostus": "Lisäsin Eeron kevätjuhlan perjantaille 22.5. klo 17:00, ja lisäsin kuvaukseen maininnan juhlavaatteista.",
+  "rivit": [
+   {
+    "id": 44,
+    "otsikko": "Kevätjuhla",
+    "laji": "ajallinen",
+    "alku": "2026-05-22T17:00",
+    "loppu": null,
+    "kuvaus": "juhlavaatteet päälle",
+    "henkilot": [
+     "Eero"
+    ]
+   }
+  ]
+ }
+]

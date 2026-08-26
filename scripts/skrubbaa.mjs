@@ -3,6 +3,7 @@
 //   node scripts/skrubbaa.mjs            → kuivaharjoitus, listaa osumat
 //   node scripts/skrubbaa.mjs --kirjoita → kirjoittaa muutokset
 import { readFileSync, writeFileSync, readdirSync, statSync } from 'node:fs';
+import { execSync } from 'node:child_process';
 import { join } from 'node:path';
 import { lataaKartta, parit as korvausparit, skrubbaa } from './lib/pseudonyymit.mjs';
 
@@ -23,9 +24,34 @@ function* tiedostot(hakemisto) {
   }
 }
 
+/**
+ * Gitignoratut tiedostot jätetään koskematta (SPEC V7 §B78). Skrubberi suojaa julkaisurajaa, ja
+ * ignoretussa tiedostossa ei ole rajaa suojattavana — git ei voi julkaista sitä. Kirjoitus sinne
+ * ei ole hyödytön vaan **rikkova**: `.env`:n `LLAMA_URL`, `ISOMANKELI_MAC` ja `WOL_BROADCAST`
+ * korvautuisivat pseudonyymeillä, jolloin mikään ajo ei enää tavoita Gemmaa. Kysytään gitiltä,
+ * ei ylläpidetä omaa listaa — sääntö kattaa myös tulevat ignoretut tiedostot.
+ */
+function ignoroidut(polut) {
+  if (polut.length === 0) return new Set();
+  try {
+    const ulos = execSync('git check-ignore --stdin', {
+      input: polut.join('\n'),
+      encoding: 'utf8',
+      stdio: ['pipe', 'pipe', 'ignore'],
+    });
+    return new Set(ulos.split('\n').filter(Boolean));
+  } catch (e) {
+    // exit 1 = ei yhtään ignoroitua; se ei ole virhe.
+    return new Set((e.stdout ?? '').split('\n').filter(Boolean));
+  }
+}
+
 let muutettuja = 0;
 const yhteensa = new Map();
-for (const polku of tiedostot('.')) {
+const kaikki = [...tiedostot('.')];
+const ohitetut = ignoroidut(kaikki.map((p) => p.replace(/^\.\//, '')));
+for (const polku of kaikki) {
+  if (ohitetut.has(polku.replace(/^\.\//, ''))) continue;
   let sisalto;
   try { sisalto = readFileSync(polku, 'utf8'); } catch { continue; }
   if (sisalto.includes('\u0000')) continue; // binääri

@@ -70,6 +70,23 @@ describe('julkaisutarkistus', () => {
 		expect(aja().status).toBe(0);
 	});
 
+	// §B78: portti suojaa julkaisurajaa, eikä ignoretussa tiedostossa ole rajaa suojattavana.
+	// Löytö sieltä ei ole vain kohinaa: portin oma korjausohje kirjoittaisi `.env`:n yli ja
+	// katkaisisi Gemma-yhteyden. Sääntö koskee tekstiä samoin kuin binäärejä.
+	it('ei skannaa ignoretun tekstitiedoston sisältöä (.env ei ole julkaisuraja)', () => {
+		writeFileSync(join(hakemisto, '.env'), 'NIMI=Salanimi\nOSOITE=10.0.0.26\n');
+		expect(aja().status).toBe(0);
+
+		// Sama sisältö seuratussa tiedostossa on yhä löytö — ignoreen nojaava ohitus ei saa
+		// vaimentaa vartaloa muualta.
+		writeFileSync(join(hakemisto, 'vuoto.md'), 'NIMI=Salanimi\n');
+		const punainen = aja();
+		expect(punainen.status).toBe(1);
+		expect(punainen.stderr).toContain('nimi tai osoite kartasta');
+		rmSync(join(hakemisto, 'vuoto.md'));
+		expect(aja().status).toBe(0);
+	});
+
 	it('kaatuu jos kartta puuttuu — sokea skanneri ei ole vihreä', () => {
 		const r = spawnSync(process.execPath, [SKANNERI], {
 			cwd: hakemisto,

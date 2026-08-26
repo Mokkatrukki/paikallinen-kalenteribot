@@ -19,7 +19,8 @@
     "kylva": "node --env-file-if-exists=.env --experimental-strip-types scripts/kylva.mjs",
     "vie": "node --env-file-if-exists=.env --experimental-strip-types scripts/vie-gcal.mjs",
     "tarkista": "node scripts/julkaisutarkistus.mjs",
-    "hookit": "git config core.hooksPath .githooks && echo \"pre-commit -portti asennettu\""
+    "hookit": "git config core.hooksPath .githooks && echo \"pre-commit -portti asennettu\"",
+    "valmius": "node scripts/tarkista-valmius.mjs"
   },
   "keywords": [
     "kalenteri",

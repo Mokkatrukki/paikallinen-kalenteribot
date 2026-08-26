@@ -75,6 +75,25 @@ kanta on **jaettu kahden yksikön kesken**, joten migraation pitää kestää ri
 4. **Yksikkötiedosto on kelvollinen**: `sudo systemd-analyze verify /etc/systemd/system/kalenteri-*.service`
    → tyhjä. Tämä nappasi oikean virheen: `StartLimitIntervalSec` oli `[Service]`-osiossa jossa
    systemd **ohittaa sen hiljaa** — se kuuluu `[Unit]`-osioon.
+5. **Mikään ominaisuus ei ole hiljaa pois päältä** (§V55):
+   `set -a && . /etc/kalenteri/env && set +a && npm run valmius -- --vaadi` → exit 0.
+   Ilman tätä pystyssä oleva palvelu ja toimiva palvelu ovat eri asioita: puuttuva
+   `ISOMANKELI_MAC` tai `GOOGLE_TARGET_CALENDAR_ID` ei kaada mitään eikä näy `systemctl
+   is-active`ista — se vain lopettaa herätyksen tai viennin.
+
+### Hiljainen no-op on tämän kontin toistuvin vikamuoto
+
+Kolme kertaa samalla kaavalla: vientijono kasvoi kuukauden koska `GOOGLE_TARGET_CALENDAR_ID`
+puuttui (§B36), ja WoL oli kuollut kuukauden koska `ISOMANKELI_MAC` puuttui (§R211). Kummassakaan
+ei ollut virheilmoitusta, kaatunutta yksikköä eikä punaista testiä — ominaisuus oli vain pois
+päältä, ja se huomattiin ihmisen kautta viikkojen viiveellä.
+
+Siksi **jokainen uusi ympäristömuuttuja joka kytkee ominaisuuden päälle kuuluu
+`scripts/tarkista-valmius.mjs`:n taulukkoon samalla committilla kuin se otetaan käyttöön.**
+Taulukon `vaikutus`-sarake kirjoitetaan seurauksena ("nukkuva mallipalvelin ei herää"), ei
+muuttujan nimenä — nimi ei kerro lukijalle mitä rikkoutui. Puuttuva arvo on **kova ääni ja
+exit 0**; `--vaadi` on käyttöönoton portti, koska kehityskoneella ei ole isomankelia eikä
+service accountia, ja tarkistus joka on siellä punainen opetetaan ohittamaan.
 
 ## Sudenkuopat jotka on jo maksettu
 
@@ -105,10 +124,14 @@ Tämä lista on skillin olemassaolon syy. Uudessa kontissa pitää olla:
 6. **Yksiköt** `docs/deploy/*.service` → `/etc/systemd/system/`, `daemon-reload`, `enable --now`.
 7. **Uusi IP** vaihtaa sekä sivun osoitteen että puhelimen ICS-tilauksen — tilaus pitää tehdä
    uudestaan, se ei seuraa perässä.
-8. Aja verifioinnin 4 kohtaa. Vasta sitten kontti on vaihdettu.
+8. Aja verifioinnin 5 kohtaa. Vasta sitten kontti on vaihdettu.
 
 `LLAMA_URL` osoittaa isomankeliin (`10.0.0.26`), joka on **eri kone** — se ei muutu konttia
-vaihdettaessa, mutta jos isomankeli vaihtuu, se on tämä yksi env-rivi.
+vaihdettaessa, mutta jos isomankeli vaihtuu, se on tämä yksi env-rivi. Samalla vaihtuu
+`ISOMANKELI_MAC`: se on **isomankelin** verkkokortin osoite, ei kontin, joten se ei seuraa
+`LLAMA_URL`:ia automaattisesti perässä. Väärä MAC ei kaada mitään — herätys vain lakkaa
+toimimasta hiljaa (§R211). `WOL_BROADCAST` seuraa aliverkkoa: reititetyssä verkossa oletus
+`255.255.255.255` ei välttämättä tavoita kohdetta.
 
 ## Self-trigger
 

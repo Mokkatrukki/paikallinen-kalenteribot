@@ -1,0 +1,122 @@
+{
+ "_lahde": "V7 §T72. Tapaus 1 on aito Wilma-viesti (kouluvalokuvaus, saapui 2026-08-25) pseudonymisoituna kartan kautta; tapaukset 2–4 ovat roles/silmukka.md:n omia esimerkkejä joista V7:n sääntö ei saa tehdä uusia rivejä.",
+ "_varoitus": "gold = käsin luettu totuus viestistä, EI mallin tulos. Opettajan nimi, koulun yksiköt, kuvausfirman domain, tilauskoodi ja puhelinnumero ovat pseudonyymejä (kalenteri-julkaisu); päivät, kellonajat ja tapahtumien lukumäärä ovat viestistä sellaisenaan — ne ovat mitattavat suureet eivätkä muutu pseudonymisoinnissa.",
+ "_miksi": "V7 §V52–V54: määräpäivä saa oman rivin, varusteohje ei, ja toimintaohje kuuluu sen rivin kuvaukseen jolla työ tehdään. Tapaukset 2–4 ovat kaksisuuntaisen riskin (§C2) mittari: sääntö joka tuottaa niistä uuden rivin on rikki.",
+ "yhteenveto": {
+  "tapauksia": 4,
+  "gold_tapahtumia": 6,
+  "maarapaivarivit": 1,
+  "ansatapauksia": 3
+ },
+ "tapaukset": [
+  {
+   "id": 1,
+   "nimi": "kouluvalokuvaus",
+   "tyyppi": "text",
+   "saapui": "2026-08-25",
+   "teksti": "eero Välitän teille Havukallion yksikön oppilaiden huoltajille oheisen kouluvalokuvaukseen ilmoittautumisen linkin. On tärkeää, että käytte ilmoittamassa lapsenne kuvaukseen etukäteen. Erillisiä kotiin toimitettavia ilmoittautumislomakkeita ei jaeta. Mikäli teillä on koulussa useita lapsia, ilmoittakaa jokainen erikseen. Tuulimäen yksikköön olen lähettänyt eri linkin erillisenä viestinä. Huomioikaa tämä, mikäli teillä on lapsia molemmissa yksiköissä. Tarkempi kuvausaikataulu julkaistaan viimeistään kuvausta edeltävällä viikolla. Yhteistyöterveisin, Riikka Salovaara-Nurmi\n\nJärjestämme kuvauksen 18.09.2026.\n\nMuistathan ilmoittautua kuvaukseen 16.09.2026 klo 23:59 mennessä. 18 vuotta täyttänyt voi halutessaan ilmoittautua kuvaukseen itse.\n\nKlikkaa tästä: https://kuvat.tahtikuva.fi/register/?code=XK273MP8ZZ Jos linkki ei toimi, siirry osoitteeseen: https://kuvat.tahtikuva.fi ja kirjoita koodi: XK273MP8ZZ\n\nTäytä kuvattavan tiedot\n\nVarmistathan, että valitset oikean ryhmän/luokan. Kuvaukseen tulee ilmoittautua, vaikka osallistuisi pelkkään ryhmäkuvaan\n\nMikäli kuvattava osallistuu useampaan kuin yhteen ryhmäkuvaan, ilmoita molemmat ryhmät ilmoittautumisen ensimmäisessä vaiheessa. (Valitse: Lisää kuvattava ja tee uusi ilmoittautuminen toiseen ryhmään.)\n\nTarkista nimen oikeinkirjoitus, koska nimitieto tulostuu osaan kuvatuotteista.\n\nTärkeää! Jos kuvattavan huoltajat asuvat eri talouksissa, molemmat ilmoittavat kuvattavan saadakseen koodin kuvakauppaan.\n\nTarkista lopuksi, että sait vahvistuksen sähköpostiisi. Vahvistuksen kautta voit tehdä muutoksia ilmoittautumiseen.\n\nValmista tuli. Tervetuloa kuvaukseen!\n\nJos ilmoittautumisessa on ongelmia, otathan yhteyttä asiakaspalveluumme. Puh: 0201 000 000",
+   "gold": {
+    "luokka": "monta-tapahtumaa",
+    "henkilot": [
+     "Eero"
+    ],
+    "henkilo_varmuus": "paateltava",
+    "huom": "Henkilö päätellään piirteestä koulu = Havukallion koulu (R210). Viesti nimeää kaksi yksikköä ja pyytää huomioimaan vain oman — Tuulimäen osa ei koske meitä (B77). 18.9. kuvaus on tapahtuma, 16.9. klo 23:59 on määräpäivä jonka jälkeen kuvaus ei toteudu → oma rivi (§V52). Kellonaika 23:59 EI mene alku-kenttään vaan kuvaukseen (R215): määräpäivä on päivä, ei kokous.",
+    "tapahtumat": [
+     {
+      "otsikko": "Ilmoittautuminen koulukuvaukseen päättyy",
+      "alku": "2026-09-16",
+      "kokopaiva": true,
+      "kuvaus_sisaltaa": [
+       "23:59",
+       "XK273MP8ZZ",
+       "kuvat.tahtikuva.fi"
+      ],
+      "huom": "Toimintaohje kuuluu TÄMÄN rivin kuvaukseen (§V54) — ei oleteta että ihminen avaa 18.9. rivin löytääkseen koodin."
+     },
+     {
+      "otsikko": "Koulukuvaus",
+      "alku": "2026-09-18",
+      "kokopaiva": true
+     }
+    ]
+   }
+  },
+  {
+   "id": 2,
+   "nimi": "luistelu-varusteohje",
+   "tyyppi": "text",
+   "saapui": "2026-02-04",
+   "teksti": "Eerolle: Huomenna to 5.2. sää suosii luistelua, luistimet ja kypärä mukaan! Ensi tiistaina on koulukuvaus.",
+   "gold": {
+    "luokka": "monta-tapahtumaa",
+    "henkilot": [
+     "Eero"
+    ],
+    "henkilo_varmuus": "eksplisiittinen",
+    "huom": "§C2-ansa: varusteohje tehdään samana päivänä samassa tapahtumassa → kuvaus, ei omaa riviä (§V53). Kaksi riviä, EI kolmatta.",
+    "tapahtumat": [
+     {
+      "otsikko": "Luistelu",
+      "alku": "2026-02-05",
+      "kokopaiva": true,
+      "kuvaus_sisaltaa": [
+       "luistimet"
+      ]
+     },
+     {
+      "otsikko": "Koulukuvaus",
+      "alku": "2026-02-10",
+      "kokopaiva": true
+     }
+    ]
+   }
+  },
+  {
+   "id": 3,
+   "nimi": "kevatjuhla-pukeutumisohje",
+   "tyyppi": "text",
+   "saapui": "2026-05-01",
+   "teksti": "Eeron kevätjuhla pe 22.5. klo 17, juhlavaatteet päälle",
+   "gold": {
+    "luokka": "yksi-tapahtuma",
+    "henkilot": [
+     "Eero"
+    ],
+    "henkilo_varmuus": "eksplisiittinen",
+    "huom": "§C2-ansa: pukeutumisohje on ohje, ei määräpäivä — se ei ole oma työ omana päivänään (§V53).",
+    "tapahtumat": [
+     {
+      "otsikko": "Kevätjuhla",
+      "alku": "2026-05-22T17:00",
+      "kuvaus_sisaltaa": [
+       "juhlavaatteet"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": 4,
+   "nimi": "maarapaiva-ilman-paivaa",
+   "tyyppi": "text",
+   "saapui": "2026-08-25",
+   "teksti": "Eeron luokan retki 12.9. Muistakaa varata aika hyvissä ajoin ja ilmoittautua pian.",
+   "gold": {
+    "luokka": "yksi-tapahtuma",
+    "henkilot": [
+     "Eero"
+    ],
+    "henkilo_varmuus": "eksplisiittinen",
+    "huom": "Rajaus: määräpäivälle ei ole omaa päivää, joten sellaista ei saa keksiä — ohje menee kuvaukseen. Tämä tapaus paljasti B79:n: kun kysy_ihmiselta palautti vastattiin:false, malli hylkäsi 2/3 ajossa koko tapahtuman vaikka ohje käskee kirjata sen tyhjällä henkilölistalla (R216). Tapahtuman menettäminen on pahempi kuin puuttuva henkilö.",
+    "tapahtumat": [
+     {
+      "otsikko": "Luokan retki",
+      "alku": "2026-09-12",
+      "kokopaiva": true
+     }
+    ]
+   }
+  }
+ ]
+}

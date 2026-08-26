@@ -313,9 +313,11 @@ export function magicPacket(mac: string): Buffer {
 }
 
 /** Lähettää magic-paketin. Ei odota mitään — herääminen todetaan `odotaGemmaa()`:lla. */
-export async function lahetaWol(mac = ISOMANKELI_MAC, osoite = WOL_BROADCAST): Promise<void> {
+export async function lahetaWol(mac = ISOMANKELI_MAC, osoite = WOL_BROADCAST): Promise<boolean> {
 	// Konfiguroimaton herätys ei ole virhe vaan "ei kohdetta" — kutsupolku jatkaa odottamiseen.
-	if (!mac) return;
+	// Paluuarvo kertoo **yritettiinkö herätystä**, ei heräsikö kone: ilman tätä eroa puuttuva
+	// MAC näytti kutsupolulla täsmälleen samalta kuin nukkuva kone joka ei herännyt (§R211).
+	if (!mac) return false;
 	const paketti = magicPacket(mac);
 	const soketti = createSocket('udp4');
 	await new Promise<void>((resolve, reject) => {
@@ -330,6 +332,7 @@ export async function lahetaWol(mac = ISOMANKELI_MAC, osoite = WOL_BROADCAST): P
 			}
 		});
 	}).finally(() => soketti.close());
+	return true;
 }
 
 /** Kysyy `/models`-päätepistettä kunnes malli vastaa tai aika loppuu. */
@@ -350,10 +353,49 @@ export async function odotaGemmaa(timeoutMs = 180_000, valiMs = 5_000): Promise<
 	return false;
 }
 
-/** WoL + odotus. Palauttaa `true` jos Gemma vastaa herätyksen jälkeen. */
-export async function heratäIsomankeli(timeoutMs = 180_000): Promise<boolean> {
-	await lahetaWol();
-	return odotaGemmaa(timeoutMs);
+export type Heratys = {
+	/** Lähtikö magic-paketti oikeasti. `false` = `ISOMANKELI_MAC` puuttuu, herätystä ei yritetty. */
+	yritettiin: boolean;
+	/** Vastasiko Gemma odotusajan sisällä. */
+	herasi: boolean;
+};
+
+/**
+ * WoL + odotus.
+ *
+ * Palauttaa **kaksi** tietoa, ei yhtä (§V55): yritettiinkö herätystä ja heräsikö kone. Pelkkä
+ * `heräsi: false` oli R211:n hiljainen katkos — `.env`:stä puuttui `ISOMANKELI_MAC`, `lahetaWol()`
+ * palasi heti, `odotaGemmaa()` odotti kolme minuuttia tyhjää ja kutsupolku kirjasi saman
+ * "ei vastannut" -tuloksen kuin oikeasti nukkuvasta koneesta. Herätys oli kuollut kuukauden
+ * ilman että yksikään lokirivi kertoi siitä.
+ */
+export async function heratäIsomankeli(timeoutMs = 180_000, mac = ISOMANKELI_MAC): Promise<Heratys> {
+	const yritettiin = await lahetaWol(mac);
+	// Ilman kohdetta ei ole mitään syytä odottaa kolmea minuuttia: kukaan ei ole heräämässä.
+	if (!yritettiin) return { yritettiin, herasi: false };
+	return { yritettiin, herasi: await odotaGemmaa(timeoutMs) };
+}
+
+/**
+ * Herätysyritys lokiin. Puuttuva MAC on **konfiguraatiovika**, ei koneen tila — se ansaitsee
+ * varoituksen, koska muuten se näyttää nukkuvalta koneelta (§V55). Ei heitä eikä estä
+ * uudelleenyritystä: vastaanotto ei saa vaatia Gemmaa ollakseen hengissä (CLAUDE.md).
+ */
+export async function heratäJaKirjaa(
+	db: ReturnType<typeof avaaKanta>,
+	rooli: string,
+): Promise<Heratys> {
+	const tulos = await heratäIsomankeli();
+	if (!tulos.yritettiin) {
+		varoitus(
+			db,
+			'gemma',
+			'Yhteysvirhe mutta herätystä ei yritetty: ISOMANKELI_MAC puuttuu ympäristöstä. ' +
+				'Wake-on-LAN on pois päältä — nukkuva mallipalvelin ei herää itsestään.',
+			{ data: { rooli, wolBroadcast: WOL_BROADCAST } },
+		);
+	}
+	return tulos;
 }
 
 // ─────────────────────────── Tokenit ja prompt tapahtumavirrasta ───────────────────────────
@@ -525,8 +567,9 @@ export async function kutsuGemma<T>(optiot: KutsuOptiot<T>): Promise<GemmaTulos<
 				syy = 'virhe';
 				virhe = kokoVirhe(e);
 				if (onYhteysvirhe(e) && yritys < maxYritykset) {
-					// Nukkuva isomankeli ei ole vika jonka kutsupaikan pitäisi nähdä.
-					await heratäIsomankeli();
+					// Nukkuva isomankeli ei ole vika jonka kutsupaikan pitäisi nähdä — mutta
+					// konfiguroimaton herätys on, ja se kirjataan (§V55).
+					await heratäJaKirjaa(db, optiot.rooli);
 					continue;
 				}
 				break;
@@ -680,7 +723,7 @@ export async function kutsuAgentti(optiot: AgenttiOptiot): Promise<AgenttiTulos>
 				syy = 'virhe';
 				virhe = kokoVirhe(e);
 				if (onYhteysvirhe(e) && yritys < maxYritykset) {
-					await heratäIsomankeli();
+					await heratäJaKirjaa(db, optiot.rooli);
 					continue;
 				}
 				break;

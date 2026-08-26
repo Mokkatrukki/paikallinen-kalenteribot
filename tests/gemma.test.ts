@@ -1,5 +1,8 @@
 import { afterEach, describe, expect, it } from 'vitest';
 import { execSync } from 'node:child_process';
+import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import * as v from 'valibot';
 import { avaaKanta } from '../src/kanta.ts';
 import {
@@ -7,6 +10,9 @@ import {
 	asetaStubi,
 	auditoi,
 	kutsuGemma,
+	heratäIsomankeli,
+	heratäJaKirjaa,
+	lahetaWol,
 	magicPacket,
 	onYhteysvirhe,
 	poimiJson,
@@ -280,6 +286,77 @@ describe('WoL-paketti (§R1)', () => {
 	it('hylkää kelvottoman MACin ennen lähetystä', () => {
 		expect(() => magicPacket('aa:bb:cc')).toThrow(/Kelvoton MAC/);
 		expect(() => magicPacket('zz:bb:cc:dd:ee:ff')).toThrow(/Kelvoton MAC/);
+	});
+
+	// §V55 / §R211. Testi ei lähetä oikeaa magic-pakettia: ilman MACia lähetystä ei edes
+	// yritetä, ja juuri se on mitattava asia.
+	it('ilman MACia herätystä ei yritetä eikä sitä väitetä yritetyksi', async () => {
+		expect(await lahetaWol('', '255.255.255.255')).toBe(false);
+	});
+
+	it('konfiguroimaton herätys ei jää odottamaan kolmea minuuttia tyhjää', async () => {
+		const alkoi = Date.now();
+		// MAC annetaan eksplisiittisesti tyhjänä: muuten testi lähettäisi oikean magic-paketin
+		// koneella jonka ympäristössä ISOMANKELI_MAC sattuu olemaan (testi-isolaatio).
+		const tulos = await heratäIsomankeli(180_000, '');
+		// Paluu on välitön, koska kukaan ei ole heräämässä — R211:ssä tämä polku odotti
+		// koko timeoutin ja kirjasi sitten "ei vastannut", erottumatta nukkuvasta koneesta.
+		expect(Date.now() - alkoi).toBeLessThan(2_000);
+		expect(tulos).toEqual({ yritettiin: false, herasi: false });
+	});
+});
+
+/**
+ * §V55 kutsupolulla. Edelliset testit todistavat että `lahetaWol()` kertoo yrittämättä
+ * jättämisestä; tämä todistaa että kutsupolku **kuulee** sen. R211:n vika ei ollut siinä ettei
+ * tietoa ollut, vaan siinä ettei kukaan kirjannut sitä mihinkään.
+ */
+describe('konfiguroimaton herätys kutsupolulla (§V55)', () => {
+	it('kirjaa varoituksen joka nimeää seurauksen, ei vain muuttujaa', async () => {
+		const kansio = mkdtempSync(join(tmpdir(), 'valmius-gemma-'));
+		const db = avaaKanta(join(kansio, 'test.db'));
+		try {
+			// ISOMANKELI_MAC on tyhjä tässä ajossa (vitest ei lataa `.env`:iä), joten tämä on
+			// täsmälleen R211:n tilanne. Mitään ei lähde verkkoon.
+			const tulos = await heratäJaKirjaa(db, 'testi');
+			expect(tulos).toEqual({ yritettiin: false, herasi: false });
+
+			const rivit = db
+				.prepare("SELECT viesti FROM loki WHERE lahde = 'gemma' AND taso = 'varoitus'")
+				.all() as { viesti: string }[];
+			const herätys = rivit.filter((r) => r.viesti.includes('ISOMANKELI_MAC'));
+			expect(herätys).toHaveLength(1);
+			// "ISOMANKELI_MAC puuttuu" ei kerro lukijalle mitä rikkoutui — seuraus kertoo.
+			expect(herätys[0].viesti).toMatch(/ei herää itsestään/);
+		} finally {
+			db.close();
+			rmSync(kansio, { recursive: true, force: true });
+		}
+	});
+
+	it('ei kirjaa varoitusta kun herätys oikeasti lähti', async () => {
+		const kansio = mkdtempSync(join(tmpdir(), 'valmius-gemma-'));
+		const db = avaaKanta(join(kansio, 'test.db'));
+		try {
+			// Broadcast on tämän koneen loopback: paketti ei lähde lähiverkkoon.
+			expect(await lahetaWol('aa:bb:cc:dd:ee:ff', '127.0.0.1')).toBe(true);
+			const rivit = db.prepare("SELECT viesti FROM loki WHERE lahde = 'gemma'").all();
+			expect(rivit).toHaveLength(0);
+		} finally {
+			db.close();
+			rmSync(kansio, { recursive: true, force: true });
+		}
+	});
+
+	// Kirjaava kääre on hyödytön jos kutsupolku kiertää sen. Tämä on se regressio jota vastaan
+	// §V55 oikeasti suojaa: `heratäIsomankeli()` suoraan uudelleenyrityshaarasta olisi hiljainen.
+	it('§V55: kumpikin uudelleenyrityshaara herättää kirjaavan kääreen kautta', () => {
+		const lahde = readFileSync('src/gemma.ts', 'utf8');
+		const haarat = [...lahde.matchAll(/onYhteysvirhe\(e\)[^}]*?(herat[\p{L}]*)\(/gu)].map(
+			(m) => m[1],
+		);
+		expect(haarat).toHaveLength(2);
+		for (const h of haarat) expect(h).toBe('heratäJaKirjaa');
 	});
 });
 

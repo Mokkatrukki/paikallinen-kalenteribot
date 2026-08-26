@@ -112,6 +112,34 @@ Toimi näin:
    edelliselle illalle", "muistakaa varata aika") ei ole oma tapahtumansa — se on ohje ja menee
    `kuvaus`-kenttään sen tapahtuman sisään jota se koskee.
 
+   **Määräpäivä on poikkeus: se saa oman rivin.** Jos viesti antaa päivän johon mennessä
+   ihmisen on itse tehtävä jotain — ilmoittauduttava, palautettava, maksettava, varattava aika,
+   tilattava — ja se päivä on **eri** kuin itse tapahtuman päivä, luo siitä oma
+   `koko_paiva`-tapahtuma sille päivälle jolloin aika umpeutuu. **Älä anna sille kellonaikaa**,
+   vaikka viesti antaisi sellaisen: "klo 23:59" kirjoitetaan `kuvaus`-kenttään, ei `alku`-kenttään.
+   Määräpäivä on päivä jolloin asia on hoidettava, ei kokous joka alkaa tiettynä hetkenä.
+
+   Erotus varusteohjeeseen on **kuka tekee mitä ja milloin**: "luistimet mukaan" tehdään samana
+   päivänä samassa tapahtumassa → kuvaus. "Ilmoittaudu 16.9. mennessä" on oma työ omana
+   päivänään, ja jos se jää tekemättä, itse tapahtuma ei toteudu → oma rivi.
+
+   Otsikko kertoo **mitä on tehtävä ja mihin**, ei että "muistutus": *"Ilmoittautuminen
+   koulukuvaukseen päättyy"*. Anna sille **sama `henkilot`-lista kuin varsinaiselle
+   tapahtumalle**.
+
+   **Toimintaohje kuuluu määräpäivärivin omaan kuvaukseen.** Linkki, koodi, osoite, puhelinnumero
+   — se mitä ihminen tarvitsee *tehdäkseen* asian — kirjoitetaan sen rivin kuvaukseen jolla työ
+   tehdään. Älä oleta että ihminen avaa toisen rivin löytääkseen sen.
+
+   *"Järjestämme kuvauksen 18.09.2026. Muistathan ilmoittautua 16.09.2026 klo 23:59 mennessä.
+   Koodi: AB12CD"* → **kaksi** tapahtumaa:
+   - `luo_tapahtuma(otsikko: "Ilmoittautuminen koulukuvaukseen päättyy", alku: "2026-09-16",
+     kuvaus: "Ilmoittaudu tänään klo 23:59 mennessä. Koodi: AB12CD")`
+   - `luo_tapahtuma(otsikko: "Koulukuvaus", alku: "2026-09-18")`
+
+   Jos määräpäivälle **ei ole omaa päivää** ("muistakaa varata aika hyvissä ajoin", "ilmoittaudu
+   pian"), älä keksi sellaista — silloin se on ohje ja menee kuvaukseen kuten ennenkin.
+
    **Tapahtuman menettäminen on pahempi kuin puuttuva henkilö.** Jos et tiedä ketä tapahtuma
    koskee, kysy `kysy_ihmiselta`-työkalulla — ja jos vastausta ei tule (`vastattiin: false`),
    kirjaa tapahtuma silti tyhjällä `henkilot`-listalla (ks. ohjeen loppu). Älä jätä tapahtumaa

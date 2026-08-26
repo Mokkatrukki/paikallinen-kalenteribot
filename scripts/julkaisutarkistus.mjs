@@ -118,8 +118,23 @@ function* tiedostot(hakemisto) {
 	}
 }
 
+/**
+ * Gitignoratut tiedostot jätetään skannaamatta (SPEC V7 §B78). Portti suojaa **julkaisurajaa**:
+ * git ei voi julkaista tiedostoa jota se ignoroi, joten siinä ei ole rajaa suojattavana. Löytö
+ * sellaisesta ei ole vain väärä hälytys vaan aktiivisesti vaarallinen: portin oma korjausohje
+ * (`skrubbaa.mjs --kirjoita`) kirjoittaisi `.env`:n yli ja korvaisi `LLAMA_URL`:n, MAC:in ja
+ * broadcastin pseudonyymeillä — pseudonymisoitu `.env` tarkoittaa ettei mikään ajo enää tavoita
+ * Gemmaa. Sääntö on ilmiöpohjainen (kysytään gitiltä, ei omaa listaa) ja kattaa siis myös
+ * tulevat ignoretut tiedostot. `--staged`-ajossa git on jo suodattanut ne pois.
+ */
 function skannattavat() {
-	if (!STAGED) return [...tiedostot('.')].map((p) => [p, lueTeksti(p)]);
+	if (!STAGED) {
+		const kaikki = [...tiedostot('.')];
+		const ohitetut = ignoroidut(kaikki.map((p) => p.replace(/^\.\//, '')));
+		return kaikki
+			.filter((p) => !ohitetut.has(p.replace(/^\.\//, '')))
+			.map((p) => [p, lueTeksti(p)]);
+	}
 	const nimet = execSync('git diff --cached --name-only --diff-filter=ACMR', { encoding: 'utf8' })
 		.split('\n')
 		.filter(Boolean)

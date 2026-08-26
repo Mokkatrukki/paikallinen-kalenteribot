@@ -55,6 +55,16 @@
         "Marja",
         "Marjan"
       ]
+    },
+    {
+      "nimi": "Riikka Salovaara-Nurmi",
+      "rooli": "ulkopuolinen aikuinen — koulun opettaja (Wilma-viestin lähettäjä)",
+      "muodot": [
+        "Riikka",
+        "Riikan",
+        "Salovaara-Nurmi",
+        "Riikka Salovaara-Nurmi"
+      ]
     }
   ],
   "paikat": [
@@ -160,6 +170,15 @@
         "Sointutalo",
         "Sointusali"
       ]
+    },
+    {
+      "nimi": "Tuulimäki",
+      "laji": "kaupunginosa — koulun TOINEN yksikkö, ei meidän (V7 §B77)",
+      "muodot": [
+        "Tuulimäki",
+        "Tuulimäen",
+        "Tuulimäellä"
+      ]
     }
   ],
   "muut": [
@@ -198,6 +217,18 @@
     {
       "arvo": "/home/kayttaja",
       "laji": "kotihakemisto dokumenteissa"
+    },
+    {
+      "arvo": "kuvat.tahtikuva.fi",
+      "laji": "koulukuvausfirman ilmoittautumissivu"
+    },
+    {
+      "arvo": "XK273MP8ZZ",
+      "laji": "kuvausilmoittautumisen tilauskoodi, keksitty"
+    },
+    {
+      "arvo": "0201 000 000",
+      "laji": "asiakaspalvelun puhelinnumero, keksitty"
     }
   ],
   "_valinta": "Pseudonyymi ei saa olla suomen sanan osajono: 'Onni' osui 'epäonnistuu':aan ja 'Aada' 'kaadaa':an, ja tests/perhe.test.ts:n 'nimiä ei esiinny src/:ssä' -tarkistus muuttui kohinaksi. Uusi nimi tarkistetaan: grep -rniE '<nimi>' src/ scripts/ → 0 osumaa.",
@@ -237,6 +268,10 @@
     {
       "nimi": "River Art Days",
       "laji": "taidetapahtuman englanninkielinen nimi"
+    },
+    {
+      "nimi": "Tähtikuva",
+      "laji": "koulukuvausfirma"
     }
   ],
   "_kuvat": "Kuvasyötteen lähdekuvat EIVÄT tule repoon (SPEC V6 §T51): portti lukee tekstiä, joten pseudonymisointi ei yllä pikseleihin. Kuvat asuvat `kuvat/`-hakemistossa joka on .gitignoressa; repoon menee vain niistä johdettu pseudonymisoitu gold."

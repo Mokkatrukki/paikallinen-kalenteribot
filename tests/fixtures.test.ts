@@ -85,3 +85,84 @@ describe('vanhat-viestit.json (T2 gold-fixture)', () => {
     expect(goldinTyyne.length).toBeGreaterThan(0);
   });
 });
+
+/**
+ * V7 §T72. Gold-ajelehtiminen on fixtureiden vaarallisin virhemuoto: jos odotus ja viestiteksti
+ * eroavat, mittaus rikkoutuu hiljaa eikä yksikään testi kaadu. Nämä tarkistukset pitävät
+ * määräpäivä-goldin ja sen §C2-ansatapaukset kiinni toisissaan.
+ */
+const maarapaiva = JSON.parse(
+  readFileSync(join(process.cwd(), 'tests/fixtures/maarapaiva-viestit.json'), 'utf8'),
+);
+
+describe('maarapaiva-viestit.json (V7 gold-fixture)', () => {
+  it('yhteenveto vastaa tapausten todellista sisältöä', () => {
+    expect(maarapaiva.tapaukset).toHaveLength(maarapaiva.yhteenveto.tapauksia);
+    const tapahtumia = maarapaiva.tapaukset.reduce(
+      (n: number, t: any) => n + t.gold.tapahtumat.length,
+      0,
+    );
+    expect(tapahtumia).toBe(maarapaiva.yhteenveto.gold_tapahtumia);
+  });
+
+  it('jokaisella tapauksella on kelvollinen gold-luokka ja perustelu', () => {
+    for (const t of maarapaiva.tapaukset) {
+      expect(LUOKAT, `tapaus ${t.id}`).toContain(t.gold.luokka);
+      expect(typeof t.gold.huom, `tapaus ${t.id}`).toBe('string');
+      expect(['eksplisiittinen', 'paateltava', 'unclear']).toContain(t.gold.henkilo_varmuus);
+      expect(t.gold.tapahtumat.length, `tapaus ${t.id}`).toBeGreaterThan(0);
+    }
+  });
+
+  // §V52: määräpäivä ja tapahtumapäivä ovat kaksi riviä, eivät rivi ja sen kuvaus.
+  it('kouluvalokuvaus odottaa kaksi riviä eri päiville', () => {
+    const t = maarapaiva.tapaukset.find((t: any) => t.nimi === 'kouluvalokuvaus');
+    expect(t.gold.tapahtumat).toHaveLength(2);
+    const paivat = t.gold.tapahtumat.map((e: any) => e.alku);
+    expect(new Set(paivat).size).toBe(2);
+    expect(paivat).toContain('2026-09-16');
+    expect(paivat).toContain('2026-09-18');
+  });
+
+  // §V54: toimintaohje on sen rivin kuvauksessa jolla työ tehdään, ei toisen rivin.
+  it('määräpäivärivi kantaa koodin ja linkin, kuvauspäivä ei', () => {
+    const t = maarapaiva.tapaukset.find((t: any) => t.nimi === 'kouluvalokuvaus');
+    const maara = t.gold.tapahtumat.find((e: any) => e.alku === '2026-09-16');
+    const kuvaus = t.gold.tapahtumat.find((e: any) => e.alku === '2026-09-18');
+    expect(maara.kuvaus_sisaltaa).toEqual(expect.arrayContaining(['23:59']));
+    expect(maara.kuvaus_sisaltaa.length).toBeGreaterThan(1);
+    expect(kuvaus.kuvaus_sisaltaa).toBeUndefined();
+    // Kellonaika kuuluu kuvaukseen, ei alku-kenttään (R215).
+    expect(maara.alku).not.toContain('T');
+    expect(maara.kokopaiva).toBe(true);
+  });
+
+  // §V53: ansatapaukset ovat mittari, eivät täytettä — ilman niitä sääntö voi ylikorjata.
+  it('§C2-ansatapaukset ovat mukana eikä niissä ole määräpäivärivi', () => {
+    const ansat = maarapaiva.tapaukset.filter((t: any) => t.nimi !== 'kouluvalokuvaus');
+    expect(ansat).toHaveLength(maarapaiva.yhteenveto.ansatapauksia);
+    for (const t of ansat) {
+      for (const e of t.gold.tapahtumat) {
+        expect(e.otsikko.toLowerCase(), `tapaus ${t.id}`).not.toContain('päättyy');
+        expect(e.otsikko.toLowerCase(), `tapaus ${t.id}`).not.toContain('ilmoittautuminen');
+      }
+    }
+  });
+
+  it('gold-tapahtumien odotetut sisällöt löytyvät viestin tekstistä', () => {
+    for (const t of maarapaiva.tapaukset) {
+      for (const e of t.gold.tapahtumat) {
+        for (const pala of e.kuvaus_sisaltaa ?? []) {
+          expect(t.teksti, `tapaus ${t.id}: "${pala}"`).toContain(pala);
+        }
+      }
+    }
+  });
+
+  it('gold-henkilöt viittaavat vain perheen jäseniin', () => {
+    const nimet = new Set(fixture.henkilot.map((h: any) => h.nimi));
+    for (const t of maarapaiva.tapaukset) {
+      for (const h of t.gold.henkilot) expect(nimet, `tapaus ${t.id}`).toContain(h);
+    }
+  });
+});

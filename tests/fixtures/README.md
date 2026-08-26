@@ -67,3 +67,29 @@ mutta vain yksi niistä on tapahtuma — kaksi muuta ovat varustemuistutuksia. S
 
 Gold-luokittelu on `gold-luokat.json`:ssa käsin ylläpidettynä; poimintaskripti vain yhdistää sen
 vanhan kannan raakadataan. Gold-korjaus tehdään sinne, ei generoituun tiedostoon.
+
+## `maarapaiva-viestit.json` (V7 §T72)
+
+Neljä tapausta V7:n määräpäiväsäännölle (`roles/silmukka.md` kohta 6). Tapaus 1 on **aito**
+Wilma-viesti (kouluvalokuvaus) pseudonymisoituna; tapaukset 2–4 ovat säännön oman rajauksen
+mittari.
+
+| tapaus | mitä mittaa |
+|---|---|
+| 1 kouluvalokuvaus | määräpäivä 16.9. saa oman rivin 18.9. kuvauksen rinnalle (§V52), ja koodi + linkki ovat **määräpäivärivin** kuvauksessa (§V54) |
+| 2 luistelu-varusteohje | §C2-ansa: "luistimet mukaan" EI saa oma riviään (§V53) |
+| 3 kevätjuhla | §C2-ansa: pukeutumisohje pysyy kuvauksessa (§V53) |
+| 4 määräpäivä ilman päivää | rajaus: "ilmoittautukaa pian" ei saa synnyttää keksittyä päivää |
+
+**Ansatapaukset eivät ole täytettä.** V7:n riski on kaksisuuntainen: sääntö joka löytää
+määräpäivän mutta alkaa tehdä varusteohjeista rivejä on yhtä rikki kuin sääntö joka ei löydä
+mitään. Siksi 2–4 ajetaan aina samassa mittauksessa kuin 1 — §V53 vaatii että ne *ajetaan*, ei
+että ne luetaan promptista.
+
+`kuvaus_sisaltaa` on osajonolista, ei sanatarkka odotus: kuvauksen sanamuoto on mallin, mutta
+toimintaohjeen palasten (kellonaika, koodi, linkki) on oltava siellä.
+
+Tulokset: `docs/mittaukset/t74-maarapaiva-variantti-{a,b}.json` — A on ensimmäinen sanamuoto
+(2/3, kolmas ajo teki määräpäivästä `ajallinen`-rivin klo 23:59), B on lopullinen (3/3). Ero on
+kiellon kohteen nimeäminen, ei sen voimakkuus (R215, Oppi 58). Tapaus 4 ajettiin vain
+variantissa A; se paljasti §B79:n.

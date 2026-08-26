@@ -1714,3 +1714,47 @@ mutta se on yhä oikea nimi. Vertailu tehdään skrubatusta tekstistä muistissa
 luokka.
 
 Mitattu `gemma4-26b`:llä, `docs/mittaukset/t71-duplikaatti.json`.
+
+## Oppi 58 — "älä anna X:ää" toimii, "X:ää ei tarvita" ei
+
+**Mitattu** (2026-08-25, `gemma4-26b`, silmukka-agentti tooleineen, 3 ajoa/variantti, tuore
+kannan kopio joka ajolle): monialainen viesti jossa on sekä tapahtumapäivä että määräpäivä
+("kuvaus 18.9., ilmoittaudu 16.9. klo 23:59 mennessä"). Tehtävä: molemmista oma rivi.
+
+| promptin sanamuoto | tulos |
+|---|---|
+| *"Kellonaikaa ei tarvita, vaikka viesti antaisi sellaisen"* | 2/3 oikein — kolmas ajo teki määräpäivästä `ajallinen`-rivin klo 23:59 |
+| *"**Älä anna sille kellonaikaa** … 'klo 23:59' kirjoitetaan `kuvaus`-kenttään, ei `alku`-kenttään"* | 3/3 oikein |
+
+Ainoa ero on se, että jälkimmäinen **kieltää teon ja nimeää sille toisen paikan**. Ensimmäinen
+kertoo mitä ohje ei vaadi, ja malli lukee sen luvaksi tehdä silti — kun syötteessä on kellonaika,
+se on tarjolla oleva tieto ja tarjolla oleva tieto halutaan käyttää.
+
+**Yleistyy:** ohjeen kieltomuoto ei riitä olemaan sallivuuden puutetta. *"Ei tarvita"*, *"ei ole
+pakollinen"*, *"voi jättää pois"* ovat mallille valinnaisuutta; deterministisen käytöksen saa
+vain käskyllä (*älä anna*) **johon on liitetty vaihtoehtoinen kohde** (*se menee tähän toiseen
+kenttään*). Pelkkä kielto ilman kohdetta jättää tiedon kodittomaksi, ja koditon tieto ohjautuu
+takaisin sinne mistä se kiellettiin.
+
+Sama kuvio kuin peritty oppi *"pieni malli ei kompensoi epätarkkaa ohjeistusta arvaamalla
+oikein"*, mutta tarkemmin: **epätarkkuus ei ole vain väljyyttä sanoissa vaan sitä, että ohje
+kuvailee sen mitä ei vaadita.**
+
+## Oppi 59 — uusi sääntö mitataan sitä vastaan mitä se voisi rikkoa, ei vain sitä mitä se korjaa
+
+Sama mittaus, samat 3 ajoa: uusi *"määräpäivä saa oman rivin"* -sääntö ajettiin heti niitä
+esimerkkejä vastaan jotka roolipromptissa jo opettavat **päinvastaista** (varusteohje ja
+säätieto pysyvät `kuvaus`-kentässä).
+
+- kohdetapaus (määräpäivä → oma rivi): **3/3**
+- regressio "sää suosii luistelua, luistimet ja kypärä mukaan" → 2 riviä, **0 varusteriviä**: 3/3
+- regressio "kevätjuhla klo 17, juhlavaatteet päälle" → 1 rivi, ohje kuvauksessa: 3/3
+
+Sääntö *"tee tästä oma rivi"* ja sääntö *"älä tee tästä omaa riviä"* elävät samassa promptissa
+kymmenen rivin päässä toisistaan, ja ne erottaa vain päättely (*kuka tekee mitä ja milloin*).
+Ilman vastakkaista mittausjoukkoa ei tiedä kumpi voitti — ja voittaja voi vaihtua promptin
+seuraavalla lisäyksellä.
+
+**Yleistyy:** jokaisella promptisäännöllä on olemassa lähin sääntö jonka se voi syödä. Mittaa se
+samassa ajossa. Kohdetapauksen 3/3 yksinään ei kerro onko malli oppinut erottelun vai vain
+siirtynyt tekemään aina omia rivejä.
